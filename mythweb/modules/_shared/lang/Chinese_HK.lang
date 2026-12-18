@@ -1,4 +1,5 @@
 ""
+"#"
 "# Tracks"
 "$1 B"
 "$1 day"
@@ -80,6 +81,7 @@
     添加字串
 "Add this Playlist as a Subplaylist"
     將此播放清單添加為子播放清單
+"Add to Queue"
 "Additional Tables"
     額外表格
 "Additional tables:"
@@ -98,6 +100,7 @@
     播放日期
 "Airtime"
     播放日期
+"Album"
 "Album Listing"
     列出專輯
 "Album Tracks"
@@ -125,6 +128,7 @@
     全部錄影
 "All Songs"
     全部歌曲
+"All songs"
 "ALLOCINETYPE"
     Allo Cin&eacute;
 "Allows you to match any string of any length (including zero length)"
@@ -152,6 +156,7 @@
     真要刪除以下節目？
 "Are you sure you want to DELETE THIS SAVED PLAYLIST?"
     真要刪除此儲存的播放清單？
+"Artist"
 "Artist Listing"
     列出藝人
 "Artists"
@@ -270,6 +275,7 @@
     選擇種類..
 "Choose Type"
     選擇類型
+"Clear Queue"
 "Clear the current default session"
     清除當前預設工作階段
 "Click to disable Auto Expire"
@@ -300,12 +306,16 @@
     境況
 "contrast"
     對比
+"Could not load the music library."
+"Could not play this song."
+"Could not save the playlist."
 "Count"
 "Cover Image"
     封面
 "Create a New Playlist"
     建立新播放清單
 "Create a Random Mix"
+"Create Mix"
 "Create Schedule"
     建立預錄
 "Current MythWeb Template"
@@ -360,6 +370,7 @@
     刪除並重新錄影 $1
 "Delete Forever"
     永久刪除
+"Delete the playlist "$1"?"
 "DELETE this Saved Playlist"
     刪此儲存的播放清單
 "DeleteKey"
@@ -508,6 +519,9 @@
 "freqid"
 "Friday"
     星期五
+"From albums"
+"From artists"
+"From genres"
 "Frontends"
     前端程式
 "generic_date"
@@ -522,6 +536,8 @@
     種類
 "Go"
     去
+"Go to Album"
+"Go to Artist"
 "Google"
 "Group timeslots every"
     每隔此時間將時段分組：
@@ -649,6 +665,7 @@
     長度 (分鐘)
 "Length in minutes"
     以分鐘計算的長度
+"Library"
 "Listing &quot;Jump to&quot;"
     公告 &quot;跳至&quot;
 "Listing Time Key"
@@ -667,6 +684,7 @@
     載入此儲存的播放清單
 "LOADING"
     正在載入
+"Loading library..."
 "Local Server Statistics"
     本機伺服器統計
 "LOCKDOWN_NOTICE"
@@ -688,6 +706,7 @@
 "Metadata Home Page"
 "Metadata Lookup"
 "Metadata Lookup Error"
+"Minimum rating"
 "minutes"
     分鐘
 "Missing Cover"
@@ -706,6 +725,9 @@
     更多
 "more"
     更多
+"Most Played Albums"
+"Most Played Artists"
+"Most Played Songs"
 "Move Item Down in Playlist"
     將播放清單中的項目移下
 "Move Item Up in Playlist"
@@ -768,9 +790,11 @@
     只新集數
 "New Group"
     新羣組
+"New Playlist"
 "New Search"
     新搜尋
 "New Titles, Premieres"
+"Next"
 "No"
     否
 "NO DATA"
@@ -789,6 +813,7 @@
     無公開播放清單
 "No recording schedules have been defined."
     未設定預錄。
+"No songs match your search"
 "No TV configured!"
     未設定好電視功能！
 "No videos"
@@ -819,6 +844,7 @@
     播放數
 "Number of Songs"
     歌曲數
+"Number of songs"
 "Number of timeslots"
     時段數
 "Off"
@@ -873,6 +899,7 @@
     上週
 "Past Year"
     上年
+"Pause"
 "Paused"
     暫停
 "Pending"
@@ -887,6 +914,9 @@
     用於錄影的時間百份比
 "Play"
     播放
+"Play All"
+"Play Next"
+"Play Queue"
 "Play Recording on Frontend"
     在前端程式播放錄影
 "Play this Album Now"
@@ -917,6 +947,7 @@
     播放清單項目
 "Playlist Name"
     播放清單名稱
+"Playlist name"
 "Playlist renamed successfully"
     成功重新命名播放清單
 "Playlist saved successfully"
@@ -957,6 +988,7 @@
 "Preferred Input"
     優先使用的輸入
 "Presented by"
+"Previous"
 "Previous Recording"
     上次錄影
 "Previous recordings"
@@ -1005,6 +1037,7 @@
     隨機
 "Random Items"
     隨機項目
+"Random Mix"
 "Random Mix Maker"
 "Random Type"
     隨機類型
@@ -1016,6 +1049,7 @@
     最近添加專輯
 "Recently completed jobs"
     最近完成工作
+"Recently Played"
 "Recently Played Songs"
     最近播放歌曲
 "recgroup"
@@ -1131,12 +1165,17 @@
     An?|The
 "Remote"
     遙控
+"Remove"
 "Remove Item from Playlist"
     在播放清單移除此項目
+"Rename"
 "Repair Tables"
     修復表格
 "Repeat"
     Rerun
+"Repeat off"
+"Repeat queue"
+"Repeat song"
 "Reset"
     重置
 "Reset template and skin to defaults"
@@ -1157,6 +1196,7 @@
     星期六
 "Save"
     儲存
+"Save as Playlist"
 "Save or Rename the Current Playlist"
     儲存或重新命名當前播放清單
 "Save Schedule"
@@ -1220,6 +1260,7 @@
     季度／集數
 "Season"
     季度
+"Select some items above, or choose All songs."
 "Select the correct show"
     選擇正確節目
 "Server returned invalid data when attempting to retrieve metadata."
@@ -1265,6 +1306,7 @@
     顯示所有節目。
 "Showings between"
 "Shows"
+"Shuffle"
 "Skip Ahead"
 "Skip Back"
 "Songs"
@@ -1333,6 +1375,7 @@
 "Tab"
 "Television"
     電視
+"The play queue is empty"
 "The requested recording schedule has been deleted."
     要求的預錄已刪除。
 "themoviedb"
@@ -1347,6 +1390,7 @@
     此集
 "This playlist is already loaded!"
     已載入此播放清單！
+"This playlist is empty"
 "This series"
     此劇
 "This time"
@@ -1425,6 +1469,8 @@
     不詳
 "Unknown action"
     不詳行動
+"Unknown Album"
+"Unknown Artist"
 "Unknown frontend"
     不詳前端程式
 "Unknown Program."
@@ -1446,6 +1492,7 @@
     用戶評級
 "Value"
     值
+"Various Artists"
 "Video"
     影片
 "Video Bitrate"

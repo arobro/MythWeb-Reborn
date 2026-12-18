@@ -1,4 +1,5 @@
 ""
+"#"
 "# Tracks"
     # Traccia
 "$1 B"
@@ -87,6 +88,7 @@
     aggiungi stringa
 "Add this Playlist as a Subplaylist"
     Aggiungi questa Playlist alla sotto-Playlist
+"Add to Queue"
 "Additional Tables"
     Tabelle Aggiuntive
 "Additional tables:"
@@ -105,6 +107,7 @@
     airdate
 "Airtime"
     Airtime
+"Album"
 "Album Listing"
     Elenco album
 "Album Tracks"
@@ -133,6 +136,7 @@
     Tutte le registrazioni
 "All Songs"
     Tutte le canzoni
+"All songs"
 "ALLOCINETYPE"
     Allo Cin&eacute;
 "Allows you to match any string of any length (including zero length)"
@@ -165,6 +169,7 @@
     Essere veramente sicuri di volere cancellare il seguente spettacolo?
 "Are you sure you want to DELETE THIS SAVED PLAYLIST?"
     Essere veramente sicuri di voler ELIMIMARE QUESTA PLAYLIST SALVATA?
+"Artist"
 "Artist Listing"
     Elenco artisti
 "Artists"
@@ -291,6 +296,7 @@
     Scegli genere...
 "Choose Type"
     Scegli  tipo
+"Clear Queue"
 "Clear the current default session"
     Ripulisci la sessione predefinita corrente
 "Click to disable Auto Expire"
@@ -323,6 +329,9 @@
     Contesto
 "contrast"
     contrasto
+"Could not load the music library."
+"Could not play this song."
+"Could not save the playlist."
 "Count"
     conteggio
 "Cover Image"
@@ -331,6 +340,7 @@
     Creare una nuova Playlist
 "Create a Random Mix"
     Creare un mix casuale
+"Create Mix"
 "Create Schedule"
     Creare pianificazione
 "Current MythWeb Template"
@@ -385,6 +395,7 @@
     Elimina e ri-registra $1
 "Delete Forever"
     Elimina per sempre
+"Delete the playlist "$1"?"
 "DELETE this Saved Playlist"
     ELIMINA questa Playlist salvata
 "DeleteKey"
@@ -541,6 +552,9 @@
     Freqid
 "Friday"
     Venerdi
+"From albums"
+"From artists"
+"From genres"
 "Frontends"
     Frontend
 "generic_date"
@@ -555,6 +569,8 @@
     Generi
 "Go"
     Vai
+"Go to Album"
+"Go to Artist"
 "Google"
     Google
 "Group timeslots every"
@@ -696,6 +712,7 @@
     Lunghezza  (min)
 "Length in minutes"
     Lunghezza (min)
+"Library"
 "Listing &quot;Jump to&quot;"
     Elenco &quot;Salto a&quot;
 "Listing Time Key"
@@ -714,6 +731,7 @@
     Carica questa Playlist salvata
 "LOADING"
     Caricamento
+"Loading library..."
 "Local Server Statistics"
     Server locale di statistiche
 "LOCKDOWN_NOTICE"
@@ -740,6 +758,7 @@
     Metadati ricerca
 "Metadata Lookup Error"
     Metadati errore ricerca
+"Minimum rating"
 "minutes"
     minuti
 "Missing Cover"
@@ -762,6 +781,9 @@
     Ancora
 "more"
     ancora
+"Most Played Albums"
+"Most Played Artists"
+"Most Played Songs"
 "Move Item Down in Playlist"
     Muovi oggetto alla fine della Playlist
 "Move Item Up in Playlist"
@@ -829,10 +851,12 @@
     Solo nuovi episodi
 "New Group"
     Nuovo gruppo
+"New Playlist"
 "New Search"
     Nuova ricerca
 "New Titles, Premieres"
     Nuovi titoli, prime visioni
+"Next"
 "No"
     No
 "NO DATA"
@@ -849,6 +873,7 @@
     Nessun riultati metadati trovati.
 "No Public Playlists"
 "No recording schedules have been defined."
+"No songs match your search"
 "No TV configured!"
     Nessuna TV configurata!
 "No videos"
@@ -875,6 +900,7 @@
     Numero di spettacoli
 "Number of Songs"
     Numero di canzoni
+"Number of songs"
 "Number of timeslots"
     Numero di slot temporali
 "Off"
@@ -929,6 +955,7 @@
     Settimana passata
 "Past Year"
     Anna passato
+"Pause"
 "Paused"
     In pausa
 "Pending"
@@ -943,6 +970,9 @@
     Percentuale di tempo speso per registrazione
 "Play"
     Riproduzione
+"Play All"
+"Play Next"
+"Play Queue"
 "Play Recording on Frontend"
     Riproduzione registrazione sul Frontend
 "Play this Album Now"
@@ -973,6 +1003,7 @@
     Oggetti Playlist
 "Playlist Name"
     Nome Playlist
+"Playlist name"
 "Playlist renamed successfully"
     Playlist rinominata con successo
 "Playlist saved successfully"
@@ -1019,6 +1050,7 @@
     Ingresso preferito
 "Presented by"
     Presentato da
+"Previous"
 "Previous Recording"
     Registrazione precedente
 "Previous recordings"
@@ -1067,6 +1099,7 @@
     Casuale
 "Random Items"
     Oggetti casuali
+"Random Mix"
 "Random Mix Maker"
     Creatore mix casuali
 "Random Type"
@@ -1079,6 +1112,7 @@
     Album aggiunti di recente
 "Recently completed jobs"
     Processi completati di recente
+"Recently Played"
 "Recently Played Songs"
     Canzoni suonati di recente
 "recgroup"
@@ -1197,12 +1231,17 @@
     An?|The
 "Remote"
     Remoto
+"Remove"
 "Remove Item from Playlist"
     Rimuovi oggetti dalla Playlist
+"Rename"
 "Repair Tables"
     Ripara tabella
 "Repeat"
     replica
+"Repeat off"
+"Repeat queue"
+"Repeat song"
 "Reset"
     Riavvia
 "Reset template and skin to defaults"
@@ -1225,6 +1264,7 @@
     Sabato
 "Save"
     Salva
+"Save as Playlist"
 "Save or Rename the Current Playlist"
     Salva e rinomina la Playlist corrente
 "Save Schedule"
@@ -1292,6 +1332,7 @@
     Sta/Ep
 "Season"
     Stagione
+"Select some items above, or choose All songs."
 "Select the correct show"
     Selezionare lo spettacolo corrente
 "Server returned invalid data when attempting to retrieve metadata."
@@ -1335,6 +1376,7 @@
     Spettacoli tra
 "Shows"
     Mostra
+"Shuffle"
 "Skip Ahead"
     Salta avanti
 "Skip Back"
@@ -1411,6 +1453,7 @@
     Scheda
 "Television"
     Televisione
+"The play queue is empty"
 "The requested recording schedule has been deleted."
     La programmazione delle registrazioni richiesta è stata cancellata.
 "themoviedb"
@@ -1429,6 +1472,7 @@
     Questo episodio
 "This playlist is already loaded!"
     Questa playlist e stata già caricata!
+"This playlist is empty"
 "This series"
     Questa serie
 "This time"
@@ -1513,6 +1557,8 @@
     Sconosciuto
 "Unknown action"
     Azione sconosciuto
+"Unknown Album"
+"Unknown Artist"
 "Unknown frontend"
     Frontend sconosciuto
 "Unknown Program."
@@ -1535,6 +1581,7 @@
     Valutazione utente
 "Value"
     Valore
+"Various Artists"
 "Video"
     Video
 "Video Bitrate"

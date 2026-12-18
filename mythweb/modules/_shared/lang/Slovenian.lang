@@ -1,4 +1,5 @@
 ""
+"#"
 "# Tracks"
     # Skladb
 "$1 B"
@@ -76,6 +77,7 @@
     dodaj povezavo
 "Add this Playlist as a Subplaylist"
     Dodaj ta seznam kot podseznam
+"Add to Queue"
 "Additional Tables"
     Dodatne tabele
 "Additional tables:"
@@ -93,6 +95,7 @@
     Datum predvajanja
 "Airtime"
     Čas predvajanja
+"Album"
 "Album Listing"
     Seznam albumov
 "Album Tracks"
@@ -121,6 +124,7 @@
     Vsa snemanja
 "All Songs"
     Vsa glasba
+"All songs"
 "ALLOCINETYPE"
 "Allows you to match any string of any length (including zero length)"
 "Allows you to match on a single character"
@@ -146,6 +150,7 @@
     Ste prepričani, da želite izbrisati to oddajo?
 "Are you sure you want to DELETE THIS SAVED PLAYLIST?"
     Ste prepričani da želite IZBRISATI TA PREDVAJALNI SEZNAM?
+"Artist"
 "Artist Listing"
     Seznam izvajalcev
 "Artists"
@@ -258,6 +263,7 @@
     Izberi zvrst..
 "Choose Type"
     Izberi tip
+"Clear Queue"
 "Clear the current default session"
 "Click to disable Auto Expire"
     Klik za preklic Avto-brisanja
@@ -285,6 +291,9 @@
     Zveza
 "contrast"
     kontrast
+"Could not load the music library."
+"Could not play this song."
+"Could not save the playlist."
 "Count"
     Število
 "Cover Image"
@@ -292,6 +301,7 @@
     Ustvari nov seznam predvajanja
 "Create a Random Mix"
     Ustvari naključni mix
+"Create Mix"
 "Create Schedule"
     Ustvari plan snemanja
 "Current MythWeb Template"
@@ -343,6 +353,7 @@
     Odstrani + ponovno posnami $1
 "Delete Forever"
     Dokončno odstrani
+"Delete the playlist "$1"?"
 "DELETE this Saved Playlist"
     ODSTRANI ta seznam predvajanja
 "DeleteKey"
@@ -477,6 +488,9 @@
     id frekvence
 "Friday"
     Petek
+"From albums"
+"From artists"
+"From genres"
 "Frontends"
     Frontendi
 "generic_date"
@@ -490,6 +504,8 @@
     Žanri
 "Go"
     Pojdi
+"Go to Album"
+"Go to Artist"
 "Google"
 "Group timeslots every"
     Strni po času vsakih
@@ -611,6 +627,7 @@
 "Length (min)"
     Trajanje (min)
 "Length in minutes"
+"Library"
 "Listing &quot;Jump to&quot;"
     TV spored &quot;Skoči na&quot;
 "Listing Time Key"
@@ -629,6 +646,7 @@
     Naloži ta shranjen seznam predvajanja
 "LOADING"
     NALAGANJE
+"Loading library..."
 "Local Server Statistics"
     Statistike domačega strežnika
 "LOCKDOWN_NOTICE"
@@ -648,6 +666,7 @@
 "Metadata Home Page"
 "Metadata Lookup"
 "Metadata Lookup Error"
+"Minimum rating"
 "minutes"
     minut
 "Missing Cover"
@@ -665,6 +684,9 @@
     Več
 "more"
     več
+"Most Played Albums"
+"Most Played Artists"
+"Most Played Songs"
 "Move Item Down in Playlist"
     Prestavi v seznamu dol
 "Move Item Up in Playlist"
@@ -729,10 +751,12 @@
 "New episodes only"
 "New Group"
     Nova skupina
+"New Playlist"
 "New Search"
     Novo iskanje
 "New Titles, Premieres"
     Novi filmi, premiere
+"Next"
 "No"
 "NO DATA"
     NI PODATKOV
@@ -748,6 +772,7 @@
     Ni seznamov predvajanja
 "No recording schedules have been defined."
     Definiran ni bil noben snemalni plan.
+"No songs match your search"
 "No TV configured!"
 "No videos"
 "No. of recordings to keep"
@@ -769,6 +794,7 @@
     Število oddaj
 "Number of Songs"
     Število pesmi
+"Number of songs"
 "Number of timeslots"
     Število ponavljanj
 "Off"
@@ -811,6 +837,7 @@
     Prejšnji teden
 "Past Year"
     Prejšnje leto
+"Pause"
 "Paused"
     Pavzirano
 "Pending"
@@ -824,6 +851,9 @@
     Čas, v procentih, uporabljen za snemanje
 "Play"
     Predvajaj
+"Play All"
+"Play Next"
+"Play Queue"
 "Play Recording on Frontend"
 "Play this Album Now"
     Predvajaj ta album
@@ -853,6 +883,7 @@
     Vsebina seznama predvajanja
 "Playlist Name"
     Ime seznama predvajanja
+"Playlist name"
 "Playlist renamed successfully"
     Seznam predvajanja uspečno preimenovan
 "Playlist saved successfully"
@@ -887,6 +918,7 @@
     Priljubljen vhod
 "Presented by"
     Predstavlja
+"Previous"
 "Previous Recording"
     Že posneta
 "Previous recordings"
@@ -926,6 +958,7 @@
     Naključno
 "Random Items"
     Naključne skladbe
+"Random Mix"
 "Random Mix Maker"
     Urejevalnik nalkjučnega mix-a
 "Random Type"
@@ -937,6 +970,7 @@
     Pred kratkim dodani albumi
 "Recently completed jobs"
     Pred kratkim končana opravila
+"Recently Played"
 "Recently Played Songs"
     Pred kratkim predvajanje skladbe
 "recgroup"
@@ -1048,12 +1082,17 @@
     Članki
 "Remote"
     Oddaljeno
+"Remove"
 "Remove Item from Playlist"
     Odstrani pesem iz seznama predvajanja
+"Rename"
 "Repair Tables"
     Popravljanje tabel
 "Repeat"
     Ponovitev
+"Repeat off"
+"Repeat queue"
+"Repeat song"
 "Reset"
     Resetiraj
 "Reset template and skin to defaults"
@@ -1073,6 +1112,7 @@
     Sobota
 "Save"
     Shrani
+"Save as Playlist"
 "Save or Rename the Current Playlist"
     Shrani ali preimenuje trenutni seznam predvajanja
 "Save Schedule"
@@ -1132,6 +1172,7 @@
 "Searches will be performed against the title of all TV shows"
 "Seas/Ep"
 "Season"
+"Select some items above, or choose All songs."
 "Select the correct show"
 "Server returned invalid data when attempting to retrieve metadata."
 "Server Statistics"
@@ -1172,6 +1213,7 @@
     Oddaje med
 "Shows"
     Oddaje
+"Shuffle"
 "Skip Ahead"
     Izpusti naprej
 "Skip Back"
@@ -1239,6 +1281,7 @@
     Prostorski zvok
 "Tab"
 "Television"
+"The play queue is empty"
 "The requested recording schedule has been deleted."
     Zahtevani snemalni plan je bil izbrisan.
 "themoviedb"
@@ -1252,6 +1295,7 @@
 "This episode"
 "This playlist is already loaded!"
     Ta seznam predvajanja je že naložen!
+"This playlist is empty"
 "This series"
 "This time"
 "This will overwrite your current, unsaved playlist. Are you sure you want to continue?"
@@ -1326,6 +1370,8 @@
 "Unknown"
     Neznano
 "Unknown action"
+"Unknown Album"
+"Unknown Artist"
 "Unknown frontend"
 "Unknown Program."
     Neznan program.
@@ -1346,6 +1392,7 @@
 "User Rating"
 "Value"
     Vrednost
+"Various Artists"
 "Video"
     Video
 "Video Bitrate"

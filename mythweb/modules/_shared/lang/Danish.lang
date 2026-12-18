@@ -1,4 +1,5 @@
 ""
+"#"
 "# Tracks"
     # Lydspor
 "$1 B"
@@ -85,6 +86,7 @@
     tilføj streng
 "Add this Playlist as a Subplaylist"
     Tilføj denne afspilningsliste som en underafspilningsliste
+"Add to Queue"
 "Additional Tables"
     Ekstra tabeller
 "Additional tables:"
@@ -103,6 +105,7 @@
     Udsendelsesdato
 "Airtime"
     Sendetid
+"Album"
 "Album Listing"
     Album lister
 "Album Tracks"
@@ -131,6 +134,7 @@
     Alle optagelser
 "All Songs"
     Alle sange
+"All songs"
 "ALLOCINETYPE"
 "Allows you to match any string of any length (including zero length)"
     Tillader dig at matche enhver streng af enhver længde (inklusiv nul)
@@ -159,6 +163,7 @@
     Er du sikker på at du vil slette programmet?
 "Are you sure you want to DELETE THIS SAVED PLAYLIST?"
     Er du sikker på at du vil slette denne gemte afspilningsliste?
+"Artist"
 "Artist Listing"
     Kunstner liste
 "Artists"
@@ -277,6 +282,7 @@
     Vælg genre..
 "Choose Type"
     Vælg type
+"Clear Queue"
 "Clear the current default session"
     Nulstil den aktuelle standardsession
 "Click to disable Auto Expire"
@@ -308,6 +314,9 @@
     Sammenhæng
 "contrast"
     Kontrast
+"Could not load the music library."
+"Could not play this song."
+"Could not save the playlist."
 "Count"
     Antal
 "Cover Image"
@@ -316,6 +325,7 @@
     Opret en nu afspilningsliste
 "Create a Random Mix"
     Opret et tilfældigt mix
+"Create Mix"
 "Create Schedule"
     Planlæg
 "Current MythWeb Template"
@@ -370,6 +380,7 @@
     Slet og genoptag $1
 "Delete Forever"
     Slet for altid
+"Delete the playlist "$1"?"
 "DELETE this Saved Playlist"
     Slet denne gemte afspilningsliste
 "DeleteKey"
@@ -524,6 +535,9 @@
     Frekvens ID
 "Friday"
     Fredag
+"From albums"
+"From artists"
+"From genres"
 "Frontends"
     Frontends
 "generic_date"
@@ -538,6 +552,8 @@
     Genrer
 "Go"
     Gå
+"Go to Album"
+"Go to Artist"
 "Google"
     Google
 "Group timeslots every"
@@ -667,6 +683,7 @@
     Længde (min)
 "Length in minutes"
     Længde i minutter
+"Library"
 "Listing &quot;Jump to&quot;"
     Programoversigt &quot;Gå til&quot;
 "Listing Time Key"
@@ -685,6 +702,7 @@
     Indlæs denne gemte afspilningsliste
 "LOADING"
     Indlæser
+"Loading library..."
 "Local Server Statistics"
     Statistik for lokal server
 "LOCKDOWN_NOTICE"
@@ -709,6 +727,7 @@
     Metadata opslag
 "Metadata Lookup Error"
     Fejl ved metadataopslag
+"Minimum rating"
 "minutes"
     minutter
 "Missing Cover"
@@ -733,6 +752,9 @@
     Mere
 "more"
     mere
+"Most Played Albums"
+"Most Played Artists"
+"Most Played Songs"
 "Move Item Down in Playlist"
     Flyt sangen ned af afspilningslisten
 "Move Item Up in Playlist"
@@ -799,10 +821,12 @@
     Kun nye episoder
 "New Group"
     Ny gruppe
+"New Playlist"
 "New Search"
     Ny søgning
 "New Titles, Premieres"
     Nye titler, premierer
+"Next"
 "No"
     Nej
 "NO DATA"
@@ -821,6 +845,7 @@
     Ingen tilgængelige afspilningslister
 "No recording schedules have been defined."
     Ingen optagelser er planlagt
+"No songs match your search"
 "No TV configured!"
 "No videos"
 "No. of recordings to keep"
@@ -843,6 +868,7 @@
     Antal udsendelser
 "Number of Songs"
     Antal sange
+"Number of songs"
 "Number of timeslots"
     Antal tidsrum
 "Off"
@@ -897,6 +923,7 @@
     Sidste uge
 "Past Year"
     Sidste år
+"Pause"
 "Paused"
     Pauset
 "Pending"
@@ -911,6 +938,9 @@
     Procent af tiden brugt på optagelse
 "Play"
     Afspil
+"Play All"
+"Play Next"
+"Play Queue"
 "Play Recording on Frontend"
     Afspil optagelse på frontend
 "Play this Album Now"
@@ -941,6 +971,7 @@
     Afspilningslistens elementer
 "Playlist Name"
     Afspilningslistens navn
+"Playlist name"
 "Playlist renamed successfully"
     Afspilningslisten omdøbt med succes
 "Playlist saved successfully"
@@ -985,6 +1016,7 @@
     Foretruken input
 "Presented by"
     Præsenteret af
+"Previous"
 "Previous Recording"
     Tidligere optagelse
 "Previous recordings"
@@ -1032,6 +1064,7 @@
     Tilfældig
 "Random Items"
     Tilfældige sange
+"Random Mix"
 "Random Mix Maker"
     Lav en tilfældig afspilningsliste
 "Random Type"
@@ -1044,6 +1077,7 @@
     Seneste tilføjede albums
 "Recently completed jobs"
     Seneste færdiggjorte jobs
+"Recently Played"
 "Recently Played Songs"
     Seneste afspillede sange
 "recgroup"
@@ -1159,12 +1193,17 @@
     regex: artikler
 "Remote"
     Fjern
+"Remove"
 "Remove Item from Playlist"
     Fjern sang fra afspilningslisten
+"Rename"
 "Repair Tables"
     Reparer tabeller
 "Repeat"
     Genudsendelse
+"Repeat off"
+"Repeat queue"
+"Repeat song"
 "Reset"
     Nulstil
 "Reset template and skin to defaults"
@@ -1187,6 +1226,7 @@
     Lørdag
 "Save"
     Gem
+"Save as Playlist"
 "Save or Rename the Current Playlist"
     Gem eller omdøb den nuværende afspilningsliste
 "Save Schedule"
@@ -1255,6 +1295,7 @@
     Sæs/Epi
 "Season"
     Sæson
+"Select some items above, or choose All songs."
 "Select the correct show"
     Vælg den korrekte udsendelse
 "Server returned invalid data when attempting to retrieve metadata."
@@ -1300,6 +1341,7 @@
     Visninger imellem
 "Shows"
     Udsendelser
+"Shuffle"
 "Skip Ahead"
     Skip frem
 "Skip Back"
@@ -1376,6 +1418,7 @@
     Tab
 "Television"
     Fjernsyn
+"The play queue is empty"
 "The requested recording schedule has been deleted."
     Den planlagte optagelse er blevet slettet.
 "themoviedb"
@@ -1389,6 +1432,7 @@
 "This episode"
 "This playlist is already loaded!"
     Denne afspilningsliste er alleredeåbnet!
+"This playlist is empty"
 "This series"
 "This time"
 "This will overwrite your current, unsaved playlist. Are you sure you want to continue?"
@@ -1470,6 +1514,8 @@
     Ukendt
 "Unknown action"
     Ukendt handling
+"Unknown Album"
+"Unknown Artist"
 "Unknown frontend"
     Ukendt frontend
 "Unknown Program."
@@ -1492,6 +1538,7 @@
     Brugerbedømmelse
 "Value"
     Værdi
+"Various Artists"
 "Video"
     Video
 "Video Bitrate"

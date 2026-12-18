@@ -1,4 +1,5 @@
 ""
+"#"
 "# Tracks"
     # Stopy
 "$1 B"
@@ -85,6 +86,7 @@
     Přidat řetězec
 "Add this Playlist as a Subplaylist"
     Přidat playlist jako subplaylist
+"Add to Queue"
 "Additional Tables"
     Další tabulky
 "Additional tables:"
@@ -103,6 +105,7 @@
     datum vysílání
 "Airtime"
     Čas vysílání
+"Album"
 "Album Listing"
     Seznam alb
 "Album Tracks"
@@ -131,6 +134,7 @@
     Všechny nahrávky
 "All Songs"
     Všechny skladby
+"All songs"
 "ALLOCINETYPE"
 "Allows you to match any string of any length (including zero length)"
     Povolí vyhledávání řetězců libovolné délky (včetně nulové délky)
@@ -159,6 +163,7 @@
     Opravdu smazat následující představení?
 "Are you sure you want to DELETE THIS SAVED PLAYLIST?"
     Opravdu smazat TENTO ULOŽENÝ PLAYLIST?
+"Artist"
 "Artist Listing"
     Seznam umělců
 "Artists"
@@ -277,6 +282,7 @@
     Vybrat žánr
 "Choose Type"
     Vybrat typ
+"Clear Queue"
 "Clear the current default session"
 "Click to disable Auto Expire"
     Kliknout pro zakázání automatického vypršení
@@ -306,6 +312,9 @@
     Kontext
 "contrast"
     kontrast
+"Could not load the music library."
+"Could not play this song."
+"Could not save the playlist."
 "Count"
     Počet
 "Cover Image"
@@ -314,6 +323,7 @@
     Vytvořit nový playlist
 "Create a Random Mix"
     Vytvořit náhodný mix
+"Create Mix"
 "Create Schedule"
     Vytvořit rozvrh
 "Current MythWeb Template"
@@ -367,6 +377,7 @@
     Smazat a znovunahrát $1
 "Delete Forever"
     Smazat navždy
+"Delete the playlist "$1"?"
 "DELETE this Saved Playlist"
     SMAZAT tento uložený playlist
 "DeleteKey"
@@ -515,6 +526,9 @@
 "freqid"
 "Friday"
     Pátek
+"From albums"
+"From artists"
+"From genres"
 "Frontends"
     Frontendy
 "generic_date"
@@ -529,6 +543,8 @@
     Žánry
 "Go"
     Jít
+"Go to Album"
+"Go to Artist"
 "Google"
     Google
 "Group timeslots every"
@@ -637,6 +653,7 @@
     Délka (min)
 "Length in minutes"
     Délka v minutách
+"Library"
 "Listing &quot;Jump to&quot;"
 "Listing Time Key"
 "Listings"
@@ -653,6 +670,7 @@
     Načíst tento uložený playlist
 "LOADING"
     NAČÍTÁVÁM
+"Loading library..."
 "Local Server Statistics"
     Statistiky lokálního serveru
 "LOCKDOWN_NOTICE"
@@ -671,6 +689,7 @@
 "Metadata Home Page"
 "Metadata Lookup"
 "Metadata Lookup Error"
+"Minimum rating"
 "minutes"
     minuty
 "Missing Cover"
@@ -691,6 +710,9 @@
     Víc
 "more"
     víc
+"Most Played Albums"
+"Most Played Artists"
+"Most Played Songs"
 "Move Item Down in Playlist"
     Posuň položku v playlistu dolů
 "Move Item Up in Playlist"
@@ -748,10 +770,12 @@
     Pouze nové epizody
 "New Group"
     Nová skupina
+"New Playlist"
 "New Search"
     Nové hledání
 "New Titles, Premieres"
     Nové tituly, premiéry
+"Next"
 "No"
     Ne
 "NO DATA"
@@ -770,6 +794,7 @@
     Žádný veřejný playlist.
 "No recording schedules have been defined."
     Žádné rozvrhy nahrávání nebyly definovány.
+"No songs match your search"
 "No TV configured!"
 "No videos"
 "No. of recordings to keep"
@@ -789,6 +814,7 @@
 "Number of shows"
 "Number of Songs"
     Počet písniček
+"Number of songs"
 "Number of timeslots"
 "Off"
 "OK"
@@ -834,6 +860,7 @@
     Minulý týden
 "Past Year"
     Minulý rok
+"Pause"
 "Paused"
     Pozastaveno
 "Pending"
@@ -848,6 +875,9 @@
     Procento času stráveno nahráváním
 "Play"
     Přehrát
+"Play All"
+"Play Next"
+"Play Queue"
 "Play Recording on Frontend"
     Přehrát nahrávku na frontendu
 "Play this Album Now"
@@ -878,6 +908,7 @@
     Položky playlistu
 "Playlist Name"
     Název playlistu
+"Playlist name"
 "Playlist renamed successfully"
     Playlist úspěšně přejmenován
 "Playlist saved successfully"
@@ -914,6 +945,7 @@
 "Preferred Input"
     Přeferovaný vstup
 "Presented by"
+"Previous"
 "Previous Recording"
     Předchozí nahrávka
 "Previous recordings"
@@ -959,6 +991,7 @@
     Náhodně
 "Random Items"
     Náhodné položky
+"Random Mix"
 "Random Mix Maker"
 "Random Type"
     Náhodný typ
@@ -970,6 +1003,7 @@
     Nedávno přidané alba
 "Recently completed jobs"
     Nedávno dokončené úlohy
+"Recently Played"
 "Recently Played Songs"
     Nedávno přehrávané písničky
 "recgroup"
@@ -1080,11 +1114,16 @@
 "regex: articles"
     An?|The
 "Remote"
+"Remove"
 "Remove Item from Playlist"
+"Rename"
 "Repair Tables"
     Opravit tabulky
 "Repeat"
     Opakování
+"Repeat off"
+"Repeat queue"
+"Repeat song"
 "Reset"
 "Reset template and skin to defaults"
 "Retry"
@@ -1102,6 +1141,7 @@
     Sobota
 "Save"
     Uložit
+"Save as Playlist"
 "Save or Rename the Current Playlist"
     Uložit nebo přejmenovat stávající playlist
 "Save Schedule"
@@ -1166,6 +1206,7 @@
 "Seas/Ep"
 "Season"
     Série
+"Select some items above, or choose All songs."
 "Select the correct show"
 "Server returned invalid data when attempting to retrieve metadata."
     Server vrátil nesprávné data při pokuse o získání metadat
@@ -1199,6 +1240,7 @@
     Vysílání mezi
 "Shows"
     Pořady
+"Shuffle"
 "Skip Ahead"
     Skok vpřed
 "Skip Back"
@@ -1266,6 +1308,7 @@
 "Tab"
 "Television"
     Televize
+"The play queue is empty"
 "The requested recording schedule has been deleted."
     Požadovaný rozvrh nahrávání byl vymazán
 "themoviedb"
@@ -1279,6 +1322,7 @@
 "This episode"
 "This playlist is already loaded!"
     Tento playlist je právě načten
+"This playlist is empty"
 "This series"
 "This time"
 "This will overwrite your current, unsaved playlist. Are you sure you want to continue?"
@@ -1352,6 +1396,8 @@
     Neznámý
 "Unknown action"
     Neznámá akce
+"Unknown Album"
+"Unknown Artist"
 "Unknown frontend"
     Neznámý frontend
 "Unknown Program."
@@ -1371,6 +1417,7 @@
     Hodnocení uživatele
 "Value"
     Hodnota
+"Various Artists"
 "Video"
 "Video Bitrate"
 "Video Playback"

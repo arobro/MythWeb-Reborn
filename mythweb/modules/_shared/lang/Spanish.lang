@@ -1,4 +1,5 @@
 ""
+"#"
 "# Tracks"
 "$1 B"
     $1 B
@@ -80,6 +81,7 @@
     añadir cadena
 "Add this Playlist as a Subplaylist"
     Agregar esta Lista de Reproducción como una Sublista
+"Add to Queue"
 "Additional Tables"
     Tablas adicionales
 "Additional tables:"
@@ -96,6 +98,7 @@
     Emisión
 "Airtime"
     Horario
+"Album"
 "Album Listing"
     Listado de álbumes
 "Album Tracks"
@@ -124,6 +127,7 @@
     Todas las grabaciones
 "All Songs"
     Todas las Canciones
+"All songs"
 "ALLOCINETYPE"
 "Allows you to match any string of any length (including zero length)"
 "Allows you to match on a single character"
@@ -149,6 +153,7 @@
     ¿Está seguro de borrar el siguiente programa?
 "Are you sure you want to DELETE THIS SAVED PLAYLIST?"
     ¿Está seguro de querer BORRAR ESTA LISTA DE REPRODUCCIÓN GUARDADA?
+"Artist"
 "Artist Listing"
     Listado de Artistas
 "Artists"
@@ -258,6 +263,7 @@
     Elegir Género
 "Choose Type"
     Elegir Tipo
+"Clear Queue"
 "Clear the current default session"
 "Click to disable Auto Expire"
     Click para deshabilitar Auto Expiración
@@ -284,6 +290,9 @@
     Contexto
 "contrast"
     contraste
+"Could not load the music library."
+"Could not play this song."
+"Could not save the playlist."
 "Count"
     Contar
 "Cover Image"
@@ -291,6 +300,7 @@
     Crear una Nueva Lista de Reproducción
 "Create a Random Mix"
     Crear una Mezcla Aleatoria
+"Create Mix"
 "Create Schedule"
     Crear programación
 "Current MythWeb Template"
@@ -335,6 +345,7 @@
     Borrar y regrabar $1
 "Delete Forever"
     Borrar para Siempre
+"Delete the playlist "$1"?"
 "DELETE this Saved Playlist"
     BORRAR esta Lista de Reproducción Guardada
 "DeleteKey"
@@ -449,6 +460,9 @@
     id frecuencia
 "Friday"
     Viernes
+"From albums"
+"From artists"
+"From genres"
 "Frontends"
 "generic_date"
     %b %e, %Y
@@ -460,6 +474,8 @@
 "Genres"
 "Go"
     Ir
+"Go to Album"
+"Go to Artist"
 "Google"
     Google
 "Group timeslots every"
@@ -564,6 +580,7 @@
 "Length (min)"
     Duración (min)
 "Length in minutes"
+"Library"
 "Listing &quot;Jump to&quot;"
     Listado &quot;Saltar a&quot;
 "Listing Time Key"
@@ -576,6 +593,7 @@
 "Load Saved Playlists"
 "Load this Saved Playlist"
 "LOADING"
+"Loading library..."
 "Local Server Statistics"
 "LOCKDOWN_NOTICE"
 "LOCKDOWN_NOTICE_2"
@@ -592,6 +610,7 @@
 "Metadata Home Page"
 "Metadata Lookup"
 "Metadata Lookup Error"
+"Minimum rating"
 "minutes"
     minutos
 "Missing Cover"
@@ -607,6 +626,9 @@
 "More"
 "more"
     más
+"Most Played Albums"
+"Most Played Artists"
+"Most Played Songs"
 "Move Item Down in Playlist"
 "Move Item Up in Playlist"
 "movie"
@@ -659,9 +681,11 @@
 "New episode"
 "New episodes only"
 "New Group"
+"New Playlist"
 "New Search"
 "New Titles, Premieres"
     Nuevos Títulos, Estrenos
+"Next"
 "No"
 "NO DATA"
     SIN DATOS
@@ -675,6 +699,7 @@
 "No Public Playlists"
 "No recording schedules have been defined."
     No se han definido programaciones
+"No songs match your search"
 "No TV configured!"
 "No videos"
 "No. of recordings to keep"
@@ -695,6 +720,7 @@
 "Number of shows"
     Número de programas
 "Number of Songs"
+"Number of songs"
 "Number of timeslots"
     Número de bloques horarios
 "Off"
@@ -731,6 +757,7 @@
     Semana Pasada
 "Past Year"
     Año Pasado
+"Pause"
 "Paused"
 "Pending"
 "People"
@@ -740,6 +767,9 @@
 "People Search:"
 "Percent of time spent recording"
 "Play"
+"Play All"
+"Play Next"
+"Play Queue"
 "Play Recording on Frontend"
 "Play this Album Now"
 "Play This Playlist Now"
@@ -755,6 +785,7 @@
 "Playlist is empty"
 "Playlist Items"
 "Playlist Name"
+"Playlist name"
 "Playlist renamed successfully"
 "Playlist saved successfully"
 "Playlist: %s"
@@ -783,6 +814,7 @@
 "Preferred Input"
 "Presented by"
     Presentado por
+"Previous"
 "Previous Recording"
 "Previous recordings"
     Grabaciones anteriores
@@ -814,6 +846,7 @@
 "Queued jobs"
 "Random"
 "Random Items"
+"Random Mix"
 "Random Mix Maker"
 "Random Type"
 "Rating"
@@ -821,6 +854,7 @@
 "Rating:"
 "Recently Added Albums"
 "Recently completed jobs"
+"Recently Played"
 "Recently Played Songs"
 "recgroup"
     grupo
@@ -929,10 +963,15 @@
 "regex: articles"
     El|L(?:as?|os)
 "Remote"
+"Remove"
 "Remove Item from Playlist"
+"Rename"
 "Repair Tables"
 "Repeat"
     Reejecutar
+"Repeat off"
+"Repeat queue"
+"Repeat song"
 "Reset"
     Borrar
 "Reset template and skin to defaults"
@@ -948,6 +987,7 @@
     Sábado
 "Save"
     Guardar
+"Save as Playlist"
 "Save or Rename the Current Playlist"
 "Save Schedule"
     Guardar programación
@@ -998,6 +1038,7 @@
 "Searches will be performed against the title of all TV shows"
 "Seas/Ep"
 "Season"
+"Select some items above, or choose All songs."
 "Select the correct show"
 "Server returned invalid data when attempting to retrieve metadata."
 "Server Statistics"
@@ -1030,6 +1071,7 @@
     Mostrando todos los programas
 "Showings between"
 "Shows"
+"Shuffle"
 "Skip Ahead"
 "Skip Back"
 "Songs"
@@ -1083,6 +1125,7 @@
 "Surround Sound"
 "Tab"
 "Television"
+"The play queue is empty"
 "The requested recording schedule has been deleted."
     La programación pedida ha sido borrada.
 "themoviedb"
@@ -1093,6 +1136,7 @@
 "This day and time"
 "This episode"
 "This playlist is already loaded!"
+"This playlist is empty"
 "This series"
 "This time"
 "This will overwrite your current, unsaved playlist. Are you sure you want to continue?"
@@ -1150,6 +1194,8 @@
 "Unknown"
     Desconocido
 "Unknown action"
+"Unknown Album"
+"Unknown Artist"
 "Unknown frontend"
 "Unknown Program."
     Programa desconocido
@@ -1169,6 +1215,7 @@
 "User Rating"
 "Value"
     Valor
+"Various Artists"
 "Video"
     Vídeo
 "Video Bitrate"

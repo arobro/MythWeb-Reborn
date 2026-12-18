@@ -1,4 +1,5 @@
 ""
+"#"
 "# Tracks"
 "$1 B"
 "$1 day"
@@ -59,6 +60,7 @@
 "add string"
     条件追加
 "Add this Playlist as a Subplaylist"
+"Add to Queue"
 "Additional Tables"
     追加テーブル
 "Additional tables:"
@@ -74,6 +76,7 @@
     放送日
 "Airtime"
     放送時間
+"Album"
 "Album Listing"
 "Album Tracks"
 "Albums"
@@ -92,6 +95,7 @@
 "All recordings"
     全ての録画
 "All Songs"
+"All songs"
 "ALLOCINETYPE"
 "Allows you to match any string of any length (including zero length)"
 "Allows you to match on a single character"
@@ -113,6 +117,7 @@
 "Are you sure you want to delete the following show?"
     この録画を削除してよろしいですか？
 "Are you sure you want to DELETE THIS SAVED PLAYLIST?"
+"Artist"
 "Artist Listing"
 "Artists"
 "Artists Beginning with %s"
@@ -196,6 +201,7 @@
 "Children's Movies"
 "Choose Genre.."
 "Choose Type"
+"Clear Queue"
 "Clear the current default session"
 "Click to disable Auto Expire"
 "Click to enable Auto Expire"
@@ -217,11 +223,15 @@
     コンテキスト
 "contrast"
     コントラスト
+"Could not load the music library."
+"Could not play this song."
+"Could not save the playlist."
 "Count"
     カウント
 "Cover Image"
 "Create a New Playlist"
 "Create a Random Mix"
+"Create Mix"
 "Create Schedule"
     予約作成
 "Current MythWeb Template"
@@ -263,6 +273,7 @@
 "Delete and rerecord $1"
     削除と録画 $1
 "Delete Forever"
+"Delete the playlist "$1"?"
 "DELETE this Saved Playlist"
 "DeleteKey"
 "Depending on the Search type this is where you enter actual main search commands"
@@ -369,6 +380,9 @@
     周波数ID
 "Friday"
     金曜日
+"From albums"
+"From artists"
+"From genres"
 "Frontends"
 "generic_date"
     %Y %b %e
@@ -380,6 +394,8 @@
 "Genres"
 "Go"
     移動
+"Go to Album"
+"Go to Artist"
 "Google"
 "Group timeslots every"
     タイムスロットグループ数
@@ -480,6 +496,7 @@
 "Length (min)"
     時間 (分)
 "Length in minutes"
+"Library"
 "Listing &quot;Jump to&quot;"
     一覧 &quot;移動&quot;
 "Listing Time Key"
@@ -492,6 +509,7 @@
 "Load Saved Playlists"
 "Load this Saved Playlist"
 "LOADING"
+"Loading library..."
 "Local Server Statistics"
 "LOCKDOWN_NOTICE"
 "LOCKDOWN_NOTICE_2"
@@ -509,6 +527,7 @@
 "Metadata Home Page"
 "Metadata Lookup"
 "Metadata Lookup Error"
+"Minimum rating"
 "minutes"
     分
 "Missing Cover"
@@ -524,6 +543,9 @@
 "More"
 "more"
     追加
+"Most Played Albums"
+"Most Played Artists"
+"Most Played Songs"
 "Move Item Down in Playlist"
 "Move Item Up in Playlist"
 "movie"
@@ -573,8 +595,10 @@
 "New episode"
 "New episodes only"
 "New Group"
+"New Playlist"
 "New Search"
 "New Titles, Premieres"
+"Next"
 "No"
 "NO DATA"
 "No Frontends allow remote control."
@@ -587,6 +611,7 @@
 "No Public Playlists"
 "No recording schedules have been defined."
     予約が設定されていません
+"No songs match your search"
 "No TV configured!"
 "No videos"
 "No. of recordings to keep"
@@ -605,6 +630,7 @@
 "Number of shows"
     番組数
 "Number of Songs"
+"Number of songs"
 "Number of timeslots"
     タイムスロット数
 "Off"
@@ -640,6 +666,7 @@
     一週間
 "Past Year"
     一年間
+"Pause"
 "Paused"
 "Pending"
 "People"
@@ -649,6 +676,9 @@
 "People Search:"
 "Percent of time spent recording"
 "Play"
+"Play All"
+"Play Next"
+"Play Queue"
 "Play Recording on Frontend"
 "Play this Album Now"
 "Play This Playlist Now"
@@ -664,6 +694,7 @@
 "Playlist is empty"
 "Playlist Items"
 "Playlist Name"
+"Playlist name"
 "Playlist renamed successfully"
 "Playlist saved successfully"
 "Playlist: %s"
@@ -692,6 +723,7 @@
 "Preferred Input"
 "Presented by"
     提供
+"Previous"
 "Previous Recording"
 "Previous recordings"
     以前の録画
@@ -723,6 +755,7 @@
 "Queued jobs"
 "Random"
 "Random Items"
+"Random Mix"
 "Random Mix Maker"
 "Random Type"
 "Rating"
@@ -730,6 +763,7 @@
 "Rating:"
 "Recently Added Albums"
 "Recently completed jobs"
+"Recently Played"
 "Recently Played Songs"
 "recgroup"
     グループ
@@ -838,10 +872,15 @@
 "regex: articles"
     An?|The
 "Remote"
+"Remove"
 "Remove Item from Playlist"
+"Rename"
 "Repair Tables"
 "Repeat"
     再開
+"Repeat off"
+"Repeat queue"
+"Repeat song"
 "Reset"
     リセット
 "Reset template and skin to defaults"
@@ -856,6 +895,7 @@
     土曜日
 "Save"
     保存
+"Save as Playlist"
 "Save or Rename the Current Playlist"
 "Save Schedule"
     保存
@@ -904,6 +944,7 @@
 "Searches will be performed against the title of all TV shows"
 "Seas/Ep"
 "Season"
+"Select some items above, or choose All songs."
 "Select the correct show"
 "Server returned invalid data when attempting to retrieve metadata."
 "Server Statistics"
@@ -936,6 +977,7 @@
     すべての番組を表示
 "Showings between"
 "Shows"
+"Shuffle"
 "Skip Ahead"
 "Skip Back"
 "Songs"
@@ -987,6 +1029,7 @@
 "Surround Sound"
 "Tab"
 "Television"
+"The play queue is empty"
 "The requested recording schedule has been deleted."
     要求された予約は既に削除されています。
 "themoviedb"
@@ -997,6 +1040,7 @@
 "This day and time"
 "This episode"
 "This playlist is already loaded!"
+"This playlist is empty"
 "This series"
 "This time"
 "This will overwrite your current, unsaved playlist. Are you sure you want to continue?"
@@ -1054,6 +1098,8 @@
 "Unknown"
     不明
 "Unknown action"
+"Unknown Album"
+"Unknown Artist"
 "Unknown frontend"
 "Unknown Program."
     不明な番組
@@ -1071,6 +1117,7 @@
 "useonairguide"
 "User Rating"
 "Value"
+"Various Artists"
 "Video"
     ビデオ
 "Video Bitrate"

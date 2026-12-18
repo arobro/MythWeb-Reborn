@@ -1,4 +1,5 @@
 ""
+"#"
 "# Tracks"
     # Raidat
 "$1 B"
@@ -87,6 +88,7 @@
     lisää lauseke
 "Add this Playlist as a Subplaylist"
     Lisää tämä Soittolista alisoittolistaksi
+"Add to Queue"
 "Additional Tables"
     Täydentävät taulukot
 "Additional tables:"
@@ -105,6 +107,7 @@
     lähetysaika
 "Airtime"
     Lähetysaika
+"Album"
 "Album Listing"
     Albumilista
 "Album Tracks"
@@ -133,6 +136,7 @@
     Kaikki tallenteet
 "All Songs"
     Kaikki kappaleet
+"All songs"
 "ALLOCINETYPE"
     ALLOCINETYPE
 "Allows you to match any string of any length (including zero length)"
@@ -165,6 +169,7 @@
     Poistetaanko seuraavat ohjelmat?
 "Are you sure you want to DELETE THIS SAVED PLAYLIST?"
     Oletko varma, että haluat POISTAA TÄMÄN TALLENNETUN SOITTOLISTAN?
+"Artist"
 "Artist Listing"
     Artistiluettelo
 "Artists"
@@ -285,6 +290,7 @@
     Valitse lajityyppi..
 "Choose Type"
     Valitse tyyppi
+"Clear Queue"
 "Clear the current default session"
     Tyhjennä nykyinen oletusistunto
 "Click to disable Auto Expire"
@@ -317,6 +323,9 @@
     Konteksti
 "contrast"
     Kontrasti
+"Could not load the music library."
+"Could not play this song."
+"Could not save the playlist."
 "Count"
     Lukumäärä
 "Cover Image"
@@ -325,6 +334,7 @@
     Luo uusi soittolista
 "Create a Random Mix"
     Luo uusi Satunnainen miksaus
+"Create Mix"
 "Create Schedule"
     Ajoita tallennus
 "Current MythWeb Template"
@@ -379,6 +389,7 @@
     Poista ja tallenna uudelleen $1
 "Delete Forever"
     Poista ikuisesti
+"Delete the playlist "$1"?"
 "DELETE this Saved Playlist"
     POISTA tämä tallennettu Soittolista
 "DeleteKey"
@@ -535,6 +546,9 @@
     freqid
 "Friday"
     Perjantai
+"From albums"
+"From artists"
+"From genres"
 "Frontends"
     Käyttöliittymät
 "generic_date"
@@ -549,6 +563,8 @@
     Lajityypit
 "Go"
     Mene
+"Go to Album"
+"Go to Artist"
 "Google"
     Google
 "Group timeslots every"
@@ -690,6 +706,7 @@
     Pituus (min)
 "Length in minutes"
     Kesto minuuteissa
+"Library"
 "Listing &quot;Jump to&quot;"
     Listauksen hyppy
 "Listing Time Key"
@@ -708,6 +725,7 @@
     Lataa tämä tallennettu soittolista
 "LOADING"
     LATAA
+"Loading library..."
 "Local Server Statistics"
     Paikallinen serveristatistiikka
 "LOCKDOWN_NOTICE"
@@ -731,6 +749,7 @@
     Metadatan haku
 "Metadata Lookup Error"
     Metadatan hakuvirhe
+"Minimum rating"
 "minutes"
     minuuttia
 "Missing Cover"
@@ -753,6 +772,9 @@
     Lisää
 "more"
     lisää
+"Most Played Albums"
+"Most Played Artists"
+"Most Played Songs"
 "Move Item Down in Playlist"
     Siirrä kohde alaspäin soittolistassa
 "Move Item Up in Playlist"
@@ -822,10 +844,12 @@
     Vain uudet jaksot
 "New Group"
     Uusi ryhmä
+"New Playlist"
 "New Search"
     Uusi haku
 "New Titles, Premieres"
     Uudet nimikkeet, ensi-illat
+"Next"
 "No"
     ei
 "NO DATA"
@@ -844,6 +868,7 @@
     Ei yleisiä Soittolistoja
 "No recording schedules have been defined."
     Ajoituksia ei määritelty.
+"No songs match your search"
 "No TV configured!"
     Ei määriteltyä TV:tä
 "No videos"
@@ -868,6 +893,7 @@
     Ohjelmien lukumäärä
 "Number of Songs"
     Kappaleiden lukumäärä
+"Number of songs"
 "Number of timeslots"
     Aikalokeroiden lukumäärä
 "Off"
@@ -922,6 +948,7 @@
     Viime viikko
 "Past Year"
     Viime vuosi
+"Pause"
 "Paused"
     Tauotettu
 "Pending"
@@ -936,6 +963,9 @@
     Tallennukseen käytetty aika prosentteina
 "Play"
     Toista
+"Play All"
+"Play Next"
+"Play Queue"
 "Play Recording on Frontend"
     Toista tallenne käyttöliittymässä
 "Play this Album Now"
@@ -966,6 +996,7 @@
     Soittolistan kohteet
 "Playlist Name"
     Soittolistan nimi
+"Playlist name"
 "Playlist renamed successfully"
     Soittolistan nimi vaihdettu onnistuneesti
 "Playlist saved successfully"
@@ -1012,6 +1043,7 @@
     Suosittu syöttö
 "Presented by"
     Esittää
+"Previous"
 "Previous Recording"
     Aiempi tallennus
 "Previous recordings"
@@ -1060,6 +1092,7 @@
     Satunnainen
 "Random Items"
     Satunnaiset kohteet
+"Random Mix"
 "Random Mix Maker"
     Satunnainen miksaaja
 "Random Type"
@@ -1072,6 +1105,7 @@
     Äskettäin lisätyt albumit
 "Recently completed jobs"
     Juuri valmistuneet työt
+"Recently Played"
 "Recently Played Songs"
     Äskettäin soitetut kappaleet
 "recgroup"
@@ -1189,12 +1223,17 @@
     An?|The
 "Remote"
     Etäkäyttö
+"Remove"
 "Remove Item from Playlist"
     Poista kohde Soittolistalta
+"Rename"
 "Repair Tables"
     Korjaa taulukot
 "Repeat"
     Tee uudelleen
+"Repeat off"
+"Repeat queue"
+"Repeat song"
 "Reset"
     Alustus
 "Reset template and skin to defaults"
@@ -1217,6 +1256,7 @@
     Lauantai
 "Save"
     Tallenna?
+"Save as Playlist"
 "Save or Rename the Current Playlist"
     Tallenna tai nimea uudelleen nykyinnen Soittolista
 "Save Schedule"
@@ -1277,6 +1317,7 @@
 "Searches will be performed against the title of all TV shows"
 "Seas/Ep"
 "Season"
+"Select some items above, or choose All songs."
 "Select the correct show"
 "Server returned invalid data when attempting to retrieve metadata."
 "Server Statistics"
@@ -1320,6 +1361,7 @@
     Ohjelmat välillä
 "Shows"
     Ohjelmat
+"Shuffle"
 "Skip Ahead"
     Hyppää eteenpäin
 "Skip Back"
@@ -1392,6 +1434,7 @@
 "Tab"
     Välilehti
 "Television"
+"The play queue is empty"
 "The requested recording schedule has been deleted."
     Ajoitettu tallennus on poistettu
 "themoviedb"
@@ -1405,6 +1448,7 @@
 "This episode"
 "This playlist is already loaded!"
     Tämä Soittolista on jo ladattu!
+"This playlist is empty"
 "This series"
 "This time"
 "This will overwrite your current, unsaved playlist. Are you sure you want to continue?"
@@ -1482,6 +1526,8 @@
 "Unknown"
     Tuntematon
 "Unknown action"
+"Unknown Album"
+"Unknown Artist"
 "Unknown frontend"
 "Unknown Program."
     Tuntematon ohjelma.
@@ -1502,6 +1548,7 @@
 "User Rating"
 "Value"
     Arvo
+"Various Artists"
 "Video"
     Videot
 "Video Bitrate"

@@ -1,4 +1,5 @@
 ""
+"#"
 "# Tracks"
     # Pistas
 "$1 B"
@@ -85,6 +86,7 @@
     añadir cadena
 "Add this Playlist as a Subplaylist"
     Añadir esta Lista de Reproducción como Sublista
+"Add to Queue"
 "Additional Tables"
     Tablas Adicionales
 "Additional tables:"
@@ -103,6 +105,7 @@
     Emisión
 "Airtime"
     Horario
+"Album"
 "Album Listing"
     Listado de Álbumes
 "Album Tracks"
@@ -131,6 +134,7 @@
     Todas las grabaciones
 "All Songs"
     Todas las Canciones
+"All songs"
 "ALLOCINETYPE"
     ALLOCINETYPE
 "Allows you to match any string of any length (including zero length)"
@@ -161,6 +165,7 @@
     ¿Seguro que desea eliminar el siguiente programa?
 "Are you sure you want to DELETE THIS SAVED PLAYLIST?"
     ¿Seguro que desea ELIMINAR ESTA LISTA DE REPRODUCCIÓN GUARDADA?
+"Artist"
 "Artist Listing"
     Lista de Artistas
 "Artists"
@@ -278,6 +283,7 @@
     Elegir Género..
 "Choose Type"
     Elegir Tipo
+"Clear Queue"
 "Clear the current default session"
     Eliminar la sesión predeterminada actual
 "Click to disable Auto Expire"
@@ -307,6 +313,9 @@
 "Context"
     Contexto
 "contrast"
+"Could not load the music library."
+"Could not play this song."
+"Could not save the playlist."
 "Count"
     Cuenta
 "Cover Image"
@@ -315,6 +324,7 @@
     Crear una Nueva Lista de Reproducción
 "Create a Random Mix"
     Crear una Mezcla Aleatoria
+"Create Mix"
 "Create Schedule"
     Crear Programación
 "Current MythWeb Template"
@@ -368,6 +378,7 @@
     Eliminar y regrabar $1
 "Delete Forever"
     Eliminar Para Siempre
+"Delete the playlist "$1"?"
 "DELETE this Saved Playlist"
     ELIMINAR esta Lista de Reproducción Guardada
 "DeleteKey"
@@ -519,6 +530,9 @@
 "freqid"
 "Friday"
     Viernes
+"From albums"
+"From artists"
+"From genres"
 "Frontends"
     Clientes
 "generic_date"
@@ -532,6 +546,8 @@
     Géneros
 "Go"
     Ir
+"Go to Album"
+"Go to Artist"
 "Google"
     Google
 "Group timeslots every"
@@ -664,6 +680,7 @@
     Duración (min)
 "Length in minutes"
     Duración en minutos
+"Library"
 "Listing &quot;Jump to&quot;"
     Lista &quot;Saltar a&quot;
 "Listing Time Key"
@@ -682,6 +699,7 @@
     Cargar esta Lista de Reproducción Guardada
 "LOADING"
     CARGANDO
+"Loading library..."
 "Local Server Statistics"
     Estadísticas del Servidor Local
 "LOCKDOWN_NOTICE"
@@ -706,6 +724,7 @@
     Búsqueda de Metadatos
 "Metadata Lookup Error"
     Error en la Búsqueda de Metadatos
+"Minimum rating"
 "minutes"
     minutos
 "Missing Cover"
@@ -730,6 +749,9 @@
     Más
 "more"
     más
+"Most Played Albums"
+"Most Played Artists"
+"Most Played Songs"
 "Move Item Down in Playlist"
     Mover Elemento Hacia Abajo en la Lista de Reproducción
 "Move Item Up in Playlist"
@@ -797,10 +819,12 @@
     Sólo nuevos episodios
 "New Group"
     Nuevo Grupo
+"New Playlist"
 "New Search"
     Nueva Búsqueda
 "New Titles, Premieres"
     Tí­tulos Nuevos, Estrenos
+"Next"
 "No"
     No
 "NO DATA"
@@ -819,6 +843,7 @@
     No Hay Listas de Reproducción Públicas
 "No recording schedules have been defined."
     No se han definido grabaciones programadas
+"No songs match your search"
 "No TV configured!"
 "No videos"
 "No. of recordings to keep"
@@ -841,6 +866,7 @@
     Número de programas
 "Number of Songs"
     Número de Canciones
+"Number of songs"
 "Number of timeslots"
     Número de franjas horarias
 "Off"
@@ -895,6 +921,7 @@
     La Semana Pasada
 "Past Year"
     El Año Pasado
+"Pause"
 "Paused"
     En Pausa
 "Pending"
@@ -909,6 +936,9 @@
     Porcentaje de tiempo dedicado a grabar
 "Play"
     Reproducir
+"Play All"
+"Play Next"
+"Play Queue"
 "Play Recording on Frontend"
     Reproducir Grabación en el Cliente
 "Play this Album Now"
@@ -939,6 +969,7 @@
     Elementos de la Lista de Reproducción
 "Playlist Name"
     Nombre de la Lista de Reproducción
+"Playlist name"
 "Playlist renamed successfully"
     Nombre de la Lista de Reproducción cambiado con éxito
 "Playlist saved successfully"
@@ -984,6 +1015,7 @@
     Entrada Preferida
 "Presented by"
     Presentado por
+"Previous"
 "Previous Recording"
     Grabación Anterior
 "Previous recordings"
@@ -1031,6 +1063,7 @@
     Aleatorio
 "Random Items"
     Elementos Aleatorios
+"Random Mix"
 "Random Mix Maker"
     Mezclador Aleatorio
 "Random Type"
@@ -1043,6 +1076,7 @@
     Álbumes Recientemente Añadidos
 "Recently completed jobs"
     Tareas recientemente completadas
+"Recently Played"
 "Recently Played Songs"
     Canciones Recientemente Reproducidas
 "recgroup"
@@ -1119,12 +1153,17 @@
     El|L(?:as?|os)
 "Remote"
     Remoto
+"Remove"
 "Remove Item from Playlist"
     Eliminar Elemento de la Lista de Reproducción
+"Rename"
 "Repair Tables"
     Reparar Tablas
 "Repeat"
     Repetir
+"Repeat off"
+"Repeat queue"
+"Repeat song"
 "Reset"
     Reiniciar
 "Reset template and skin to defaults"
@@ -1147,6 +1186,7 @@
     Sábado
 "Save"
     Guardar
+"Save as Playlist"
 "Save or Rename the Current Playlist"
     Guardar o Cambiar Nombre de la Lista de Reproducción Actual
 "Save Schedule"
@@ -1215,6 +1255,7 @@
     Temp/Ep
 "Season"
     Temporada
+"Select some items above, or choose All songs."
 "Select the correct show"
     Seleccione el programa correcto
 "Server returned invalid data when attempting to retrieve metadata."
@@ -1254,6 +1295,7 @@
     Pases entre
 "Shows"
     Programas
+"Shuffle"
 "Skip Ahead"
     Saltar Adelante
 "Skip Back"
@@ -1328,6 +1370,7 @@
     Tab
 "Television"
     Televisión
+"The play queue is empty"
 "The requested recording schedule has been deleted."
     La programación solicitada ha sido eliminada.
 "themoviedb"
@@ -1344,6 +1387,7 @@
     Este episodio
 "This playlist is already loaded!"
     ¡Esta lista de reproducción ya está cargada!
+"This playlist is empty"
 "This series"
     Esta serie
 "This time"
@@ -1426,6 +1470,8 @@
     Desconocido
 "Unknown action"
     Acción desconocida
+"Unknown Album"
+"Unknown Artist"
 "Unknown frontend"
     Cliente desconocido
 "Unknown Program."
@@ -1447,6 +1493,7 @@
     Puntuación del Usuario
 "Value"
     Valor
+"Various Artists"
 "Video"
     Vídeo
 "Video Bitrate"

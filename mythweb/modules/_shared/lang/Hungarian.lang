@@ -1,4 +1,5 @@
 ""
+"#"
 "# Tracks"
     # Sáv
 "$1 B"
@@ -82,6 +83,7 @@
     Szöveg hozzáadása
 "Add this Playlist as a Subplaylist"
     Add hozzá ezt a lejátszsi listát, mint al-lejátszási listát
+"Add to Queue"
 "Additional Tables"
     További táblák
 "Additional tables:"
@@ -99,6 +101,7 @@
     Adás dátuma
 "Airtime"
     Adás ideje
+"Album"
 "Album Listing"
     Album lista
 "Album Tracks"
@@ -127,6 +130,7 @@
     Összes felvétel
 "All Songs"
     Összes zeneszám
+"All songs"
 "ALLOCINETYPE"
     Allo Cin&eacute;
 "Allows you to match any string of any length (including zero length)"
@@ -153,6 +157,7 @@
     Valóban törlöd a következő műsort?
 "Are you sure you want to DELETE THIS SAVED PLAYLIST?"
     Valóban törlöd ezt az elmentett lejátszási listát?
+"Artist"
 "Artist Listing"
     Előadók listája
 "Artists"
@@ -270,6 +275,7 @@
     Műfaj választás...
 "Choose Type"
     Tipus választás
+"Clear Queue"
 "Clear the current default session"
 "Click to disable Auto Expire"
     Kattints az automatikus lejárat letiltásához
@@ -297,6 +303,9 @@
     Összetevő
 "contrast"
     kontraszt
+"Could not load the music library."
+"Could not play this song."
+"Could not save the playlist."
 "Count"
     Számláló
 "Cover Image"
@@ -304,6 +313,7 @@
     Új lejátszólista készítése
 "Create a Random Mix"
     Véletlen mix készítése
+"Create Mix"
 "Create Schedule"
     Program előállítása
 "Current MythWeb Template"
@@ -358,6 +368,7 @@
     Töröl és újravesz: $1
 "Delete Forever"
     Véglegesen töröl
+"Delete the playlist "$1"?"
 "DELETE this Saved Playlist"
     Törli ezt a mentett lejátszólistát
 "DeleteKey"
@@ -498,6 +509,9 @@
     freqid
 "Friday"
     Péntek
+"From albums"
+"From artists"
+"From genres"
 "Frontends"
     Lejátszók
 "generic_date"
@@ -511,6 +525,8 @@
     Műfajok
 "Go"
     Gyerünk
+"Go to Album"
+"Go to Artist"
 "Google"
     Google
 "Group timeslots every"
@@ -642,6 +658,7 @@
 "Length (min)"
     Hossz (perc)
 "Length in minutes"
+"Library"
 "Listing &quot;Jump to&quot;"
     &quot;Ugrás&quot Listázás;
 "Listing Time Key"
@@ -660,6 +677,7 @@
     Ezen lejátszási lista betöltése
 "LOADING"
     BETÖLTÉS
+"Loading library..."
 "Local Server Statistics"
     Helyi szerver statisztikák
 "LOCKDOWN_NOTICE"
@@ -679,6 +697,7 @@
 "Metadata Home Page"
 "Metadata Lookup"
 "Metadata Lookup Error"
+"Minimum rating"
 "minutes"
     perc
 "Missing Cover"
@@ -697,6 +716,9 @@
     Több
 "more"
     több
+"Most Played Albums"
+"Most Played Artists"
+"Most Played Songs"
 "Move Item Down in Playlist"
     Bejegyzés mozgatása lefelé a lejátszólistában
 "Move Item Up in Playlist"
@@ -761,10 +783,12 @@
 "New episodes only"
 "New Group"
     Új csoport
+"New Playlist"
 "New Search"
     Új keresés
 "New Titles, Premieres"
     Újdonságok, Bemutatók
+"Next"
 "No"
 "NO DATA"
     NINCS ADAT
@@ -780,6 +804,7 @@
     Nincs nyilvános lejátszólista
 "No recording schedules have been defined."
     A felvételi szabálytábla üres.
+"No songs match your search"
 "No TV configured!"
 "No videos"
 "No. of recordings to keep"
@@ -801,6 +826,7 @@
     Műsorok száma
 "Number of Songs"
     Zeneszámok száma
+"Number of songs"
 "Number of timeslots"
     Időkeretek száma
 "Off"
@@ -846,6 +872,7 @@
     Múlt hét
 "Past Year"
     Tavaly
+"Pause"
 "Paused"
     Szüneteltetve
 "Pending"
@@ -859,6 +886,9 @@
     A felvételből eltelt idő százalékosan
 "Play"
     Lejátszás
+"Play All"
+"Play Next"
+"Play Queue"
 "Play Recording on Frontend"
     Felvétel lejátszása a Frontenden
 "Play this Album Now"
@@ -889,6 +919,7 @@
     A lejátszólista elemei
 "Playlist Name"
     A lejátszó lista neve
+"Playlist name"
 "Playlist renamed successfully"
     A lejátszó lista sikeresen átnevezeve
 "Playlist saved successfully"
@@ -924,6 +955,7 @@
     Felvételi bemenet
 "Presented by"
     Készítette
+"Previous"
 "Previous Recording"
     Korábbi felvétel
 "Previous recordings"
@@ -963,6 +995,7 @@
     Véletlen
 "Random Items"
     Véletlen elemek
+"Random Mix"
 "Random Mix Maker"
     Véletlen mix készítő
 "Random Type"
@@ -974,6 +1007,7 @@
     Nemrég hozzáadott album
 "Recently completed jobs"
     Nemrég befejezett munkák
+"Recently Played"
 "Recently Played Songs"
     Nemrég lejátszott dalok
 "recgroup"
@@ -1088,12 +1122,17 @@
     An?|The
 "Remote"
     Távoli
+"Remove"
 "Remove Item from Playlist"
     Bejegyzés törlése a lejátszólistából
+"Rename"
 "Repair Tables"
     Táblák javítása
 "Repeat"
     Rerun
+"Repeat off"
+"Repeat queue"
+"Repeat song"
 "Reset"
     Reset
 "Reset template and skin to defaults"
@@ -1115,6 +1154,7 @@
     Szombat
 "Save"
     Mentés
+"Save as Playlist"
 "Save or Rename the Current Playlist"
     Menti vagy átnevezi a jelenelegi lejátszási listát
 "Save Schedule"
@@ -1174,6 +1214,7 @@
 "Searches will be performed against the title of all TV shows"
 "Seas/Ep"
 "Season"
+"Select some items above, or choose All songs."
 "Select the correct show"
 "Server returned invalid data when attempting to retrieve metadata."
 "Server Statistics"
@@ -1221,6 +1262,7 @@
     Műsorok ezek között
 "Shows"
     Műsorok
+"Shuffle"
 "Skip Ahead"
     Léptetés Előre
 "Skip Back"
@@ -1293,6 +1335,7 @@
 "Tab"
     Tab
 "Television"
+"The play queue is empty"
 "The requested recording schedule has been deleted."
     A kért felvételi bejegyzés törölve lett.
 "themoviedb"
@@ -1306,6 +1349,7 @@
 "This episode"
 "This playlist is already loaded!"
     Ez a lejétszólista már be van töltve!
+"This playlist is empty"
 "This series"
 "This time"
 "This will overwrite your current, unsaved playlist. Are you sure you want to continue?"
@@ -1383,6 +1427,8 @@
     Ismeretlen
 "Unknown action"
     Ismeretlen művelet
+"Unknown Album"
+"Unknown Artist"
 "Unknown frontend"
     Ismeretlen frontend
 "Unknown Program."
@@ -1404,6 +1450,7 @@
 "User Rating"
 "Value"
     Érték
+"Various Artists"
 "Video"
     Video
 "Video Bitrate"

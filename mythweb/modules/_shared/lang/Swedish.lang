@@ -1,4 +1,5 @@
 ""
+"#"
 "# Tracks"
     # Låtar
 "$1 B"
@@ -91,6 +92,7 @@
     lägg till sträng
 "Add this Playlist as a Subplaylist"
     Lägg till denna spellista som en underspellista
+"Add to Queue"
 "Additional Tables"
     Ytterligare tabeller
 "Additional tables:"
@@ -109,6 +111,7 @@
     datum
 "Airtime"
     Sändningstid
+"Album"
 "Album Listing"
     Albumlistning
 "Album Tracks"
@@ -137,6 +140,7 @@
     Alla inspelningar
 "All Songs"
     Alla sånger
+"All songs"
 "ALLOCINETYPE"
 "Allows you to match any string of any length (including zero length)"
     Låter dig matcha godtycklig sträng av godtycklig längd
@@ -167,6 +171,7 @@
     Är du säker på att du vill ta bort följande inspelning?
 "Are you sure you want to DELETE THIS SAVED PLAYLIST?"
     Är du säker på att du vill TA BORT DENNA SPARADE SPELLISTA?
+"Artist"
 "Artist Listing"
     Artistlistning
 "Artists"
@@ -287,6 +292,7 @@
     Välj genre..
 "Choose Type"
     Välj typ
+"Clear Queue"
 "Clear the current default session"
     Rensa nuvarande standardsession
 "Click to disable Auto Expire"
@@ -319,6 +325,9 @@
     Sammanhang
 "contrast"
     kontrast
+"Could not load the music library."
+"Could not play this song."
+"Could not save the playlist."
 "Count"
     Antal
 "Cover Image"
@@ -327,6 +336,7 @@
     Skapa ny spellista
 "Create a Random Mix"
     Skapa slumpvis mix
+"Create Mix"
 "Create Schedule"
     Schemalägg
 "Current MythWeb Template"
@@ -383,6 +393,7 @@
     Radera och återinspela $1
 "Delete Forever"
     Radera För alltid
+"Delete the playlist "$1"?"
 "DELETE this Saved Playlist"
     RADERA denna sparade spellista
 "DeleteKey"
@@ -539,6 +550,9 @@
     frekvens-id
 "Friday"
     Fredag
+"From albums"
+"From artists"
+"From genres"
 "Frontends"
     Frontend
 "generic_date"
@@ -553,6 +567,8 @@
     Genrer
 "Go"
     Gå
+"Go to Album"
+"Go to Artist"
 "Google"
     Google
 "Group timeslots every"
@@ -695,6 +711,7 @@
     Längd (min)
 "Length in minutes"
     Längd i minuter
+"Library"
 "Listing &quot;Jump to&quot;"
     TV-tablå &quot;Gå till&quot;
 "Listing Time Key"
@@ -713,6 +730,7 @@
     Ladda denna sparade spellista
 "LOADING"
     LADDAR
+"Loading library..."
 "Local Server Statistics"
     Lokal serverstatistik
 "LOCKDOWN_NOTICE"
@@ -736,6 +754,7 @@
 "Metadata Home Page"
 "Metadata Lookup"
 "Metadata Lookup Error"
+"Minimum rating"
 "minutes"
     minuter
 "Missing Cover"
@@ -758,6 +777,9 @@
     Mer
 "more"
     mer
+"Most Played Albums"
+"Most Played Artists"
+"Most Played Songs"
 "Move Item Down in Playlist"
     Flytta post nedåt i spellista
 "Move Item Up in Playlist"
@@ -827,10 +849,12 @@
     Endast nya avsnitt
 "New Group"
     Ny grupp
+"New Playlist"
 "New Search"
     Ny sökning
 "New Titles, Premieres"
     Nya titlar, premiärer
+"Next"
 "No"
     Nej
 "NO DATA"
@@ -851,6 +875,7 @@
     Inga publika spellistor
 "No recording schedules have been defined."
     Inga schemalagda inspelningar har definierats.
+"No songs match your search"
 "No TV configured!"
     Ingen TV konfigurerad
 "No videos"
@@ -875,6 +900,7 @@
     Antal visningar
 "Number of Songs"
     Antal låtar
+"Number of songs"
 "Number of timeslots"
     Antal tidsluckor
 "Off"
@@ -927,6 +953,7 @@
     Senaste veckan
 "Past Year"
     Senaste året
+"Pause"
 "Paused"
     Pausad
 "Pending"
@@ -941,6 +968,9 @@
     Procent av tid i inspelningsläge
 "Play"
     Spela
+"Play All"
+"Play Next"
+"Play Queue"
 "Play Recording on Frontend"
     Spela inspelning på Frontend
 "Play this Album Now"
@@ -973,6 +1003,7 @@
     Spellistposter
 "Playlist Name"
     Namn på spellista
+"Playlist name"
 "Playlist renamed successfully"
     Namnbyte på spellista lyckades
 "Playlist saved successfully"
@@ -1019,6 +1050,7 @@
     Föredragen källa
 "Presented by"
     Presenteras av
+"Previous"
 "Previous Recording"
     Föregående Inspelning
 "Previous recordings"
@@ -1067,6 +1099,7 @@
     Slumpvis
 "Random Items"
     Slumpvisa poster
+"Random Mix"
 "Random Mix Maker"
     Slumpmixskapare
 "Random Type"
@@ -1079,6 +1112,7 @@
     Nyligen tillagda album
 "Recently completed jobs"
     Nyligen färdiga jobb
+"Recently Played"
 "Recently Played Albums"
     Nyligen spelade album
 "Recently Played Songs"
@@ -1199,12 +1233,17 @@
     An?|The|En|Ett|Den|De|Det
 "Remote"
     Fjärr
+"Remove"
 "Remove Item from Playlist"
     Ta bort post från spellista
+"Rename"
 "Repair Tables"
     Reparera tabeller
 "Repeat"
     Repris
+"Repeat off"
+"Repeat queue"
+"Repeat song"
 "Reset"
     Återställ
 "Reset template and skin to defaults"
@@ -1227,6 +1266,7 @@
     Lördag
 "Save"
     Spara
+"Save as Playlist"
 "Save or Rename the Current Playlist"
     Spara eller byt namn på aktuell spellista
 "Save Schedule"
@@ -1295,6 +1335,7 @@
     Säs/avs
 "Season"
     Säsong
+"Select some items above, or choose All songs."
 "Select the correct show"
     Välj rätt show
 "Server returned invalid data when attempting to retrieve metadata."
@@ -1341,6 +1382,7 @@
     Visningar mellan
 "Shows"
     Program
+"Shuffle"
 "Skip Ahead"
     Hoppa Framåt
 "Skip Back"
@@ -1417,6 +1459,7 @@
     Tab
 "Television"
     Television
+"The play queue is empty"
 "The requested recording schedule has been deleted."
     Det begärda inspelningsschemat har tagits bort.
 "themoviedb"
@@ -1434,6 +1477,7 @@
     Detta avsnitt
 "This playlist is already loaded!"
     Denna spellista har redan laddats!
+"This playlist is empty"
 "This series"
     Denna serie
 "This time"
@@ -1523,6 +1567,8 @@
     Okänd
 "Unknown action"
     Okänd händelse
+"Unknown Album"
+"Unknown Artist"
 "Unknown frontend"
     Okänd frontend
 "Unknown Program."
@@ -1545,6 +1591,7 @@
     Användarbetyg
 "Value"
     Värde
+"Various Artists"
 "Video"
     Video
 "Video Bitrate"

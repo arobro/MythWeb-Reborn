@@ -1,4 +1,5 @@
 ""
+"#"
 "# Tracks"
     n° Pistes
 "$1 B"
@@ -93,6 +94,7 @@
     Ajouter condition
 "Add this Playlist as a Subplaylist"
     Ajouter cette liste de lecture comme sous-liste
+"Add to Queue"
 "Additional Tables"
     Tables supplémentaires
 "Additional tables:"
@@ -111,6 +113,7 @@
     date de diffusion
 "Airtime"
     Heure de diffusion
+"Album"
 "Album Listing"
     Liste de l'album
 "Album Tracks"
@@ -139,6 +142,7 @@
     Tous les enregistrements
 "All Songs"
     Tous les morceaux
+"All songs"
 "ALLOCINETYPE"
     AlloCiné
 "Allows you to match any string of any length (including zero length)"
@@ -171,6 +175,7 @@
     Êtes-vous sûr de vouloir supprimer cette émission ?
 "Are you sure you want to DELETE THIS SAVED PLAYLIST?"
     Êtes-vous sur de vouloir SUPPRIMER CETTE LISTE DE LECTURE SAUVEGARDÉE ?
+"Artist"
 "Artist Listing"
     Liste des artistes
 "Artists"
@@ -292,6 +297,7 @@
     Choisir le genre...
 "Choose Type"
     Choisir le type
+"Clear Queue"
 "Clear the current default session"
     Réinitialiser la session par défaut courante
 "Click to disable Auto Expire"
@@ -324,6 +330,9 @@
     Contexte
 "contrast"
     contraste
+"Could not load the music library."
+"Could not play this song."
+"Could not save the playlist."
 "Count"
     Compte
 "Cover Image"
@@ -332,6 +341,7 @@
     Créer une nouvelle liste de lecture
 "Create a Random Mix"
     Créer un mélange aléatoire
+"Create Mix"
 "Create Schedule"
     Créer une programmation
 "Current MythWeb Template"
@@ -388,6 +398,7 @@
     Supprimer et réenregistrer $1
 "Delete Forever"
     Supprimer définitivement
+"Delete the playlist "$1"?"
 "DELETE this Saved Playlist"
     SUPPRIMER cette liste de lecture sauvegardée
 "DeleteKey"
@@ -544,6 +555,9 @@
     freqid
 "Friday"
     Vendredi
+"From albums"
+"From artists"
+"From genres"
 "Frontends"
     Frontaux
 "generic_date"
@@ -558,6 +572,8 @@
     Genres
 "Go"
     Aller
+"Go to Album"
+"Go to Artist"
 "Google"
     Google
 "Group timeslots every"
@@ -700,6 +716,7 @@
     Durée (min)
 "Length in minutes"
     Durée en minutes
+"Library"
 "Listing &quot;Jump to&quot;"
     Guide : "Aller à"
 "Listing Time Key"
@@ -718,6 +735,7 @@
     Charger cette liste de lecture sauvegardée
 "LOADING"
     CHARGEMENT EN COURS
+"Loading library..."
 "Local Server Statistics"
     Statistiques du serveur local
 "LOCKDOWN_NOTICE"
@@ -744,6 +762,7 @@
     Recherche des métadonnées
 "Metadata Lookup Error"
     Erreur lors de la rcherche des métadonnées
+"Minimum rating"
 "minutes"
     minutes
 "Missing Cover"
@@ -766,6 +785,9 @@
     Plus
 "more"
     plus
+"Most Played Albums"
+"Most Played Artists"
+"Most Played Songs"
 "Move Item Down in Playlist"
     Déplacer l'élément vers le bas de la liste de lecture
 "Move Item Up in Playlist"
@@ -836,10 +858,12 @@
     Seulement les nouveaux épisodes
 "New Group"
     Nouveau groupe
+"New Playlist"
 "New Search"
     Nouvelle recherche
 "New Titles, Premieres"
     Nouveaux titres, Inédits
+"Next"
 "No"
     Non
 "NO DATA"
@@ -860,6 +884,7 @@
     Aucune liste de lecture publique
 "No recording schedules have been defined."
     Aucune programmation d'enregistrement n'a été définie
+"No songs match your search"
 "No TV configured!"
     Pas de configuration TV!
 "No videos"
@@ -886,6 +911,7 @@
     Nombre de diffusions
 "Number of Songs"
     Nombre de morceaux
+"Number of songs"
 "Number of timeslots"
     Nombre de tranches horaires
 "Off"
@@ -940,6 +966,7 @@
     Semaine dernière
 "Past Year"
     Année dernière
+"Pause"
 "Paused"
     En pause
 "Pending"
@@ -954,6 +981,9 @@
     Pourcentage de temps passé à enregistrer
 "Play"
     Lecture
+"Play All"
+"Play Next"
+"Play Queue"
 "Play Recording on Frontend"
     Lire l'enregistrement sur le frontal
 "Play this Album Now"
@@ -986,6 +1016,7 @@
     Éléments de la liste de lecture
 "Playlist Name"
     Nom de la liste de lecture
+"Playlist name"
 "Playlist renamed successfully"
     Liste de lecture renommée avec succès
 "Playlist saved successfully"
@@ -1032,6 +1063,7 @@
     Entrée préférée
 "Presented by"
     Présenté par
+"Previous"
 "Previous Recording"
     Enregistrement précédent
 "Previous recordings"
@@ -1080,6 +1112,7 @@
     Aléatoire
 "Random Items"
     Éléments aléatoires
+"Random Mix"
 "Random Mix Maker"
     Créateur de liste aléatoire
 "Random Type"
@@ -1092,6 +1125,7 @@
     Albums récemment ajoutés
 "Recently completed jobs"
     Tâches récemment complétées
+"Recently Played"
 "Recently Played Albums"
     Albums récemment écoutés
 "Recently Played Songs"
@@ -1212,12 +1246,17 @@
     Un?|Le|La|Les
 "Remote"
     Télécommande
+"Remove"
 "Remove Item from Playlist"
     Supprimer l'élément de la liste de lecture
+"Rename"
 "Repair Tables"
     Réparer les tables
 "Repeat"
     Rediffusion
+"Repeat off"
+"Repeat queue"
+"Repeat song"
 "Reset"
     Réinitialiser
 "Reset template and skin to defaults"
@@ -1240,6 +1279,7 @@
     Samedi
 "Save"
     Sauvegarder
+"Save as Playlist"
 "Save or Rename the Current Playlist"
     Sauvegarder ou renommer la liste de lecture actuelle
 "Save Schedule"
@@ -1308,6 +1348,7 @@
     Sais/Ép
 "Season"
     Saison
+"Select some items above, or choose All songs."
 "Select the correct show"
     Sélectionner le bon programme
 "Server returned invalid data when attempting to retrieve metadata."
@@ -1356,6 +1397,7 @@
     Diffusions entre
 "Shows"
     Émissions
+"Shuffle"
 "Skip Ahead"
     Saut avant
 "Skip Back"
@@ -1432,6 +1474,7 @@
     Tab
 "Television"
     Télévision
+"The play queue is empty"
 "The requested recording schedule has been deleted."
     La programmation d'enregistrement demandée a été supprimée.
 "themoviedb"
@@ -1450,6 +1493,7 @@
     Cet épisode
 "This playlist is already loaded!"
     Cette liste de lecture est déjà chargée !
+"This playlist is empty"
 "This series"
     Cette série
 "This time"
@@ -1540,6 +1584,8 @@
     Inconnu
 "Unknown action"
     Action inconnue
+"Unknown Album"
+"Unknown Artist"
 "Unknown frontend"
     Frontal inconnu
 "Unknown Program."
@@ -1562,6 +1608,7 @@
     Évaluation des utilisateurs
 "Value"
     Valeur
+"Various Artists"
 "Video"
     Vidéo
 "Video Bitrate"

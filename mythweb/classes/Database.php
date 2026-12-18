@@ -137,7 +137,7 @@ class Database {
     // Loop
         foreach ($args as $arg) {
             if (is_array($arg)) {
-                $new_args += Database::smart_args($arg);
+                $new_args = array_merge($new_args, Database::smart_args($arg));
             }
             else {
                 $new_args[] = $arg;

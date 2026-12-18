@@ -9,34 +9,15 @@
  *
  **/
 
-// Raw passthrough?
-    if (substr($Path[1], -3) == '.js') {
-        readfile('modules/music/'.$Path[1]);
-        exit;
-    }
-
-// Load the modules we'll need
-    if (in_array($Path[1], array('mp3act_js.js.php', 'mp3act_hidden.php'))) {
-        require_once 'modules/music/'.$Path[1];
-        exit;
-    }
-
 // Streaming handler will exit on its own
-    if ($Path[1] == 'stream') {
+    if (($Path[1] ?? '') == 'stream') {
         require_once 'modules/music/stream.php';
     }
 
-// Too many messy headers/cookies errors in the main script -- wrapper it
-// to avoid them.
-    ob_start();
-
-// Load the main module
-    require_once 'modules/music/mp3act_main.php';
-
-/**
- * Print the music streaming base URL.  Defined here because it's used by a
- * couple of different files called above.
- **/
-    function stream_url() {
-        return root_auth_url.'music/';
+// JSON API will exit on its own
+    if (($Path[1] ?? '') == 'api') {
+        require_once 'modules/music/api.php';
     }
+
+// Load the player
+    require_once tmpl_dir.'music.php';

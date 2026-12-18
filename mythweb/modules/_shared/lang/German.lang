@@ -1,4 +1,5 @@
 ""
+"#"
 "# Tracks"
     # Lieder
 "$1 B"
@@ -91,6 +92,7 @@
     weitere
 "Add this Playlist as a Subplaylist"
     Diese Wiedergabeliste als Unterwiedergabeliste hinzufügen
+"Add to Queue"
 "Additional Tables"
     zus. Tabellen
 "Additional tables:"
@@ -109,6 +111,7 @@
     Sendezeit
 "Airtime"
     Sendezeit
+"Album"
 "Album Listing"
     Nach Alben
 "Album Tracks"
@@ -137,6 +140,7 @@
     Alle Aufnahmen
 "All Songs"
     Alle Lieder
+"All songs"
 "ALLOCINETYPE"
     ALLOCINETYPE
 "Allows you to match any string of any length (including zero length)"
@@ -169,6 +173,7 @@
     Diese Aufnahme wirklich löschen?
 "Are you sure you want to DELETE THIS SAVED PLAYLIST?"
     Sind Sie sicher, daß Sie diese gespeicherte Wiedergabeliste löschen wollen?
+"Artist"
 "Artist Listing"
     Nach Interpreten
 "Artists"
@@ -289,6 +294,7 @@
     Genre wählen..
 "Choose Type"
     Typ wählen
+"Clear Queue"
 "Clear the current default session"
     Derzeitige Standardsitzung löschen
 "Click to disable Auto Expire"
@@ -321,6 +327,9 @@
     Kontext
 "contrast"
     Kontrast
+"Could not load the music library."
+"Could not play this song."
+"Could not save the playlist."
 "Count"
     Gesamt
 "Cover Image"
@@ -329,6 +338,7 @@
     Neue Wiedergabeliste anlegen
 "Create a Random Mix"
     Zufälligen Mix erzeugen
+"Create Mix"
 "Create Schedule"
     Speichern
 "Current MythWeb Template"
@@ -385,6 +395,7 @@
     Löschen und &quot;$1&quot; erneut aufnehmen
 "Delete Forever"
     Für immer löschen
+"Delete the playlist "$1"?"
 "DELETE this Saved Playlist"
     Gespeicherte Wiedergabeliste löschen
 "DeleteKey"
@@ -541,6 +552,9 @@
     Kanal
 "Friday"
     Freitag
+"From albums"
+"From artists"
+"From genres"
 "Frontends"
     Frontends
 "generic_date"
@@ -555,6 +569,8 @@
     Genre
 "Go"
     Los
+"Go to Album"
+"Go to Artist"
 "Google"
     Google
 "Group timeslots every"
@@ -691,6 +707,7 @@
     Dauer (Min.)
 "Length in minutes"
     Dauer in Minuten
+"Library"
 "Listing &quot;Jump to&quot;"
     TV-Programm &quot;Gehe zu&quot;
 "Listing Time Key"
@@ -709,6 +726,7 @@
     Diese gespeicherte Wiedergabeliste laden
 "LOADING"
     LADE
+"Loading library..."
 "Local Server Statistics"
     lokale Serverstatistik
 "LOCKDOWN_NOTICE"
@@ -733,6 +751,7 @@
     Metadaten nachschlagen
 "Metadata Lookup Error"
     Fehler beim Metadaten nachschlagen
+"Minimum rating"
 "minutes"
     Minuten
 "Missing Cover"
@@ -755,6 +774,9 @@
     Mehr
 "more"
     mehr
+"Most Played Albums"
+"Most Played Artists"
+"Most Played Songs"
 "Move Item Down in Playlist"
     In der Wiedergabeliste nach unten verschieben
 "Move Item Up in Playlist"
@@ -822,10 +844,12 @@
     nur neue Folgen
 "New Group"
     Neue Gruppe
+"New Playlist"
 "New Search"
     Neue Suche
 "New Titles, Premieres"
     Neue Sendungen, Erstausstrahlungen
+"Next"
 "No"
     Nein
 "NO DATA"
@@ -846,6 +870,7 @@
     Keine öffentlichen Wiedergabelisten
 "No recording schedules have been defined."
     Keine Aufnahmen geplant.
+"No songs match your search"
 "No TV configured!"
 "No videos"
     Keine Videos
@@ -869,6 +894,7 @@
     Anzahl Sendungen
 "Number of Songs"
     Anzahl Lieder
+"Number of songs"
 "Number of timeslots"
     Anzahl der Zeitfenster
 "Off"
@@ -923,6 +949,7 @@
     Letzte Woche
 "Past Year"
     Letztes Jahr
+"Pause"
 "Paused"
     Pause
 "Pending"
@@ -937,6 +964,9 @@
     Prozentuale Aufnahmezeit
 "Play"
     Abspielen
+"Play All"
+"Play Next"
+"Play Queue"
 "Play Recording on Frontend"
     die Aufnahme im Frontend abspielen
 "Play this Album Now"
@@ -969,6 +999,7 @@
     Wiedergabeliste Einträge
 "Playlist Name"
     Name der Wiedergabeliste
+"Playlist name"
 "Playlist renamed successfully"
     Playlist umbenannt
 "Playlist saved successfully"
@@ -1015,6 +1046,7 @@
     bevorzugte Quelle
 "Presented by"
     Präsentiert von
+"Previous"
 "Previous Recording"
     alte Aufnahme
 "Previous recordings"
@@ -1063,6 +1095,7 @@
     Zufall
 "Random Items"
     Zufällige Einträge
+"Random Mix"
 "Random Mix Maker"
     Zufälliger Mix
 "Random Type"
@@ -1075,6 +1108,7 @@
     Neueste Alben
 "Recently completed jobs"
     Zuletzt fertiggestellte Aufträge
+"Recently Played"
 "Recently Played Albums"
     Zuletzt gespielte Alben
 "Recently Played Songs"
@@ -1195,12 +1229,17 @@
     D(e[rmn]|ie|as)
 "Remote"
     Fernsteuerung
+"Remove"
 "Remove Item from Playlist"
     Eintrag aus der Wiedergabeliste entfernen
+"Rename"
 "Repair Tables"
     Tabellen reparieren
 "Repeat"
     Wiederholung
+"Repeat off"
+"Repeat queue"
+"Repeat song"
 "Reset"
     Zurücksetzen
 "Reset template and skin to defaults"
@@ -1223,6 +1262,7 @@
     Samstag
 "Save"
     Speichern
+"Save as Playlist"
 "Save or Rename the Current Playlist"
     Wiedergabeliste speichern oder umbenennen
 "Save Schedule"
@@ -1291,6 +1331,7 @@
     "Sta/Fol"
 "Season"
     Staffel
+"Select some items above, or choose All songs."
 "Select the correct show"
     Wählen Sie die richtige Sendung
 "Server returned invalid data when attempting to retrieve metadata."
@@ -1332,6 +1373,7 @@
     zwischen
 "Shows"
     Sendungen
+"Shuffle"
 "Skip Ahead"
     springe vor
 "Skip Back"
@@ -1408,6 +1450,7 @@
     Tab
 "Television"
     Fernsehen
+"The play queue is empty"
 "The requested recording schedule has been deleted."
     Die geplante Aufnahme wurde gelöscht.
 "themoviedb"
@@ -1426,6 +1469,7 @@
     Diese Folge
 "This playlist is already loaded!"
     Wiedergabeliste bereits geladen!
+"This playlist is empty"
 "This series"
     Diese Serie
 "This time"
@@ -1516,6 +1560,8 @@
     Unbekannt
 "Unknown action"
     Unbekannte Funktion
+"Unknown Album"
+"Unknown Artist"
 "Unknown frontend"
     Unbekanntes Frontend
 "Unknown Program."
@@ -1538,6 +1584,7 @@
     Bewertung
 "Value"
     Wert
+"Various Artists"
 "Video"
     Video
 "Video Bitrate"

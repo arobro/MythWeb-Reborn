@@ -1,4 +1,5 @@
 ""
+"#"
 "# Tracks"
     # Τραγούδια
 "$1 B"
@@ -87,6 +88,7 @@
     προσθήκη κειμένου
 "Add this Playlist as a Subplaylist"
     Ενσωμάτωση αυτής της λίστας σε άλλη
+"Add to Queue"
 "Additional Tables"
     Επιπρόσθετοι Πίνακες
 "Additional tables:"
@@ -105,6 +107,7 @@
     Ημερομηνία Προβολής
 "Airtime"
     Ώρα προβολής
+"Album"
 "Album Listing"
     Λίστα Δίσκων
 "Album Tracks"
@@ -133,6 +136,7 @@
     Όλες οι εγγραφές
 "All Songs"
     Όλα τα Τραγούδια
+"All songs"
 "ALLOCINETYPE"
 "Allows you to match any string of any length (including zero length)"
     Σας επιτρέπει να ταιριάξετε οποιοδήποτε κείμενο οποιουδήποτε μήκους (ακόμα και μηδενικού)
@@ -164,6 +168,7 @@
     Σίγουρα θέλετε να διαγράψετε την εκπομπή;
 "Are you sure you want to DELETE THIS SAVED PLAYLIST?"
     Σίγουρα θέλετε να ΔΙΑΓΡΑΨΕΤΕ ΤΗΝ ΑΠΟΘΗΚΕΥΜΕΝΗ ΛΙΣΤΑ;
+"Artist"
 "Artist Listing"
     Λίστα Καλλιτεχνών
 "Artists"
@@ -284,6 +289,7 @@
     Επιλέξτε Είδος..
 "Choose Type"
     Επιλέξτε Τύπο
+"Clear Queue"
 "Clear the current default session"
     Διαγραφή της τρέχουσας συνεδρίας
 "Click to disable Auto Expire"
@@ -316,6 +322,9 @@
     Πλαίσιο
 "contrast"
     αντίθεση
+"Could not load the music library."
+"Could not play this song."
+"Could not save the playlist."
 "Count"
     Μέτρηση
 "Cover Image"
@@ -324,6 +333,7 @@
     Δημιουργία Νέας Λίστας
 "Create a Random Mix"
     Δημιουργία Τυχαίας Μίξης
+"Create Mix"
 "Create Schedule"
     Προγραμματισμός Εγγραφής
 "Current MythWeb Template"
@@ -378,6 +388,7 @@
     Διαγραφή και επανεγγραφή $1
 "Delete Forever"
     Οριστική Διαγραφή
+"Delete the playlist "$1"?"
 "DELETE this Saved Playlist"
 "DeleteKey"
 "Depending on the Search type this is where you enter actual main search commands"
@@ -528,6 +539,9 @@
     αναγνωριστικό συχνότητας
 "Friday"
     Παρασκευή
+"From albums"
+"From artists"
+"From genres"
 "Frontends"
 "generic_date"
 "generic_time"
@@ -539,6 +553,8 @@
     Κατηγορίες
 "Go"
     Πήγαινε
+"Go to Album"
+"Go to Artist"
 "Google"
 "Group timeslots every"
 "Guest Starring"
@@ -640,6 +656,7 @@
     Διάρκεια (λεπτά)
 "Length in minutes"
     Διάρκεια σε λεπτά
+"Library"
 "Listing &quot;Jump to&quot;"
 "Listing Time Key"
 "Listings"
@@ -656,6 +673,7 @@
     Άνοιγμα της Αποθηκευμένης Λίστας
 "LOADING"
     ΑΝΟΙΓΩ
+"Loading library..."
 "Local Server Statistics"
     Στατιστικά Τοπικού Διακομιστή
 "LOCKDOWN_NOTICE"
@@ -679,6 +697,7 @@
     Αναζήτηση Πληροφοριών
 "Metadata Lookup Error"
     Σφάλμα Αναζήτησης Πληροφοριών
+"Minimum rating"
 "minutes"
     λεπτά
 "Missing Cover"
@@ -703,6 +722,9 @@
     Περισσότερα
 "more"
     περισσότερα
+"Most Played Albums"
+"Most Played Artists"
+"Most Played Songs"
 "Move Item Down in Playlist"
     Μετακίνηση επιλογής πιο κάτω στη Λίστα
 "Move Item Up in Playlist"
@@ -765,10 +787,12 @@
     Μόνο νέα επεισόδια
 "New Group"
     Νέα Ομάδα
+"New Playlist"
 "New Search"
     Νέα Αναζήτηση
 "New Titles, Premieres"
     Νέοι Τίτλοι, Πρεμιέρες
+"Next"
 "No"
     Όχι
 "NO DATA"
@@ -786,6 +810,7 @@
     Δεν υπάρχουν Κοινόχρηστες Λίστες
 "No recording schedules have been defined."
     Δεν έχουν προγραμματιστεί εκπομπές προς εγγραφή.
+"No songs match your search"
 "No TV configured!"
     Δεν έχει ρυθμιστεί η Τηλεόραση!
 "No videos"
@@ -810,6 +835,7 @@
     Αριθμός εκπομπών
 "Number of Songs"
     Αριθμός Τραγουδιών
+"Number of songs"
 "Number of timeslots"
     Αριθμός προβολών
 "Off"
@@ -863,6 +889,7 @@
     Την Περασμένη Εβδομάδα
 "Past Year"
     Πέρυσι
+"Pause"
 "Paused"
     Σε Παύση
 "Pending"
@@ -877,6 +904,9 @@
     Ποσοστό του χρόνου αφιερωμένο σε εγγραφές
 "Play"
     Προβολή
+"Play All"
+"Play Next"
+"Play Queue"
 "Play Recording on Frontend"
     Προβολή της Εγγραφής στον Η/Υ
 "Play this Album Now"
@@ -907,6 +937,7 @@
     Στοιχεία Λίστας
 "Playlist Name"
     Όνομα Λίστας
+"Playlist name"
 "Playlist renamed successfully"
     Η Λίστα μετονομάστηκε επιτυχώς
 "Playlist saved successfully"
@@ -950,6 +981,7 @@
     Προεπιλεγμένη Είσοδος
 "Presented by"
     Παρουσιάζει ο
+"Previous"
 "Previous Recording"
     Προηγούμενη Εγγραφή
 "Previous recordings"
@@ -994,12 +1026,14 @@
     Τυχαίο
 "Random Items"
     Τυχαία Στοιχεία
+"Random Mix"
 "Random Mix Maker"
 "Random Type"
 "Rating"
 "Rating:"
 "Recently Added Albums"
 "Recently completed jobs"
+"Recently Played"
 "Recently Played Songs"
 "recgroup"
 "Recommend Videos"
@@ -1086,12 +1120,17 @@
 "regex: articles"
 "Remote"
     Τηλεχειριστήριο
+"Remove"
 "Remove Item from Playlist"
     Αφαίρεση Επιλογής από τη Λίστα
+"Rename"
 "Repair Tables"
     Επισκευή Πινάκων
 "Repeat"
     Επανάληψη
+"Repeat off"
+"Repeat queue"
+"Repeat song"
 "Reset"
     Επαναφορά
 "Reset template and skin to defaults"
@@ -1113,6 +1152,7 @@
     Σάββατο
 "Save"
     Αποθήκευση
+"Save as Playlist"
 "Save or Rename the Current Playlist"
     Αποθήκευση ή Μετονομασία της τρέχουσας Λίστας
 "Save Schedule"
@@ -1180,6 +1220,7 @@
     Κύκλος/Επ
 "Season"
     Κύκλος
+"Select some items above, or choose All songs."
 "Select the correct show"
     Επιλέξτε τη σωστή εκπομπή
 "Server returned invalid data when attempting to retrieve metadata."
@@ -1222,6 +1263,7 @@
     Προβολές μεταξύ
 "Shows"
     Προβολές
+"Shuffle"
 "Skip Ahead"
     Παράλειψη Μπροστά
 "Skip Back"
@@ -1295,6 +1337,7 @@
     Καρτέλα
 "Television"
     Τηλεόραση
+"The play queue is empty"
 "The requested recording schedule has been deleted."
     Το ζητούμενο πρόγραμμα εγγραφής έχει διαγραφεί.
 "themoviedb"
@@ -1311,6 +1354,7 @@
     Αυτό το επεισόδιο
 "This playlist is already loaded!"
     Η συγκεκριμένη λίστα είναι ήδη φορτωμένη!
+"This playlist is empty"
 "This series"
     Αυτή τη σειρά
 "This time"
@@ -1393,6 +1437,8 @@
     Άγνωστο
 "Unknown action"
     Άγνωστη περιπέτεια
+"Unknown Album"
+"Unknown Artist"
 "Unknown frontend"
     Άγνωστος frontend
 "Unknown Program."
@@ -1415,6 +1461,7 @@
     Αξιολόγηση Χρήστη
 "Value"
     Τιμή
+"Various Artists"
 "Video"
     Ταινίες
 "Video Bitrate"
