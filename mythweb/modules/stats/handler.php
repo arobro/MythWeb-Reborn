@@ -17,50 +17,54 @@
  *        AND program.endtime > program.starttime;
  *
  **/
-    $query_time = $_REQUEST['query_time'] ?? '';
+// Allowed time spans, in seconds
+    $spans = array('day'   => 24*60*60,
+                   'week'  => 7*24*60*60,
+                   'month' => 31*24*60*60,
+                   'year'  => 365*24*60*60);
 
-    $where = ' WHERE 1';
-    if ($query_time === 'day')
-        $where = ' WHERE UNIX_TIMESTAMP(starttime) > '.(time()-24*60*60);
-    if ($query_time === 'week')
-        $where = ' WHERE UNIX_TIMESTAMP(starttime) > '.(time()-7*24*60*60);
-    if ($query_time === 'month')
-        $where = ' WHERE UNIX_TIMESTAMP(starttime) > '.(time()-31*24*60*60);
-    if ($query_time === 'year')
-        $where = ' WHERE UNIX_TIMESTAMP(starttime) > '.(time()-365*24*60*60);
-    $where .= ' AND oldrecorded.recstatus = -3 AND oldrecorded.future = 0';
+// Allowed list lengths
+    $limits = array('10'  => 'LIMIT 10',
+                    '25'  => 'LIMIT 25',
+                    '50'  => 'LIMIT 50',
+                    '100' => 'LIMIT 100',
+                    'all' => '');
 
+    $query_time     = $_REQUEST['query_time'] ?? '';
     $count_dropdown = $_REQUEST['count_dropdown'] ?? '';
 
-    $limit = 'LIMIT 10';
-    if (is_numeric($count_dropdown))
-        $limit = 'LIMIT '.(int)$count_dropdown;
-    if ($count_dropdown === 'all')
-        $limit = '';
+    $where = ' WHERE oldrecorded.recstatus = -3 AND oldrecorded.future = 0';
+    $args  = array();
+    if (is_string($query_time) && isset($spans[$query_time])) {
+        $where .= ' AND oldrecorded.starttime > FROM_UNIXTIME(?)';
+        $args[] = time() - $spans[$query_time];
+    }
+
+    $limit = (is_string($count_dropdown) && isset($limits[$count_dropdown])) ? $limits[$count_dropdown] : $limits['10'];
 
 
 // Get how many show titles there are
     $title_count = $db->query_num_rows('SELECT DISTINCT title
-                                          FROM oldrecorded'.$where);
+                                          FROM oldrecorded'.$where, $args);
 
 // Get how many shows ever recorded
     $show_count = $db->query_col('SELECT COUNT(title)
-                                    FROM oldrecorded '.$where);
+                                    FROM oldrecorded '.$where, $args);
 
 // Get the time of the first recording
     $first = $db->query_col('SELECT UNIX_TIMESTAMP(starttime)
                                FROM oldrecorded '.$where
-                        .' ORDER BY starttime ASC LIMIT 1');
+                        .' ORDER BY starttime ASC LIMIT 1', $args);
 
 // Get the time of the last recording
     $last = $db->query_col('SELECT UNIX_TIMESTAMP(endtime)
                               FROM oldrecorded '.$where
-                       .' ORDER BY endtime DESC LIMIT 1');
+                       .' ORDER BY endtime DESC LIMIT 1', $args);
 
 // Get the total time of the recorded shows
     $time = $db->query_col('SELECT SUM(UNIX_TIMESTAMP(endtime) - UNIX_TIMESTAMP(starttime))
                               FROM oldrecorded '
-                         .$where.' AND endtime > starttime');
+                         .$where.' AND endtime > starttime', $args);
 
     $shows = array();
 
@@ -71,7 +75,7 @@
                         FROM oldrecorded '.$where.'
                     GROUP BY title
                     ORDER BY recorded DESC, last_recorded, title
-                    '.$limit);
+                    '.$limit, $args);
     while($row = $sh->fetch_assoc())
         $shows[] = $row;
     $sh->finish();
@@ -90,7 +94,7 @@
                              AND channel.channum IS NOT NULL
                     GROUP BY channel.callsign
                     ORDER BY recorded DESC, last_recorded, name '
-                    .$limit);
+                    .$limit, $args);
     while($row = $sh->fetch_assoc())
         $channels[] = $row;
     $sh->finish();

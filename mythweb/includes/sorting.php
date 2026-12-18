@@ -12,6 +12,17 @@
     global $last_sort_session;
 
 /**
+ * The fields programs can be sorted by
+ **/
+    function sort_fields() {
+        return array('title', 'subtitle', 'season', 'type', 'description', 'channum',
+                     'originalairdate', 'episodenumber', 'airdate', 'recdate', 'recgroup',
+                     'length', 'file_size', 'director', 'category', 'userrating', 'year',
+                     'recpriority', 'profile', 'programid', 'transcoder', 'callsign_with_type',
+                     'channum_with_type', 'endoffset', 'last_record', 'startoffset', 'storagegroup');
+    }
+
+/**
  * Returns a formatted link to the specified sort field
  **/
     function get_sort_link($field, $string) {
@@ -23,7 +34,7 @@
         else
             $url = str_replace('//', '/', "$url");
     // Build the link
-        $link = '<a href="'.$url.'?sortby='.urlencode($field).'">'
+        $link = '<a href="'.htmlspecialchars($url, ENT_QUOTES, 'UTF-8').'?sortby='.urlencode($field).'">'
                 .$string;
         switch (sort_status($field)) {
             case 1:
@@ -50,8 +61,8 @@
             $_SESSION[$session] = array();
     // Make sure the field is lower case
         $field = strtolower($field);
-    // No sort function for this variable
-        if (!function_exists("by_$field"))
+    // Not a sort field
+        if (!in_array($field, sort_fields(), true))
             return NULL;
     // Scan the sort array for any entries matching the current choice, and remove them
         $depth = 0;
@@ -75,6 +86,10 @@
     // First, check for a sort variable passed in by the user
         $reverse = $_GET['reverse'] ?? $_POST['reverse'] ?? null;
         $sortby  = $_GET['sortby']  ?? $_POST['sortby']  ?? null;
+        if (!is_scalar($reverse))
+            $reverse = null;
+        if (!is_string($sortby))
+            $sortby = null;
 
     // Now we build an array the user's sort preferences
         if (!isset($_SESSION[$session]) || !is_array($_SESSION[$session]) || !count($_SESSION[$session]))
@@ -82,15 +97,23 @@
                                               'reverse' => false),
                                         array('field' => 'title',
                                               'reverse' => false));
+    // Drop any saved choice that isn't a sort field
+        foreach ($_SESSION[$session] as $key => $sort) {
+            if (!is_array($sort) || !in_array($sort['field'] ?? null, sort_fields(), true))
+                unset($_SESSION[$session][$key]);
+        }
+        $_SESSION[$session] = array_values($_SESSION[$session]);
+        if (!count($_SESSION[$session]))
+            $_SESSION[$session] = array(array('field' => 'title', 'reverse' => false));
     // If we were given a sort parameter, let's put it into the sort preferences
         if ($sortby) {
             $sortby = strtolower($sortby);
-            if (!function_exists('by_'.$sortby))
+            if (!in_array($sortby, sort_fields(), true))
                 $sortby = 'title';
         // This sortby method is the first element in the sort array, let's reverse it (unless told otherwise)
             if ($_SESSION[$session][0]['field'] == $sortby) {
                 if (isset($reverse))
-                    $_SESSION[$session][0]['reverse'] = ($reverse > 0 || preg_match('/^y/i', $reverse)) ? true : false;
+                    $_SESSION[$session][0]['reverse'] = ($reverse > 0 || preg_match('/^y/i', (string)$reverse)) ? true : false;
                 else
                     $_SESSION[$session][0]['reverse'] = $_SESSION[$session][0]['reverse'] ? false : true;
             }
@@ -98,8 +121,8 @@
             else {
             // Scan the sort array for any entries matching the current choice, and remove them
                 foreach ($_SESSION[$session] as $key => $sort) {
-                // Found a match, or an old/accidental sort method - remove the sort entry
-                    if ($sort['field'] == $sortby || !function_exists('by_'.$sort['field']))
+                // Found a match - remove the sort entry
+                    if ($sort['field'] == $sortby)
                         unset($_SESSION[$session][$key]);
                 }
             // Add this choice to the top of the list
