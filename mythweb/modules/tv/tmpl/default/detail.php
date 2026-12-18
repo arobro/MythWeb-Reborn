@@ -907,9 +907,6 @@
                 echo '</ul></div>';
             }
         ?>
-            <div class="x-streams">
-                <a href="<?php echo root_url ?>stream/active" target="_blank" rel="noopener"><?php echo t('View active streams') ?></a>
-            </div>
 
         </div>
 
