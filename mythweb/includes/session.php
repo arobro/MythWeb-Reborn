@@ -35,8 +35,10 @@
         ]);
     } else {
         setcookie(session_name(), session_id(), [
-            'expires' => time() + 60*60*24*30,
-            'path' => '/',
+            'expires'  => time() + 60*60*24*30,
+            'path'     => '/',
+            'secure'   => (($_SERVER['HTTPS'] ?? '') === 'on'),
+            'httponly' => true,
             'samesite' => 'Strict'
         ]);
     }
@@ -70,10 +72,7 @@
             $id = 'user:'.$remote_user;
         $data = $db->query_col('SELECT data
                                   FROM mythweb_sessions
-                                 WHERE id = ?
-                                    OR id = "default"
-                              ORDER BY id = "default" ASC
-                                 LIMIT 1',
+                                 WHERE id = ?',
                                $id
                                );
         if ($data)
@@ -109,9 +108,7 @@
         if (!empty($remote_user))
             $id = 'user:'.$remote_user;
         $db->query('DELETE FROM mythweb_sessions WHERE id=?', $id);
-        if (!$db->affected_rows())
-            return true;
-        return false;
+        return true;
     }
 
 /**

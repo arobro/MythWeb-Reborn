@@ -124,14 +124,10 @@ $ip_limit_data = get_db_ip_rate_limit($client_ip);
 $failed_attempts = $ip_limit_data['count'];
 $last_failed_time = $ip_limit_data['last_failed'];
 
-if ($failed_attempts >= MAX_LOGIN_ATTEMPTS) {
-    if (($now - $last_failed_time) < LOCKOUT_TIME_SECONDS) {
-        $remaining = ceil((LOCKOUT_TIME_SECONDS - ($now - $last_failed_time)) / 60);
-        renderAuthPage("Too many failed attempts ({$failed_attempts}/" . MAX_LOGIN_ATTEMPTS . "). Account locked. Try again in {$remaining} minutes.");
-    } else {
-        $failed_attempts = 0;
-        update_db_ip_rate_limit($client_ip, 0, 0);
-    }
+if (empty($_SESSION['authenticated']) && $failed_attempts >= MAX_LOGIN_ATTEMPTS
+        && ($now - $last_failed_time) < LOCKOUT_TIME_SECONDS) {
+    $remaining = ceil((LOCKOUT_TIME_SECONDS - ($now - $last_failed_time)) / 60);
+    renderAuthPage("Too many failed attempts ({$failed_attempts}/" . MAX_LOGIN_ATTEMPTS . "). Account locked. Try again in {$remaining} minutes.");
 }
 
 // ACCOUNT CREATION
@@ -217,6 +213,21 @@ if (isset($_POST['access_password'])) {
     $active_nonces   = $_SESSION['login_nonces'] ?? [];
     $db_stored_key   = null;
 
+    $failed_attempts = MAX_LOGIN_ATTEMPTS + 1;
+    try {
+        $db->query('INSERT INTO mythweb_ip_limits (ip_address, failed_attempts, last_failed)
+                    VALUES (?, 1, ?)
+                    ON DUPLICATE KEY UPDATE
+                        failed_attempts = IF(last_failed < ?, 1, failed_attempts + 1),
+                        last_failed     = VALUES(last_failed)',
+                   [$client_ip, $now, $now - LOCKOUT_TIME_SECONDS]);
+        $failed_attempts = (int)$db->query_col('SELECT failed_attempts FROM mythweb_ip_limits WHERE ip_address = ?', [$client_ip]);
+    } catch (Exception $e) {}
+    if ($failed_attempts > MAX_LOGIN_ATTEMPTS) {
+        unset($_SESSION['login_nonces']);
+        renderAuthPage("Too many failed attempts (" . MAX_LOGIN_ATTEMPTS . "/" . MAX_LOGIN_ATTEMPTS . "). Account locked.");
+    }
+
     if (is_object($db)) {
         try {
             $result = $db->query("SELECT stored_key, token FROM mythweb_users WHERE username = ?", [$login]);
@@ -257,6 +268,7 @@ if (isset($_POST['access_password'])) {
     unset($_SESSION['login_nonces']);
 
     if ($authenticated) {
+        session_regenerate_id(true);
         update_db_ip_rate_limit($client_ip, 0, 0);
         $_SESSION['authenticated'] = true;
         $_SESSION['last_activity'] = time();
@@ -265,9 +277,6 @@ if (isset($_POST['access_password'])) {
         header("Location: " . get_safe_redirect_url($redirect_uri));
         exit();
     } else {
-        $failed_attempts++;
-        update_db_ip_rate_limit($client_ip, $failed_attempts, time());
-
         $remaining_attempts = MAX_LOGIN_ATTEMPTS - $failed_attempts;
         if ($remaining_attempts > 0) {
             renderAuthPage("Invalid username or password. ({$remaining_attempts} attempt(s) remaining)");
