@@ -1536,6 +1536,7 @@
 "VideoTreeNoDB"
 "View"
     Ver
+"View active streams"
 "View Albums by %s"
     Ver Álbumes por %s
 "View Details of %s"

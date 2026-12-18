@@ -656,9 +656,189 @@
             <div class="x-pixmap">
  <?php   if (setting('WebFLV_on')) { ?>
           <!--Embed HTML5 video-->
-            <video controls preload="metadata" style="max-width: 100%; height: auto;" poster="<?php echo $program->thumb_url($flv_w,0) ?>">
+            <div id="x-video-box" class="x-stopped">
+            <span class="x-video-frame">
+            <video id="x-video" preload="none" style="max-width: 100%; height: auto; cursor: pointer;" poster="<?php echo $program->thumb_url($flv_w,0) ?>">
                 <source src="<?php echo video_url($program, 'webm'); ?>" type="video/webm" />
             </video>
+            <span class="x-video-icon">&#9654;</span>
+            </span>
+            <style type="text/css">
+                #x-video-box .x-video-frame { position: relative; display: inline-block; line-height: 0; }
+                #x-video-box .x-video-icon { position: absolute; left: 50%; top: 50%; width: 80px; height: 80px; margin: -40px 0 0 -40px; border-radius: 50%; background: rgba(0, 0, 0, .6); color: #fff; font-size: 36px; line-height: 80px; text-align: center; cursor: pointer; }
+                #x-video-box .x-video-icon.x-hidden { display: none; }
+                #x-video-box:fullscreen { position: relative; background: #000; }
+                #x-video-box:fullscreen .x-video-frame { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: block; }
+                #x-video-box:fullscreen video { width: 100% !important; height: 100% !important; max-width: none !important; object-fit: contain; }
+                #x-video-box:fullscreen #x-video-seek { position: absolute; left: 0; right: 0; bottom: 0; z-index: 10; margin: 0; padding: 2em 1.5em 1em; background: linear-gradient(transparent, rgba(0, 0, 0, .8)); transition: opacity .3s; }
+                #x-video-box:fullscreen #x-video-seek, #x-video-box:fullscreen #x-video-seek a { color: #fff !important; }
+                #x-video-box.x-idle:fullscreen #x-video-seek { opacity: 0; pointer-events: none; }
+                #x-video-box.x-idle:fullscreen { cursor: none; }
+                #x-video-box.x-idle:fullscreen video { cursor: none !important; }
+                #x-video-box.x-stopped #x-video-seek { display: none; }
+                #x-video-seek { display: flex; align-items: center; gap: .5em; }
+                #x-video-seek .x-video-bar { position: relative; flex: 1; height: 8px; background: var(--border-dark, #444); border-radius: 4px; min-width: 100px; }
+                #x-video-seek .x-video-bar div { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 4px; }
+                #x-video-seek .x-video-buffered { background: var(--text-secondary, #888); opacity: .5; }
+                #x-video-seek .x-video-played { background: var(--accent-green, #6a6); }
+                #x-video-seek input { position: absolute; left: 0; top: -6px; width: 100%; height: 20px; margin: 0; opacity: 0; cursor: pointer; }
+            </style>
+            <div id="x-video-seek" class="commands" data-length="<?php echo (int)$program->length ?>">
+                <a href="#" data-action="play">&#9654;</a>
+                <a href="#" data-skip="-10">-10s</a>
+                <a href="#" data-skip="30">+30s</a>
+                <a href="#" data-skip="120">+2m</a>
+                <span class="x-video-bar">
+                    <div class="x-video-buffered"></div>
+                    <div class="x-video-played"></div>
+                    <input type="range" min="0" max="<?php echo (int)$program->length ?>" value="0" step="1">
+                </span>
+                <span class="x-video-time">0:00</span>
+                <a href="#" data-action="full">&#x26F6;</a>
+            </div>
+            </div>
+            <script type="text/javascript">
+            // The transcoded stream has no known length, so seeking outside the buffer restarts it at the chosen time
+            (function () {
+                var video    = document.getElementById('x-video');
+                var bar      = document.getElementById('x-video-seek');
+                var range    = bar.querySelector('input');
+                var label    = bar.querySelector('.x-video-time');
+                var buffered = bar.querySelector('.x-video-buffered');
+                var played   = bar.querySelector('.x-video-played');
+                var button   = bar.querySelector('[data-action="play"]');
+                var box      = document.getElementById('x-video-box');
+                var icon     = box.querySelector('.x-video-icon');
+                var length   = parseInt(bar.getAttribute('data-length'), 10) || 0;
+                var base     = video.querySelector('source').getAttribute('src');
+                var offset   = 0;
+                var dragging = false;
+
+                function format(s) {
+                    s = Math.max(0, Math.floor(s));
+                    var h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60;
+                    s = s % 60;
+                    return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (s < 10 ? '0' : '') + s;
+                }
+                function now() {
+                    return offset + (video.currentTime || 0);
+                }
+                // End of the buffered range that contains the current position
+                function bufferEnd() {
+                    var b = video.buffered, t = video.currentTime;
+                    for (var i = 0; i < b.length; i++) {
+                        if (b.start(i) <= t + 1 && t <= b.end(i)) {
+                            return b.end(i);
+                        }
+                    }
+                    return t;
+                }
+                function inBuffer(t) {
+                    var b = video.buffered;
+                    for (var i = 0; i < b.length; i++) {
+                        if (b.start(i) <= t + 0.5 && t < b.end(i) - 1) {
+                            return true;
+                        }
+                    }
+                    return false;
+                }
+                function seek(to) {
+                    to = Math.max(0, Math.min(length ? length - 5 : to, Math.floor(to)));
+                    if (video.currentSrc && inBuffer(to - offset)) {
+                        video.currentTime = to - offset;
+                    }
+                    else {
+                        offset = to;
+                        video.src = base + (offset ? '?t=' + offset : '');
+                    }
+                    video.play().catch(function () {});
+                    show();
+                }
+                function pct(t) {
+                    return length ? Math.min(100, Math.max(0, t / length * 100)) + '%' : '0';
+                }
+                function show() {
+                    var t = dragging ? parseInt(range.value, 10) : now();
+                    label.textContent = format(t) + (length ? ' / ' + format(length) : '');
+                    played.style.width = pct(t);
+                    buffered.style.left  = pct(offset);
+                    buffered.style.width = video.currentSrc ? pct(bufferEnd()) : '0';
+                    if (!dragging) {
+                        range.value = Math.floor(t);
+                    }
+                    button.innerHTML = video.paused ? '&#9654;' : '&#10074;&#10074;';
+                    // Play icon before starting, pause icon while paused, nothing while playing
+                    icon.innerHTML = video.currentSrc ? '&#10074;&#10074;' : '&#9654;';
+                    icon.className = 'x-video-icon' + (video.paused ? '' : ' x-hidden');
+                    // Only the play icon shows until the video is started
+                    box.classList.toggle('x-stopped', !video.currentSrc);
+                }
+                function toggle() {
+                    if (!video.currentSrc) {
+                        seek(0);
+                    }
+                    else if (video.paused) {
+                        video.play().catch(function () {});
+                    }
+                    else {
+                        video.pause();
+                    }
+                }
+
+                bar.addEventListener('click', function (e) {
+                    var skip = e.target.getAttribute('data-skip');
+                    var action = e.target.getAttribute('data-action');
+                    if (skip) {
+                        e.preventDefault();
+                        seek(now() + parseInt(skip, 10));
+                    }
+                    else if (action === 'play') {
+                        e.preventDefault();
+                        toggle();
+                    }
+                    else if (action === 'full') {
+                        e.preventDefault();
+                        // Full screen the video with this bar, so the browser's own controls are not used
+                        if (document.fullscreenElement) {
+                            document.exitFullscreen();
+                        }
+                        else {
+                            (box.requestFullscreen || box.webkitRequestFullscreen || function () {}).call(box);
+                        }
+                    }
+                });
+                video.addEventListener('click', toggle);
+                icon.addEventListener('click', toggle);
+
+                // In full screen, hide the controls while playing until the mouse moves
+                var idle = null;
+                function wake() {
+                    box.classList.remove('x-idle');
+                    clearTimeout(idle);
+                    idle = setTimeout(function () {
+                        if (!video.paused) {
+                            box.classList.add('x-idle');
+                        }
+                    }, 3000);
+                }
+                box.addEventListener('mousemove', wake);
+                video.addEventListener('pause', wake);
+                video.addEventListener('play', wake);
+                document.addEventListener('fullscreenchange', wake);
+                range.addEventListener('input', function () {
+                    dragging = true;
+                    show();
+                });
+                range.addEventListener('change', function () {
+                    dragging = false;
+                    seek(parseInt(range.value, 10));
+                });
+                ['timeupdate', 'progress', 'play', 'pause'].forEach(function (name) {
+                    video.addEventListener(name, show);
+                });
+                show();
+            })();
+            </script>
 <?php   } else { ?>
                 <a href="<?php echo $program->url ?>" title="<?php echo t('Direct Download') ?>"
                     ><img src="<?php echo $program->thumb_url($flv_w,0) ?>" style="max-width: 100%; height: auto;"></a>
@@ -727,6 +907,9 @@
                 echo '</ul></div>';
             }
         ?>
+            <div class="x-streams">
+                <a href="<?php echo root_url ?>stream/active" target="_blank" rel="noopener"><?php echo t('View active streams') ?></a>
+            </div>
 
         </div>
 

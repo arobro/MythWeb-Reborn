@@ -1624,6 +1624,7 @@
 "VideoTreeNoDB"
 "View"
     Vista
+"View active streams"
 "View Albums by %s"
     Vista Album di %s
 "View Details of %s"

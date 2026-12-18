@@ -8,6 +8,12 @@ while (ob_get_level()) {
     ob_end_clean();
 }
 
+// Error messages are plain text
+header('Content-Type: text/plain; charset=UTF-8');
+
+// Nothing is saved to the session, so release it while streaming
+session_write_close();
+
 // 1. Sanitize & Validate Inputs
 // (Assuming $filename, $basename, $title, $season, $episode, $subtitle are provided)
 if (strpos($filename, "\0") !== false || strpos($basename, "\0") !== false) {
@@ -170,6 +176,18 @@ if (!$fp) {
 // Seek to the requested start position
 fseek($fp, $start);
 
+// Record the stream for the active streams page
+require_once 'modules/stream/registry.php';
+stream_register([
+    'type'      => 'raw',
+    'chanid'    => (int)($chanid ?? 0),
+    'starttime' => (int)($starttime ?? 0),
+    'title'     => (string)($title ?? ''),
+    'subtitle'  => (string)($subtitle ?? ''),
+    'bytes'     => (int)$start,
+    'total'     => (int)$totalSize,
+]);
+
 $chunkSize = 8192; // 8KB buffer (more performant than 1KB in PHP)
 $bytesRemaining = $size;
 
@@ -185,7 +203,9 @@ while (!feof($fp) && $bytesRemaining > 0 && !connection_aborted()) {
     flush();
 
     $bytesRemaining -= strlen($data);
+    stream_heartbeat();
 }
 
 fclose($fp);
+stream_unregister();
 exit;

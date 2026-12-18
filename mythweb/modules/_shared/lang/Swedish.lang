@@ -1650,6 +1650,7 @@
     VideoTrädIngenDB
 "View"
     Visa
+"View active streams"
 "View Albums by %s"
     Visa album av %s
 "View Details of %s"

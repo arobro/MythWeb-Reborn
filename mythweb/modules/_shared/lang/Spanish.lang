@@ -1248,6 +1248,7 @@
 "VideoTreeLoadMetaData"
 "VideoTreeNoDB"
 "View"
+"View active streams"
 "View Albums by %s"
 "View Details of %s"
 "View Saved Playlist"

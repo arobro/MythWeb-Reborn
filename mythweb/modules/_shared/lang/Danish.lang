@@ -1581,6 +1581,7 @@
 "VideoTreeLoadMetaData"
 "VideoTreeNoDB"
 "View"
+"View active streams"
 "View Albums by %s"
     Se album af %s
 "View Details of %s"

@@ -7,6 +7,12 @@
  * @subpackage  Stream
  */
 
+// Active streams page
+if (($Path[1] ?? '') === 'active') {
+    require_once 'modules/stream/active.php';
+    exit;
+}
+
 // 1. Extract path arguments
 $chanid    = $Path[count($Path) - 2] ?? null;
 $starttime = end($Path) ?? null;
@@ -16,13 +22,19 @@ if (!empty($starttime)) {
     $starttime = preg_replace('/\.\w+$/', '', $starttime);
 }
 
+// Both are numbers
+if (!ctype_digit((string)$chanid) || !ctype_digit((string)$starttime)) {
+    $chanid = $starttime = null;
+}
+
 // 2. Query MythTV DB to resolve $basename and details using MythWeb's $db object
 if (!empty($chanid) && !empty($starttime) && isset($db)) {
     // Query recorded table
     $sh = $db->query('SELECT basename, title, subtitle, season, episode
                         FROM recorded
-                       WHERE starttime = FROM_UNIXTIME('.$db->escape($starttime).')
-                         AND chanid = '.$db->escape($chanid));
+                       WHERE starttime = FROM_UNIXTIME(?)
+                         AND chanid = ?',
+                     (int)$starttime, (int)$chanid);
 
     if ($row = $sh->fetch_assoc()) {
         $basename = $row['basename'];
@@ -51,12 +63,12 @@ if (!empty($chanid) && !empty($starttime) && isset($db)) {
 if (empty($filename) || empty($basename)) {
     header("HTTP/1.1 404 Not Found");
     header("Content-Type: text/plain; charset=UTF-8");
-    echo "$basename does not exist in any recognized storage group directories for this host.";
+    echo ($basename ?? 'The recording') . " does not exist in any recognized storage group directories for this host.";
     exit;
 }
 
 // 5. Inspect Request URI & Delegate to Streaming Sub-handler
-$requestUri = $_SERVER['REQUEST_URI'] ?? '';
+$requestUri = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?: '';
 
 if (preg_match('/\.asx$/i', $requestUri)) {
     require_once "modules/stream/stream_asx.php";
