@@ -17,10 +17,8 @@
 
 // Load the database connection routines
     require_once 'classes/Database.php';
-    require_once 'classes/Database/mysql.php';
     require_once 'classes/Database/mysqlicompat.php';
     require_once 'classes/Database/Query.php';
-    require_once 'classes/Database/Query/mysql.php';
     require_once 'classes/Database/Query/mysqlicompat.php';
 
 /**

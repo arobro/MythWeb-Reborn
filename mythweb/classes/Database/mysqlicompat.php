@@ -11,14 +11,7 @@
  *
  * ---
  *
- * This is a special object intended to allow users to connect to the mysqli
- * engine provided that it is available and the database version is recent
- * enough.  The parent Database class will first connect with the legacy mysql
- * engine and then check the database version.  If everything checks out, a new
- * connection will be opened using this library.  This library contains fewer
- * feature than the full mysqli library, but attempts better backwards
- * compatibility so programs can take advantage of the better integration of
- * mysqli but still run on older installations.
+ * Database connection object for the mysqli engine.
  *
  * @copyright   Silicon Mechanics
  * @license     GPL

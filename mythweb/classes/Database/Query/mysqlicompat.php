@@ -32,66 +32,143 @@
  **/
 class Database_Query_mysqlicompat extends Database_Query {
 
+    /** The current prepared statement handle */
+    public ?\mysqli_stmt $stmt = null;
+
+    /**
+     * Constructor.  Splits $query at ? placeholders, keeping escaped \? in place.
+     */
+    public function __construct(Database $db, string $query) {
+        parent::__construct($db, $query);
+        if ($this->num_args_needed > 0) {
+            $parts   = preg_split('/(\\\\?\\?)/', $query, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [$query];
+            $chunks  = [];
+            $current = '';
+            foreach ($parts as $part) {
+                if ($part === '?') {
+                    $chunks[] = $current;
+                    $current  = '';
+                }
+                elseif ($part === '\\?') {
+                    $current .= '?';
+                }
+                else {
+                    $current .= $part;
+                }
+            }
+            $chunks[]    = $current;
+            $this->query = $chunks;
+        }
+    }
+
+    /**
+     * Query string with ? placeholders for mysqli_prepare()
+     */
+    protected function placeholder_sql(): string {
+        return implode('?', $this->query);
+    }
+
+    /**
+     * bind_param type for a value
+     */
+    protected static function bind_type(mixed $arg): string {
+        if (is_int($arg) || is_bool($arg)) return 'i';
+        if (is_float($arg))                return 'd';
+        return 's';
+    }
+
+    /**
+     * Query string with arguments filled in, for debug output only
+     */
+    protected function debug_sql(array $args): string {
+        $out = '';
+        foreach ($this->query as $i => $part) {
+            $out .= $part;
+            if (array_key_exists($i, $args)) {
+                $arg  = $args[$i];
+                $out .= is_null($arg) ? 'NULL' : "'" . addslashes((string)$arg) . "'";
+            }
+        }
+        return $out;
+    }
+
     /**
      * Executes the query that was previously passed to the constructor.
      *
-     * @param mixed ...$args Query arguments to escape and insert at ? placeholders in $query
+     * @param mixed ...$args Query arguments to bind to ? placeholders in $query
      */
     public function execute(...$args): void {
         // Process sub-arrays, etc.
-        $args = Database::smart_args($args);
+        $args = array_values(Database::smart_args($args));
 
         // Check if enough arguments were passed in
         if (count($args) !== $this->num_args_needed) {
-            trigger_error('Database_Query_mysqlicompat called with ' . count($args) . " arguments, but requires {$this->num_args_needed}.", E_USER_ERROR);
+            trigger_error(static::class . ' called with ' . count($args) . " arguments, but requires {$this->num_args_needed}.", E_USER_ERROR);
         }
 
         // Finish any previous statements
         $this->finish();
 
-        // Replace in the arguments
-        $this->last_query = '';
-        foreach ($this->query as $part) {
-            $this->last_query .= $part;
-            if (count($args)) {
-                $arg = array_shift($args);
-                $this->last_query .= is_null($arg)
-                    ? 'NULL'
-                    : "'" . mysqli_real_escape_string($this->dbh, (string)$arg) . "'";
+        if (!$this->dbh) {
+            $this->db->error();
+            trigger_error($this->db->error, E_USER_ERROR);
+            return;
+        }
+
+        $this->insert_id = $this->affected_rows = $this->num_rows = null;
+        $this->native_types = false;
+
+        if ($this->num_args_needed === 0) {
+            // Perform the query
+            $this->last_query = $this->query[0] ?? '';
+            $this->sh = mysqli_query($this->dbh, $this->last_query);
+            if (is_bool($this->sh)) {
+                $this->insert_id     = mysqli_insert_id($this->dbh);
+                $this->affected_rows = mysqli_affected_rows($this->dbh);
+            }
+        }
+        else {
+            $this->last_query = $this->debug_sql($args);
+            $this->sh = false;
+
+            // Prepare the query and bind in the arguments
+            $this->stmt = mysqli_prepare($this->dbh, $this->placeholder_sql()) ?: null;
+            if ($this->stmt) {
+                $types  = '';
+                $values = [];
+                foreach ($args as $arg) {
+                    $types   .= self::bind_type($arg);
+                    $values[] = is_bool($arg) ? (int)$arg : $arg;
+                }
+                if (mysqli_stmt_bind_param($this->stmt, $types, ...$values)
+                        && mysqli_stmt_execute($this->stmt)) {
+                    $result = mysqli_stmt_get_result($this->stmt);
+                    if ($result instanceof \mysqli_result) {
+                        $this->sh           = $result;
+                        $this->native_types = true;
+                    }
+                    elseif (mysqli_stmt_errno($this->stmt) === 0) {
+                        $this->sh            = true;
+                        $this->insert_id     = mysqli_stmt_insert_id($this->stmt);
+                        $this->affected_rows = mysqli_stmt_affected_rows($this->stmt);
+                    }
+                }
             }
         }
 
-        // Perform the query
-        if ($this->dbh === false) {
-            $this->db->error();
-            trigger_error($this->db->error, E_USER_ERROR);
-        }
-
-        $this->sh = mysqli_query($this->dbh, $this->last_query);
-
         // Cache metadata
-        if (is_bool($this->sh)) {
-            $this->insert_id     = mysqli_insert_id($this->dbh);
-            $this->affected_rows = mysqli_affected_rows($this->dbh);
-        } else {
-            $this->num_rows      = mysqli_num_rows($this->sh);
+        if ($this->sh instanceof \mysqli_result) {
+            $this->num_rows = mysqli_num_rows($this->sh);
         }
-
-        // Reset warnings
-        $this->warnings = [];
 
         // Check warnings and store them
+        $this->warnings = [];
         if (mysqli_warning_count($this->dbh)) {
-            if ($sh = mysqli_query($this->dbh, 'SHOW WARNINGS')) {
-                while ($row = mysqli_fetch_row($sh)) {
-                    $this->warnings[] = [
-                        '#'   => $row[1],
-                        'MSG' => $row[2]
-                    ];
+            if ($wsh = mysqli_query($this->dbh, 'SHOW WARNINGS')) {
+                while ($row = mysqli_fetch_row($wsh)) {
+                    $this->warnings[] = ['#' => $row[1], 'MSG' => $row[2]];
                 }
-                mysqli_free_result($sh);
-
-                // Output in backtrace debug
+                mysqli_free_result($wsh);
                 global $_DEBUG;
                 $_DEBUG['Database Warnings'][] = [
                     'Query'    => $this->last_query,
@@ -101,19 +178,34 @@ class Database_Query_mysqlicompat extends Database_Query {
         }
 
         if ($this->sh === false) {
+            $errno = $this->stmt ? mysqli_stmt_errno($this->stmt) : mysqli_errno($this->dbh);
+            $error = $this->stmt ? mysqli_stmt_error($this->stmt) : mysqli_error($this->dbh);
             if ($this->db->fatal_errors) {
-                trigger_error('SQL Error: ' . mysqli_error($this->dbh) . ' [#' . mysqli_errno($this->dbh) . ']', E_USER_ERROR);
-            } else {
+                trigger_error("SQL Error: $error [#$errno]", E_USER_ERROR);
+            }
+            else {
                 $this->db->error();
             }
         }
     }
 
+    /** Whether the current result came from a prepared statement */
+    protected bool $native_types = false;
+
     /**
-     * Fetch a single column
+     * Return numeric values as strings, like mysqli_query() does
      */
+    protected function stringify(?array $row): ?array {
+        if ($row === null || !$this->native_types) return $row;
+        foreach ($row as $k => $v) {
+            if (is_int($v) || is_float($v)) $row[$k] = (string)$v;
+        }
+        return $row;
+    }
+
     public function fetch_col(): mixed {
-        $row = mysqli_fetch_row($this->sh);
+        if (!($this->sh instanceof \mysqli_result)) return null;
+        $row = $this->stringify(mysqli_fetch_row($this->sh) ?: null);
         return $row[0] ?? null;
     }
 
@@ -125,39 +217,36 @@ class Database_Query_mysqlicompat extends Database_Query {
         return $return;
     }
 
-    /**
-     * Fetch a single row
-     */
     public function fetch_row(): ?array {
-        $result = mysqli_fetch_row($this->sh);
-        return $result !== false ? $result : null;
+        if (!($this->sh instanceof \mysqli_result)) return null;
+        return $this->stringify(mysqli_fetch_row($this->sh) ?: null);
     }
 
-    /**
-     * Fetch a single assoc row
-     */
     public function fetch_assoc(): ?array {
-        $result = mysqli_fetch_assoc($this->sh);
-        return $result !== false ? $result : null;
+        if (!($this->sh instanceof \mysqli_result)) return null;
+        return $this->stringify(mysqli_fetch_assoc($this->sh) ?: null);
     }
 
-    /**
-     * Fetch a single row as an array containing both numeric and assoc fields
-     */
     public function fetch_array(int $result_type = MYSQLI_BOTH): array|false|null {
-        return mysqli_fetch_array($this->sh, $result_type);
+        if (!($this->sh instanceof \mysqli_result)) return null;
+        $row = mysqli_fetch_array($this->sh, $result_type);
+        return is_array($row) ? $this->stringify($row) : $row;
     }
 
-    /**
-     * Fetch a single row as an object
-     */
     public function fetch_object(): ?object {
+        if (!($this->sh instanceof \mysqli_result)) return null;
         $result = mysqli_fetch_object($this->sh);
-        return $result !== false ? $result : null;
+        if (!$result) return null;
+        if ($this->native_types) {
+            foreach (get_object_vars($result) as $k => $v) {
+                if (is_int($v) || is_float($v)) $result->$k = (string)$v;
+            }
+        }
+        return $result;
     }
 
     public function data_seek(int $row_number): bool {
-        return mysqli_data_seek($this->sh, $row_number);
+        return $this->sh instanceof \mysqli_result && mysqli_data_seek($this->sh, $row_number);
     }
 
     public function num_rows(): int {
@@ -169,16 +258,24 @@ class Database_Query_mysqlicompat extends Database_Query {
     }
 
     public function insert_id(): int|string {
-        return $this->insert_id;
+        return $this->insert_id ?? 0;
     }
 
     /**
      * Free memory and reset handle
      */
     public function finish(): void {
-        if (isset($this->sh) && $this->sh instanceof mysqli_result) {
+        if (isset($this->sh) && $this->sh instanceof \mysqli_result) {
             mysqli_free_result($this->sh);
         }
-        unset($this->sh);
+        $this->sh = null;
+        if ($this->stmt) {
+            mysqli_stmt_close($this->stmt);
+            $this->stmt = null;
+        }
+    }
+
+    public function __destruct() {
+        $this->finish();
     }
 }

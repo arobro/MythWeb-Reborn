@@ -86,44 +86,33 @@ class Database {
  *
  * This assumes that you are either using a class autoloader (php5) or have
  * already require_once'd the appropriate database engine file
- * (eg. Database_mysql.php).
+ * (eg. Database_mysqlicompat.php).
  *
  * @param string $db_name   Name of the database we're connecting to
  * @param string $login     Login name to use when connecting
  * @param string $password  Password to use when connecting
  * @param string $server    Database server to connect to           (default: localhost)
  * @param string $port      Port or socket address to connect to
- * @param string $engine    Database engine to use                  (default: mysql_detect)
+ * @param string $engine    Database engine to use                  (default: mysqlicompat)
  * @param array  $options   Hash of var=>value pairs of server options for
  *                          engines that support them
  *
  * @return object           Database subclass based on requested $engine
  **/
-    static function &connect($db_name, $login, $password, $server='localhost', $port=NULL, $engine='mysql_detect', $options=array()) {
+    static function &connect($db_name, $login, $password, $server='localhost', $port=NULL, $engine='mysqlicompat', $options=array()) {
     // For consistency, engine names are all lower case.
         $engine = strtolower($engine);
-    // There are two versions of the mysql driver in php.  We have special
-    // consideration here for people who want auto-detection.
-        if ($engine == 'mysql_detect') {
-            $dbh = new Database_mysql($db_name, $login, $password, $server, $port);
-        // MySQL gets some extra smarts to try to use mysqli if it's available
-            if ($dbh && function_exists('mysqli_connect')) {
-                $version = preg_replace('/^(\d+\.\d).*$/', '$1', $dbh->server_info());
-                if ($version >= 4.1) {
-                    $dbh->close();
-                    $dbh = new Database_mysqlicompat($db_name, $login, $password, $server, $port);
-                }
-            }
-        }
-    // Do our best to load the requested class
-        else {
-            $class = "Database_$engine";
-            $dbh = new $class($db_name, $login, $password, $server, $port, $options);
-        }
+    // Load the database engine
+        if ($engine !== 'mysqlicompat')
+            trigger_error("Unsupported database engine '$engine'; only 'mysqlicompat' is available.", E_USER_ERROR);
+        $dbh = new Database_mysqlicompat($db_name, $login, $password, $server, $port);
     // Set SQL mode
         $dbh->query('SET SESSION sql_mode = "";');
-    // Set database connection to utf8
-        $dbh->query('SET NAMES utf8;');
+    // Set database connection to utf8mb4
+        if ($dbh->dbh instanceof \mysqli) {
+            if (!mysqli_set_charset($dbh->dbh, 'utf8mb4'))
+                mysqli_set_charset($dbh->dbh, 'utf8');
+        }
     // Make sure UNIX_TIMESTAMP AND FROM_UNIXTIME do the right things
         $dbh->query('SET time_zone="+0:00";');
     // Return
