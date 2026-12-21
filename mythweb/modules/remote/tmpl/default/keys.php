@@ -4,313 +4,201 @@
  *
  * @license     GPL
  *
- * @package     MythTV
+ * @package     MythWeb
  * @subpackage  Remote
  **/
 
+// array(label, key, shifted label, shifted key, relative width, id)
+    $kb_rows = array(
+        array(array(t('Escape'), 'escape', null, null, 1.5),
+              array('F1','f1','F13','f13'), array('F2','f2','F14','f14'), array('F3','f3','F15','f15'),
+              array('F4','f4','F16','f16'), array('F5','f5','F17','f17'), array('F6','f6','F18','f18'),
+              array('F7','f7','F19','f19'), array('F8','f8','F20','f20'), array('F9','f9','F21','f21'),
+              array('F10','f10','F22','f22'), array('F11','f11','F23','f23'), array('F12','f12','F24','f24')),
+        array(array('`','`','~','~'), array('1','1','!','!'), array('2','2','@','@'), array('3','3','#','#'),
+              array('4','4','$','$'), array('5','5','%','%'), array('6','6','^','^'), array('7','7','&','&'),
+              array('8','8','*','*'), array('9','9','(','('), array('0','0',')',')'), array('–','-','_','_'),
+              array('=','=','+','+'), array(t('Backspace'), 'backspace', null, null, 2)),
+        array(array(t('Tab'), 'tab', t('Back Tab'), 'backtab', 1.5),
+              array('q','q','Q','Q'), array('w','w','W','W'), array('e','e','E','E'), array('r','r','R','R'),
+              array('t','t','T','T'), array('y','y','Y','Y'), array('u','u','U','U'), array('i','i','I','I'),
+              array('o','o','O','O'), array('p','p','P','P'), array('[','[','{','{'), array(']',']','}','}'),
+              array('\\','\\','|','|', 1.5)),
+        array(array(t('Caps Lock'), null, null, null, 1.75, 'capslock'),
+              array('a','a','A','A'), array('s','s','S','S'), array('d','d','D','D'), array('f','f','F','F'),
+              array('g','g','G','G'), array('h','h','H','H'), array('j','j','J','J'), array('k','k','K','K'),
+              array('l','l','L','L'), array(';',';',':',':'), array("'","'",'"','"'),
+              array(t('Enter'), 'enter', null, null, 2.25)),
+        array(array(t('Shift'), null, null, null, 2.25, 'leftshift'),
+              array('z','z','Z','Z'), array('x','x','X','X'), array('c','c','C','C'), array('v','v','V','V'),
+              array('b','b','B','B'), array('n','n','N','N'), array('m','m','M','M'), array(',',',','<','<'),
+              array('.','.','>','>'), array('/','/','?','?'),
+              array(t('Shift'), null, null, null, 2.75, 'rightshift')),
+        array(array(t('Space'), 'space', null, null, 8)),
+    );
+
+    $nav_rows = array(
+        array(array(t('Insert'), 'insert'),  array(t('Home'), 'home'), array(t('Page Up'), 'pageup')),
+        array(array(t('DeleteKey'), 'delete'), array(t('End'), 'end'), array(t('Page Down'), 'pagedown')),
+        array(null, array(t('Up'), 'up'), null),
+        array(array(t('Left'), 'left'), array(t('Down'), 'down'), array(t('Right'), 'right')),
+    );
+
+    function remote_key_button($k) {
+        if ($k === null)
+            return '<span class="rk-key rk-spacer" aria-hidden="true"></span>';
+        $label  = $k[0];
+        $key    = $k[1] ?? null;
+        $slabel = $k[2] ?? null;
+        $skey   = $k[3] ?? null;
+        $width  = $k[4] ?? 1;
+        $id     = $k[5] ?? null;
+        $out = '<button type="button" class="rk-key'.($id ? ' rk-mod' : '').'"';
+        if ($id)
+            $out .= ' id="'.html_entities($id).'"';
+        if ($key !== null)
+            $out .= ' data-key="'.html_entities($key).'"';
+        if ($skey !== null)
+            $out .= ' data-shift-key="'.html_entities($skey).'" data-shift-label="'.html_entities($slabel).'"';
+        $out .= ' data-label="'.html_entities($label).'"';
+        $out .= ' style="flex-grow: '.(float)$width.'">'.html_entities($label).'</button>';
+        return $out;
+    }
 ?>
-
-<script type="text/javascript">
-<!--
-
-// Handle shift
-    var shift = false;
-    function handle_shift() {
-        if (capslock)
-            return;
-        shift = !shift;
-        if (shift) {
-            $('leftshift').addClassName('pressed');
-            $('rightshift').addClassName('pressed');
-        }
-        else {
-            if (!capslock) {
-                $('leftshift').removeClassName('pressed');
-                $('rightshift').removeClassName('pressed');
-            }
-        }
-        if (shift && !capslock || !shift && !capslock)
-            repaint_shifted();
-    }
-
-// Handle caps lock
-    var capslock = false;
-    function handle_capslock() {
-        capslock = !capslock;
-        if (capslock) {
-            $('capslock').addClassName('pressed');
-            $('leftshift').addClassName('pressed');
-            $('rightshift').addClassName('pressed');
-        }
-        else {
-            $('capslock').removeClassName('pressed');
-            $('leftshift').removeClassName('pressed');
-            $('rightshift').removeClassName('pressed');
-        }
-        if (capslock && !shift || !capslock && !shift)
-            repaint_shifted();
-        shift = false;
-    }
-
-// Repaint shifted keys
-    function repaint_shifted() {
-        if (capslock || shift) {
-            $$('#remote_keys table a.noshift').each (function(s) {s.hide()});
-            $$('#remote_keys table a.reqshift').each(function(s) {s.show()});
-        }
-        else {
-            $$('#remote_keys table a.reqshift').each(function(s) {s.hide()});
-            $$('#remote_keys table a.noshift').each (function(s) {s.show()});
-        }
-    }
-
-    document.observe("dom:loaded", repaint_shifted);
-
-// Send a key
-    function send_key(key) {
-        var r = new Ajax.Request('remote/keys',
-                                 {
-                                    parameters: 'command='+key,
-                                  asynchronous: false
-                                 });
-    // Handle the response
-        var results = r.transport.responseText.split("\n");
-        if (results[0].match(/^err:/)) {
-            alert(results[0].substr(4));
-            return;
-        }
-    // Reset "shift" to off
-        if (shift)
-            handle_shift();
-    // Update the screenshots
-        setTimeout(function() { $$('img.x-screenshot').each(function(s) { s.src = s.src+"#"+Math.random(); }); }, 500);
-    }
-
-    function handle_keypress(event) {
-        switch (event.keyCode) {
-            case Event.KEY_BACKSPACE:
-                send_key('backspace');
-                break;
-            case Event.KEY_TAB:
-                send_key('tab');
-                break;
-            case Event.KEY_RETURN:
-                send_key('enter');
-                break;
-            case Event.KEY_ESC:
-                send_key('escape');
-                break;
-            case Event.KEY_LEFT:
-                send_key('left');
-                break;
-            case Event.KEY_UP:
-                send_key('up');
-                break;
-            case Event.KEY_RIGHT:
-                send_key('right');
-                break;
-            case Event.KEY_DOWN:
-                send_key('down');
-                break;
-            case Event.KEY_DELETE:
-                send_key('delete');
-                break;
-            case Event.KEY_HOME:
-                send_key('home');
-                break;
-            case Event.KEY_END:
-                send_key('end');
-                break;
-            case Event.KEY_PAGEUP:
-                send_key('pageup');
-                break;
-            case Event.KEY_PAGEDOWN:
-                send_key('pagedown');
-                break;
-            default:
-                send_key(String.fromCharCode(event.charCode));
-                break;
-
-        }
-        Event.stop(event)
-    }
-
-    var keypress = false;
-    function toggle_keypress() {
-        if (keypress) {
-            Event.stopObserving(document, 'keypress', handle_keypress);
-            $('keypress').removeClassName('pressed');
-        }
-        else {
-            Event.observe(document, 'keypress', handle_keypress);
-            $('keypress').addClassName('pressed');
-        }
-        keypress = !keypress;
-    }
-
-// -->
-</script>
 
 <div id="remote_keys">
 
-<table border="0" cellspacing="0" cellpadding="0">
-<tr>
-    <td colspan="2">
-        <a onclick="send_key('escape')"><?php echo t('Escape') ?></a></td>
-    <td><a onclick="send_key('f13')" class="reqshift">F13</a>
-        <a onclick="send_key('f1')"  class="noshift">F1</a></td>
-    <td><a onclick="send_key('f14')" class="reqshift">F14</a>
-        <a onclick="send_key('f2')"  class="noshift">F2</a></td>
-    <td><a onclick="send_key('f15')" class="reqshift">F15</a>
-        <a onclick="send_key('f3')"  class="noshift">F3</a></td>
-    <td><a onclick="send_key('f16')" class="reqshift">F16</a>
-        <a onclick="send_key('f4')"  class="noshift">F4</a></td>
-    <td><a onclick="send_key('f17')" class="reqshift">F17</a>
-        <a onclick="send_key('f5')"  class="noshift">F5</a></td>
-    <td><a onclick="send_key('f18')" class="reqshift">F18</a>
-        <a onclick="send_key('f6')"  class="noshift">F6</a></td>
-    <td><a onclick="send_key('f19')" class="reqshift">F19</a>
-        <a onclick="send_key('f7')"  class="noshift">F7</a></td>
-    <td><a onclick="send_key('f20')" class="reqshift">F20</a>
-        <a onclick="send_key('f8')"  class="noshift">F8</a></td>
-    <td><a onclick="send_key('f21')" class="reqshift">F21</a>
-        <a onclick="send_key('f9')"  class="noshift">F9</a></td>
-    <td><a onclick="send_key('f22')" class="reqshift">F22</a>
-        <a onclick="send_key('f10')" class="noshift">F10</a></td>
-    <td><a onclick="send_key('f23')" class="reqshift">F23</a>
-        <a onclick="send_key('f11')" class="noshift">F11</a></td>
-    <td><a onclick="send_key('f24')" class="reqshift">F24</a>
-        <a onclick="send_key('f12')" class="noshift">F12</a></td>
-    <td></td>
-    <td></td>
-    <td colspan="3"><a id="keypress" onclick="toggle_keypress()"><?php echo t('Toggle Interactive Mode') ?></a></td>
-</tr><tr>
-    <td><a onclick="send_key('~')" class="reqshift">~</a>
-        <a onclick="send_key('`')" class="noshift">`</a></td>
-    <td><a onclick="send_key('!')" class="reqshift">!</a>
-        <a onclick="send_key('1')" class="noshift">1</a></td>
-    <td><a onclick="send_key('@')" class="reqshift">@</a>
-        <a onclick="send_key('2')" class="noshift">2</a></td>
-    <td><a onclick="send_key('#')" class="reqshift">#</a>
-        <a onclick="send_key('3')" class="noshift">3</a></td>
-    <td><a onclick="send_key('$')" class="reqshift">$</a>
-        <a onclick="send_key('4')" class="noshift">4</a></td>
-    <td><a onclick="send_key('%')" class="reqshift">%</a>
-        <a onclick="send_key('5')" class="noshift">5</a></td>
-    <td><a onclick="send_key('^')" class="reqshift">^</a>
-        <a onclick="send_key('6')" class="noshift">6</a></td>
-    <td><a onclick="send_key('&')" class="reqshift">&amp;</a>
-        <a onclick="send_key('7')" class="noshift">7</a></td>
-    <td><a onclick="send_key('*')" class="reqshift">*</a>
-        <a onclick="send_key('8')" class="noshift">8</a></td>
-    <td><a onclick="send_key('(')" class="reqshift">(</a>
-        <a onclick="send_key('9')" class="noshift">9</a></td>
-    <td><a onclick="send_key(')')" class="reqshift">)</a>
-        <a onclick="send_key('0')" class="noshift">0</a></td>
-    <td><a onclick="send_key('_')" class="reqshift">_</a>
-        <a onclick="send_key('-')" class="noshift">&ndash;</a></td>
-    <td><a onclick="send_key('+')" class="reqshift">+</a>
-        <a onclick="send_key('=')" class="noshift">=</a></td>
-    <td colspan="2"><a onclick="send_key('backspace')"><?php echo t('Backspace') ?></a></td>
-    <td>&nbsp;</td>
-    <td><a onclick="send_key('insert')"><?php echo t('Insert') ?></a></td>
-    <td><a onclick="send_key('home')"><?php echo t('Home') ?></a></td>
-    <td><a onclick="send_key('pageup')"><?php echo t('Page Up') ?></a></td>
-</tr><tr>
-    <td colspan="2">
-        <a onclick="send_key('backtab')" class="reqshift"><?php echo t('Back Tab') ?></a>
-        <a onclick="send_key('tab')"     class="noshift"><?php echo t('Tab') ?></a></td>
-    <td><a onclick="send_key('Q')" class="reqshift">Q</a>
-        <a onclick="send_key('q')" class="noshift">q</a></td>
-    <td><a onclick="send_key('W')" class="reqshift">W</a>
-        <a onclick="send_key('w')" class="noshift">w</a></td>
-    <td><a onclick="send_key('E')" class="reqshift">E</a>
-        <a onclick="send_key('e')" class="noshift">e</a></td>
-    <td><a onclick="send_key('R')" class="reqshift">R</a>
-        <a onclick="send_key('r')" class="noshift">r</a></td>
-    <td><a onclick="send_key('T')" class="reqshift">T</a>
-        <a onclick="send_key('t')" class="noshift">t</a></td>
-    <td><a onclick="send_key('Y')" class="reqshift">Y</a>
-        <a onclick="send_key('y')" class="noshift">y</a></td>
-    <td><a onclick="send_key('U')" class="reqshift">U</a>
-        <a onclick="send_key('u')" class="noshift">u</a></td>
-    <td><a onclick="send_key('I')" class="reqshift">I</a>
-        <a onclick="send_key('i')" class="noshift">i</a></td>
-    <td><a onclick="send_key('O')" class="reqshift">O</a>
-        <a onclick="send_key('o')" class="noshift">o</a></td>
-    <td><a onclick="send_key('P')" class="reqshift">P</a>
-        <a onclick="send_key('p')" class="noshift">p</a></td>
-    <td><a onclick="send_key('{')" class="reqshift">{</a>
-        <a onclick="send_key('[')" class="noshift">[</a></td>
-    <td><a onclick="send_key('}')" class="reqshift">}</a>
-        <a onclick="send_key(']')" class="noshift">]</a></td>
-    <td><a onclick="send_key('|')" class="reqshift">|</a>
-        <a onclick="send_key('\\')" class="noshift">\</a></td>
-    <td>&nbsp;</td>
-    <td><a onclick="send_key('delete')"><?php echo t('DeleteKey') ?></a></td>
-    <td><a onclick="send_key('end')"><?php echo t('End') ?></a></td>
-    <td><a onclick="send_key('pagedown')"><?php echo t('Page Down') ?></a></td>
-</tr><tr>
-    <td colspan="2">
-        <a id="capslock" onclick="handle_capslock()"><?php echo t('Caps Lock') ?></a></td>
-    <td><a onclick="send_key('A')" class="reqshift">A</a>
-        <a onclick="send_key('a')" class="noshift">a</a></td>
-    <td><a onclick="send_key('S')" class="reqshift">S</a>
-        <a onclick="send_key('s')" class="noshift">s</a></td>
-    <td><a onclick="send_key('D')" class="reqshift">D</a>
-        <a onclick="send_key('d')" class="noshift">d</a></td>
-    <td><a onclick="send_key('F')" class="reqshift">F</a>
-        <a onclick="send_key('f')" class="noshift">f</a></td>
-    <td><a onclick="send_key('G')" class="reqshift">G</a>
-        <a onclick="send_key('g')" class="noshift">g</a></td>
-    <td><a onclick="send_key('H')" class="reqshift">H</a>
-        <a onclick="send_key('h')" class="noshift">h</a></td>
-    <td><a onclick="send_key('J')" class="reqshift">J</a>
-        <a onclick="send_key('j')" class="noshift">j</a></td>
-    <td><a onclick="send_key('K')" class="reqshift">K</a>
-        <a onclick="send_key('k')" class="noshift">k</a></td>
-    <td><a onclick="send_key('L')" class="reqshift">L</a>
-        <a onclick="send_key('l')" class="noshift">l</a></td>
-    <td><a onclick="send_key(':')" class="reqshift">:</a>
-        <a onclick="send_key(';')" class="noshift">;</a></td>
-    <td><a onclick="send_key('%22')" class="reqshift">&quot;</a>
-        <a onclick="send_key('%27')" class="noshift">'</a></td>
-    <td colspan="2"><a onclick="send_key('enter')"><?php echo t('Enter') ?></a></td>
-</tr><tr>
-    <td colspan="2"><a id="leftshift" onclick="handle_shift()"><?php echo t('Shift') ?></a></td>
-    <td><a onclick="send_key('Z')" class="reqshift">Z</a>
-        <a onclick="send_key('z')" class="noshift">z</a></td>
-    <td><a onclick="send_key('X')" class="reqshift">X</a>
-        <a onclick="send_key('x')" class="noshift">x</a></td>
-    <td><a onclick="send_key('C')" class="reqshift">C</a>
-        <a onclick="send_key('c')" class="noshift">c</a></td>
-    <td><a onclick="send_key('V')" class="reqshift">V</a>
-        <a onclick="send_key('v')" class="noshift">v</a></td>
-    <td><a onclick="send_key('B')" class="reqshift">B</a>
-        <a onclick="send_key('b')" class="noshift">b</a></td>
-    <td><a onclick="send_key('N')" class="reqshift">N</a>
-        <a onclick="send_key('n')" class="noshift">n</a></td>
-    <td><a onclick="send_key('M')" class="reqshift">M</a>
-        <a onclick="send_key('m')" class="noshift">m</a></td>
-    <td><a onclick="send_key('%3C')" class="reqshift">&lt;</a>
-        <a onclick="send_key(',')" class="noshift">,</a></td>
-    <td><a onclick="send_key('%3E')" class="reqshift">&gt;</a>
-        <a onclick="send_key('.')" class="noshift">.</a></td>
-    <td><a onclick="send_key('%3F')" class="reqshift">?</a>
-        <a onclick="send_key('/')" class="noshift">/</a></td>
-    <td colspan="3">
-        <a id="rightshift" onclick="handle_shift()"><?php echo t('Shift') ?></a></td>
-    <td colspan="2">&nbsp;</td>
-    <td><a onclick="send_key('up')"><?php echo t('Up') ?></a></td>
-</tr><tr>
-    <td colspan="2">&nbsp;</td>
-    <td colspan="10">
-        <a onclick="send_key('space')"><?php echo t('Space') ?></a></td>
-    <td colspan="4">&nbsp;</td>
-    <td><a onclick="send_key('left')"><?php  echo t('Left') ?></a></td>
-    <td><a onclick="send_key('down')"><?php  echo t('Down') ?></a></td>
-    <td><a onclick="send_key('right')"><?php echo t('Right') ?></a></td>
-</tr>
-</table>
+    <div class="rk-toolbar">
+        <button type="button" class="rk-key rk-mod" id="keypress"><?php echo t('Toggle Interactive Mode') ?></button>
+        <input type="text" id="rk_type" class="rk-type" autocomplete="off" autocapitalize="off" autocorrect="off"
+               spellcheck="false" aria-label="<?php echo html_entities(t('Toggle Interactive Mode')) ?>">
+    </div>
+
+    <div class="rk-board">
+        <div class="rk-main">
+<?php
+    foreach ($kb_rows as $row) {
+        echo '            <div class="rk-row">';
+        foreach ($row as $k)
+            echo remote_key_button($k);
+        echo "</div>\n";
+    }
+?>
+        </div>
+        <div class="rk-nav">
+<?php
+    foreach ($nav_rows as $row) {
+        echo '            <div class="rk-row">';
+        foreach ($row as $k)
+            echo remote_key_button($k);
+        echo "</div>\n";
+    }
+?>
+        </div>
+    </div>
 
 </div>
+
+<script type="text/javascript">
+<!--
+(function() {
+    var shift = false, capslock = false, busy = 0;
+    var root  = document.getElementById('remote_keys');
+
+    function shifted() { return shift || capslock; }
+
+    function repaint() {
+        root.querySelectorAll('button[data-shift-key]').forEach(function(b) {
+            b.textContent = shifted() ? b.getAttribute('data-shift-label') : b.getAttribute('data-label');
+        });
+        ['leftshift', 'rightshift'].forEach(function(id) {
+            document.getElementById(id).classList.toggle('pressed', shifted());
+        });
+        document.getElementById('capslock').classList.toggle('pressed', capslock);
+    }
+
+    function send_key(key) {
+        if (navigator.vibrate) navigator.vibrate(10);
+        MythRemote.post('remote/keys', { command: key }).then(function(text) {
+            var first = text.split("\n")[0];
+            if (first.indexOf('err:') === 0)
+                alert(first.substr(4));
+        });
+    // Reset "shift" to off
+        if (shift) {
+            shift = false;
+            repaint();
+        }
+    }
+
+    root.addEventListener('click', function(e) {
+        var b = e.target.closest('button.rk-key');
+        if (!b || !root.contains(b)) return;
+        switch (b.id) {
+            case 'leftshift':
+            case 'rightshift':
+                if (!capslock) shift = !shift;
+                repaint();
+                return;
+            case 'capslock':
+                capslock = !capslock;
+                shift = false;
+                repaint();
+                return;
+            case 'keypress':
+                toggle_keypress();
+                return;
+        }
+        var key = shifted() && b.hasAttribute('data-shift-key')
+                ? b.getAttribute('data-shift-key')
+                : b.getAttribute('data-key');
+        if (key) send_key(key);
+    });
+
+// Interactive mode: forward typed keys to the frontend
+    var named = { Backspace: 'backspace', Tab: 'tab', Enter: 'enter', Escape: 'escape',
+                  ArrowLeft: 'left', ArrowUp: 'up', ArrowRight: 'right', ArrowDown: 'down',
+                  Delete: 'delete', Home: 'home', End: 'end', PageUp: 'pageup', PageDown: 'pagedown',
+                  Insert: 'insert', ' ': 'space' };
+    for (var n = 1; n <= 24; n++) named['F' + n] = 'f' + n;
+
+    var input = document.getElementById('rk_type');
+    var keypress = false;
+
+    function handle_keydown(e) {
+        if (e.ctrlKey || e.altKey || e.metaKey) return;
+        if (named[e.key]) {
+            send_key(named[e.key]);
+            e.preventDefault();
+        }
+        else if (e.key && e.key.length === 1 && e.key !== 'Unidentified') {
+            send_key(e.key);
+            e.preventDefault();
+        }
+    }
+// Mobile keyboards may not report keys on keydown
+    input.addEventListener('input', function() {
+        var v = input.value;
+        input.value = '';
+        for (var i = 0; i < v.length; i++)
+            send_key(v[i] === ' ' ? 'space' : v[i]);
+    });
+
+    function toggle_keypress() {
+        keypress = !keypress;
+        document.getElementById('keypress').classList.toggle('pressed', keypress);
+        input.classList.toggle('active', keypress);
+        if (keypress) {
+            input.addEventListener('keydown', handle_keydown);
+            input.focus();
+        }
+        else {
+            input.removeEventListener('keydown', handle_keydown);
+            input.blur();
+        }
+    }
+
+    repaint();
+})();
+// -->
+</script>

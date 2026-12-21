@@ -1,8 +1,8 @@
 <?php
 /**
- * Control a MythFrontend via the telnet interface.  Be aware that this is only
- * active in the default template (i.e. requires javascript).
+ * Control a MythFrontend through the MythTV Services API.
  *
+ * @license     GPL
  *
  * @package     MythWeb
  * @subpackage  Remote
@@ -10,82 +10,134 @@
  **/
 
 // Find the frontends
-    $Frontends = MythFrontend::findFrontends();
+    require_once __DIR__.'/classes/RemoteFrontend.php';
+    $Frontends = RemoteFrontend::findFrontends();
+    if (!is_array($Frontends))
+        $Frontends = array();
 
 // Make sure this is an array
     if (!isset($_SESSION['remote']['frontends']) || !is_array($_SESSION['remote']['frontends']))
         $_SESSION['remote']['frontends'] = array();
 
-// Ping a frontend (via ajax) and add it to the list?  (or remove if it fails)
+/**
+ * Send an error response and exit.
+ **/
+    function remote_fail($code, $message) {
+        http_response_code($code);
+        header('Content-Type: text/plain; charset=utf-8');
+        header('X-Content-Type-Options: nosniff');
+        header('Cache-Control: no-store');
+        echo "err:$message\n";
+        exit;
+    }
+
+/**
+ * Require a POST request with a valid session token.
+ **/
+    function remote_require_post_csrf() {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST')
+            remote_fail(405, 'POST required.');
+        $sent = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? ($_POST['csrf_token'] ?? '');
+        if (!is_string($sent) || empty($_SESSION['csrf_token'])
+                || !hash_equals((string)$_SESSION['csrf_token'], $sent))
+            remote_fail(403, 'Invalid security token. Reload the page.');
+    }
+
+/**
+ * Validate a key name or single printable character.
+ **/
+    function remote_valid_key($key) {
+        if (!is_string($key) || $key === '')
+            return false;
+        if (preg_match('/^(f([1-9]|1[0-9]|2[0-4])|backspace|backtab|tab|enter|escape|space|insert|delete|home|end|pageup|pagedown|up|down|left|right)$/', $key))
+            return true;
+        return strlen($key) === 1 && ord($key) >= 0x21 && ord($key) <= 0x7E;
+    }
+
+/**
+ * Validate a jump point name.
+ **/
+    function remote_valid_jump($jump) {
+        return is_string($jump) && preg_match('/^[a-z0-9 ]{1,40}$/i', $jump);
+    }
+
+/**
+ * Validate a read-only query.
+ **/
+    function remote_valid_query($query) {
+        return is_string($query)
+            && preg_match('/^(location|load|memstats|time|uptime|version|volume|verbose)$/', $query);
+    }
+
+    function remote_valid_host($host) {
+        global $Frontends;
+        return is_string($host) && $host !== '' && isset($Frontends[$host]);
+    }
+
+// Ping a frontend and add it to the active list
     if (isset($_REQUEST['ping'])) {
-        if (isset($Frontends[$_REQUEST['ping']])) {
-            if ($Frontends[$_REQUEST['ping']]->connect(2)) {
-                $loc = $Frontends[$_REQUEST['ping']]->query_location();
-                $_SESSION['remote']['frontends'][$_REQUEST['ping']] = $loc;
-                echo $loc;
-                exit;
-            }
+        remote_require_post_csrf();
+        header('Content-Type: text/plain; charset=utf-8');
+        header('X-Content-Type-Options: nosniff');
+        header('Cache-Control: no-store');
+        $host = $_POST['ping'] ?? '';
+        if (remote_valid_host($host) && $Frontends[$host]->connect(2)) {
+            $loc = $Frontends[$host]->query_location();
+            $_SESSION['remote']['frontends'][$host] = $loc;
+            echo $loc;
+            exit;
         }
-        unset($_SESSION['remote']['frontends'][$_REQUEST['ping']]);
+        if (is_string($host))
+            unset($_SESSION['remote']['frontends'][$host]);
         echo 0;
         exit;
     }
-// Unping a frontend?
-    elseif (isset($_REQUEST['unping'])) {
-        unset($_SESSION['remote']['frontends'][$_REQUEST['unping']]);
+// Remove a frontend from the active list
+    if (isset($_REQUEST['unping'])) {
+        remote_require_post_csrf();
+        header('Content-Type: text/plain; charset=utf-8');
+        header('Cache-Control: no-store');
+        $host = $_POST['unping'] ?? '';
+        if (is_string($host))
+            unset($_SESSION['remote']['frontends'][$host]);
         echo 1;
         exit;
     }
 
-// Use the new directory structure?
+// Determine the selected tab
     if (empty($_REQUEST['type'])) {
         $_REQUEST['type'] = !empty($Path[1]) ? $Path[1] : (isset($_SESSION['remote']['type']) ? $_SESSION['remote']['type'] : null);
     }
 
-// Unknown send type?  Use the first one found
+// Fall back to the first tab
     $remoteLinks = Modules::getModuleProperty('remote', 'links');
-    if (empty($_REQUEST['type']) || !is_array($remoteLinks) || !array_key_exists($_REQUEST['type'], $remoteLinks)) {
-        // Fix for PHP 8+: reset() now requires a variable reference, not a function return value like array_keys()
-        $keys = is_array($remoteLinks) ? array_keys($remoteLinks) : array();
+    if (!is_array($remoteLinks))
+        $remoteLinks = array();
+    if (empty($_REQUEST['type']) || !is_string($_REQUEST['type']) || !array_key_exists($_REQUEST['type'], $remoteLinks)) {
+        $keys = array_keys($remoteLinks);
         $_REQUEST['type'] = reset($keys);
     }
 
-// Send a command?  (via ajax)
-    elseif (isset($_REQUEST['command'])) {
-        if (is_array($_SESSION['remote']['frontends']) && count($_SESSION['remote']['frontends'])) {
+// Send a key to the active frontends
+    if (isset($_REQUEST['command'])) {
+        remote_require_post_csrf();
+        header('Content-Type: text/plain; charset=utf-8');
+        header('X-Content-Type-Options: nosniff');
+        header('Cache-Control: no-store');
+
+        $command = $_POST['command'] ?? '';
+        if (!remote_valid_key($command))
+            remote_fail(400, 'Command not allowed.');
+
+        if (count($_SESSION['remote']['frontends'])) {
             foreach (array_keys($_SESSION['remote']['frontends']) as $host) {
-                if (!isset($Frontends[$host])) continue;
-                $frontend = $Frontends[$host];
-                switch ($_REQUEST['type']) {
-                    case 'keys':
-                        if ($frontend->send_key($_REQUEST['command']))
-                            echo "$host:1\n";
-                        else
-                            echo "$host:0\n";
-                        break;
-                    case 'jump':
-                        if ($frontend->send_jump($_REQUEST['command']))
-                            echo "$host:1\n";
-                        else
-                            echo "$host:0\n";
-                        break;
-                    case 'play':
-                        #
-                        # We actually need to do some extra processing here to deal
-                        # with variations in playback control commands...
-                        #
-                        #$Frontend->send_play($_REQUEST['command']);
-                        break;
-                    case 'query':
-                        $rows = $frontend->query($_REQUEST['command']);
-                        if (is_array($rows)) {
-                            foreach ($rows as $line) {
-                                echo "$host:$line\n";
-                            }
-                        }
-                        break;
+                if (!isset($Frontends[$host])) {
+                    unset($_SESSION['remote']['frontends'][$host]);
+                    continue;
                 }
-            // Host disconnected on us?
+                $frontend = $Frontends[$host];
+                echo $host, ':', ($frontend->send_key($command) ? 1 : 0), "\n";
+            // Drop frontends that stopped responding
                 if (!$frontend->connected)
                     unset($_SESSION['remote']['frontends'][$host]);
             }
@@ -100,7 +152,16 @@
     $_SESSION['remote']['type'] = $_REQUEST['type'];
 
 // Display the page
-    if (isset($Path[1]))
+    $remote_pages = array('do', 'play_program_on_frontend');
+    if (isset($Path[1]) && $Path[1] !== '' && array_key_exists($Path[1], $remoteLinks)) {
+        require_once tmpl_dir.'remote.php';
+    }
+    elseif (isset($Path[1]) && $Path[1] !== '') {
+        if (!in_array($Path[1], $remote_pages, true)) {
+            http_response_code(404);
+            die(t('Unknown action'));
+        }
         require_once $Path[1].'.php';
+    }
     else
         require_once tmpl_dir.'/'.$Path[0].'.php';

@@ -350,6 +350,7 @@
 "Exec. Producer"
     Productor exec.
 "Extended Check"
+"Fast forward"
 "ffmpeg with MP3 support not detected"
 "File Size"
     mida de l'arxiu
@@ -445,6 +446,7 @@
 "IMDBTYPE"
 "Inactive"
     Inactiu
+"Info"
 "info: activate recording"
 "info: default recording"
 "info: dont record"
@@ -474,6 +476,8 @@
 "Internet Reference #"
 "Jump"
     Saltar
+"Jump back"
+"Jump forward"
 "Jump Points"
 "Jump to"
     Saltar a
@@ -484,9 +488,10 @@
 "Key Bindings"
 "Key bindings"
     Tecles
-"Key Controls"
 "Keybindings Editor"
     Editor de tecles
+"Keyboard"
+    Teclat
 "Keyword"
     Paraula clau
 "Keyword Search"
@@ -539,6 +544,7 @@
     coincidenciess
 "Max star rating for movies"
     Màx. classificació per a pel·lícules
+"Menu"
 "Metadata Home Page"
 "Metadata Lookup"
 "Metadata Lookup Error"
@@ -575,6 +581,7 @@
     Música
 "Music Specials"
     Especials música
+"Mute"
 "My Session"
 "MythMusic on the web."
     MythMusic en el web
@@ -622,6 +629,7 @@
 "NO DATA"
     SENSE DADES
 "No Frontends allow remote control."
+"No frontends were listed by the backend API at $1."
 "No Genre"
 "No matches found"
 "No matching programs found."
@@ -655,6 +663,7 @@
 "Number of timeslots"
     Nombre de blocs horaris
 "Off"
+"Offline"
 "OK"
 "Only a certain channel number"
 "Only channels marked as commercial free"
@@ -909,6 +918,7 @@
 "Reset template and skin to defaults"
 "Retry"
 "Return to Statistics Page"
+"Rewind"
 "right"
 "Right"
 "Root Directory"

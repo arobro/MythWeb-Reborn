@@ -498,6 +498,7 @@
     Produzent
 "Extended Check"
     Erweiterte Prüfung
+"Fast forward"
 "ffmpeg with MP3 support not detected"
     ffmpeg mit MP3-Unterstützung nicht erkannt
 "File Size"
@@ -620,6 +621,7 @@
     IMDBTYPE
 "Inactive"
     Inaktiv
+"Info"
 "info: activate recording"
     info: Laufende Aufnahme
 "info: default recording"
@@ -659,6 +661,8 @@
     Internet Referenznummer
 "Jump"
     Springen
+"Jump back"
+"Jump forward"
 "Jump Points"
     Sprungpunkte
 "Jump To"
@@ -671,10 +675,10 @@
     Tastenbelegung
 "Key bindings"
     Tastenbelegung
-"Key Controls"
-    Tastenbelegung
 "Keybindings Editor"
     Tastenbelegung bearbeiten
+"Keyboard"
+    Tastatur
 "Keyword"
     Schlüsselwort
 "Keyword Search"
@@ -745,6 +749,7 @@
     enthält
 "Max star rating for movies"
     Höchstwertung für Filme
+"Menu"
 "Metadata Home Page"
     Metadaten Homepage
 "Metadata Lookup"
@@ -793,6 +798,7 @@
     Musik
 "Music Specials"
     Musiksendungen
+"Mute"
 "My Session"
     Meine Sitzung
 "MythMusic on the web."
@@ -858,6 +864,7 @@
     Keine Folgen
 "No Frontends allow remote control."
     Kein Frontend erlaubt Fernsteuerung.
+"No frontends were listed by the backend API at $1."
 "No Genre"
     kein Genre
 "No matches found"
@@ -899,6 +906,7 @@
     Anzahl der Zeitfenster
 "Off"
     Aus
+"Offline"
 "OK"
     OK
 "Only a certain channel number"
@@ -1248,6 +1256,7 @@
     Wiederholen
 "Return to Statistics Page"
     Zurück zur Statistikseite
+"Rewind"
 "Right"
     Rechts
 "right"

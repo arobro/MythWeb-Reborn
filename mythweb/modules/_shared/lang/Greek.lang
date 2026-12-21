@@ -486,6 +486,7 @@
     Εκτελ. Παραγωγός
 "Extended Check"
     Διευρυμένος Έλεγχος
+"Fast forward"
 "ffmpeg with MP3 support not detected"
     δε βρέθηκε έκδοση του ffmpeg με υποστήριξη MP3
 "File Size"
@@ -595,6 +596,7 @@
 "IMDBTYPE"
 "Inactive"
     Ανενεργό
+"Info"
 "info: activate recording"
     πληροφορίες: ενεργοποίηση εγγραφής
 "info: default recording"
@@ -613,6 +615,8 @@
 "Internet Reference #"
     Αναγνωριστικό Internet #
 "Jump"
+"Jump back"
+"Jump forward"
 "Jump Points"
 "Jump to"
 "Jump To"
@@ -622,9 +626,9 @@
     Αντιστοιχίσεις Πλήκτρων
 "Key bindings"
     Αντιστοιχίσεις πλήκτρων
-"Key Controls"
-    Αντιστοιχίσεις πλήκτρων
 "Keybindings Editor"
+"Keyboard"
+    Πληκτρολόγιο
 "Keyword"
     Λέξη κλειδί
 "Keyword Search"
@@ -691,6 +695,7 @@
     αποτελέσματα
 "Max star rating for movies"
     Μέγιστη βαθμολογία αστεριών για ταινίες
+"Menu"
 "Metadata Home Page"
     Ιστοσελίδα Πληροφοριών
 "Metadata Lookup"
@@ -741,6 +746,7 @@
     Μουσική
 "Music Specials"
     Μουσικά Αφιερώματα
+"Mute"
 "My Session"
     Η Συνεδρία μου
 "MythMusic on the web."
@@ -798,6 +804,7 @@
 "NO DATA"
 "No Frontends allow remote control."
     Κανένας Η/Υ δεν επιτρέπει απομακρυσμένο έλεγχο.
+"No frontends were listed by the backend API at $1."
 "No Genre"
     Χωρίς Είδη
 "No matches found"
@@ -840,6 +847,7 @@
     Αριθμός προβολών
 "Off"
     Όχι
+"Offline"
 "OK"
 "Only a certain channel number"
     Μόνο ένα συγκεκριμένο κανάλι
@@ -1138,6 +1146,7 @@
 "Retry"
     Επανάληψη
 "Return to Statistics Page"
+"Rewind"
 "right"
     δεξιά
 "Right"

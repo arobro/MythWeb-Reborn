@@ -492,6 +492,7 @@
     Tuottaja
 "Extended Check"
     Pidennetty tarkistus
+"Fast forward"
 "ffmpeg with MP3 support not detected"
     Ei löydetty ffmpeg MP3 tukea
 "File Size"
@@ -615,6 +616,7 @@
     IMBDTYPE
 "Inactive"
     Ei aktiivinen
+"Info"
 "info: activate recording"
     aktivoi tallennus
 "info: default recording"
@@ -658,6 +660,8 @@
 "Internet Reference #"
 "Jump"
     Hyppy
+"Jump back"
+"Jump forward"
 "Jump Points"
     Hyppypisteet
 "Jump To"
@@ -670,10 +674,10 @@
     Näppäinkomennot
 "Key bindings"
     Näppäinkomennot
-"Key Controls"
-    Näppäinkomennot
 "Keybindings Editor"
     Näppäinkomentojen muokkaus
+"Keyboard"
+    Näppäimistö
 "Keyword"
     Avainsana
 "Keyword Search"
@@ -743,6 +747,7 @@
     vastaavuudet
 "Max star rating for movies"
     Maksimi tähtiluokitus elokuville
+"Menu"
 "Metadata Home Page"
     Metadatan kotisivu
 "Metadata Lookup"
@@ -791,6 +796,7 @@
     Musiikki
 "Music Specials"
     Musiikki erikoiset
+"Mute"
 "My Session"
     Oma istunto
 "MythMusic on the web."
@@ -856,6 +862,7 @@
     EI DATAA
 "No Frontends allow remote control."
     Yksikään käyttöliittymä ei salli etäkäyttöä
+"No frontends were listed by the backend API at $1."
 "No Genre"
     Ei lajia
 "No matches found"
@@ -898,6 +905,7 @@
     Aikalokeroiden lukumäärä
 "Off"
     Pois päältä
+"Offline"
 "OK"
     OK
 "Only a certain channel number"
@@ -1242,6 +1250,7 @@
     Yritä uudelleen
 "Return to Statistics Page"
     Palaa Statistiikat -sivulle
+"Rewind"
 "Right"
     oikea
 "right"

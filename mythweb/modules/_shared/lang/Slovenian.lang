@@ -441,6 +441,7 @@
     Scenarist
 "Extended Check"
     Podrobni pregled
+"Fast forward"
 "ffmpeg with MP3 support not detected"
 "File Size"
     Velikost datoteke
@@ -547,6 +548,7 @@
     IMDB tip
 "Inactive"
     Neaktiven
+"Info"
 "info: activate recording"
     Vsili snemanje te oddaje.
 "info: default recording"
@@ -584,6 +586,8 @@
 "Internet Reference #"
 "Jump"
     Skoči
+"Jump back"
+"Jump forward"
 "Jump Points"
     Točke preskoka
 "Jump to"
@@ -596,10 +600,10 @@
     Bližnjice
 "Key bindings"
     Bližnjice
-"Key Controls"
-    Kontrole tipk
 "Keybindings Editor"
     Urejevalnik bližnjic
+"Keyboard"
+    Tipkovnica
 "Keyword"
     Klj. bes.
 "Keyword Search"
@@ -663,6 +667,7 @@
     zadetki
 "Max star rating for movies"
     Največja ocena za filme
+"Menu"
 "Metadata Home Page"
 "Metadata Lookup"
 "Metadata Lookup Error"
@@ -703,6 +708,7 @@
     Glasba
 "Music Specials"
     Priljubljena glasba
+"Mute"
 "My Session"
     Moja seja
 "MythMusic on the web."
@@ -762,6 +768,7 @@
     NI PODATKOV
 "No Frontends allow remote control."
     Noben frontend ne dovoli oddaljenega nadzora
+"No frontends were listed by the backend API at $1."
 "No Genre"
 "No matches found"
     Ni zadetkov
@@ -798,6 +805,7 @@
 "Number of timeslots"
     Število ponavljanj
 "Off"
+"Offline"
 "OK"
 "Only a certain channel number"
 "Only channels marked as commercial free"
@@ -1100,6 +1108,7 @@
     Ponovno poizkusi
 "Return to Statistics Page"
     Vrni se na na stran s statistikami
+"Rewind"
 "right"
 "Right"
     Desno

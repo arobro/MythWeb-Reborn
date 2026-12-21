@@ -468,6 +468,7 @@
     執行監製
 "Extended Check"
     額外檢查
+"Fast forward"
 "ffmpeg with MP3 support not detected"
     偵測不到支援 MP3 的 ffmpeg
 "File Size"
@@ -579,6 +580,7 @@
     Imdb
 "Inactive"
     未啟動
+"Info"
 "info: activate recording"
     Force this specific showing to record.
 "info: default recording"
@@ -620,6 +622,8 @@
     互聯網參考 #
 "Jump"
     跳
+"Jump back"
+"Jump forward"
 "Jump Points"
 "Jump to"
     跳至
@@ -631,10 +635,10 @@
     按鍵聯繫
 "Key bindings"
     按鍵聯繫
-"Key Controls"
-    按鍵控制
 "Keybindings Editor"
     編輯按鍵聯繫
+"Keyboard"
+    鍵盤
 "Keyword"
     關鍵字
 "Keyword Search"
@@ -703,6 +707,7 @@
     個符合
 "Max star rating for movies"
     此電影的最大星級
+"Menu"
 "Metadata Home Page"
 "Metadata Lookup"
 "Metadata Lookup Error"
@@ -743,6 +748,7 @@
 "Music"
 "Music Specials"
     音樂特輯
+"Mute"
 "My Session"
     我的工作階段
 "MythMusic on the web."
@@ -801,6 +807,7 @@
     無資料
 "No Frontends allow remote control."
     無前端程式容許遙控。
+"No frontends were listed by the backend API at $1."
 "No Genre"
     無種類
 "No matches found"
@@ -849,6 +856,7 @@
     時段數
 "Off"
     關
+"Offline"
 "OK"
     好
 "Only a certain channel number"
@@ -1184,6 +1192,7 @@
     再試
 "Return to Statistics Page"
     返回統計頁
+"Rewind"
 "right"
 "Right"
     右

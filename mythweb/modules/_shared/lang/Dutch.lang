@@ -342,6 +342,7 @@
 "Exec. Producer"
     Uitv. Producent
 "Extended Check"
+"Fast forward"
 "ffmpeg with MP3 support not detected"
 "File Size"
     bestandsgrootte
@@ -434,6 +435,7 @@
 "IMDBTYPE"
 "Inactive"
     Niet actief
+"Info"
 "info: activate recording"
 "info: default recording"
 "info: dont record"
@@ -463,6 +465,8 @@
 "Internet Reference #"
 "Jump"
     Ga
+"Jump back"
+"Jump forward"
 "Jump Points"
 "Jump to"
     Ga naar
@@ -473,9 +477,10 @@
 "Key Bindings"
 "Key bindings"
     Toetsbindingen
-"Key Controls"
 "Keybindings Editor"
     Toetsbindingen bewerken
+"Keyboard"
+    Toetsenbord
 "Keyword"
     Kernwoord
 "Keyword Search"
@@ -524,6 +529,7 @@
 "Match related callsigns"
 "matches"
 "Max star rating for movies"
+"Menu"
 "Metadata Home Page"
 "Metadata Lookup"
 "Metadata Lookup Error"
@@ -561,6 +567,7 @@
     Muziek
 "Music Specials"
     Muziek Specials
+"Mute"
 "My Session"
 "MythMusic on the web."
     Muziek
@@ -608,6 +615,7 @@
 "NO DATA"
     GEEN DATA
 "No Frontends allow remote control."
+"No frontends were listed by the backend API at $1."
 "No Genre"
 "No matches found"
     Geen programma's gevonden
@@ -639,6 +647,7 @@
 "Number of songs"
 "Number of timeslots"
 "Off"
+"Offline"
 "OK"
 "Only a certain channel number"
 "Only channels marked as commercial free"
@@ -884,6 +893,7 @@
 "Reset template and skin to defaults"
 "Retry"
 "Return to Statistics Page"
+"Rewind"
 "right"
 "Right"
 "Root Directory"

@@ -1,0 +1,374 @@
+/*
+ * MythWeb Remote - Common layout and behaviour
+*/
+
+#remote.remote-layout {
+    --rk-radius: 6px;
+    --rk-gap: clamp(2px, 0.5vw, 5px);
+    display: flex;
+    align-items: flex-start;
+    gap: 1em;
+    margin: 1em auto;
+    max-width: 1400px;
+    padding: 0 0.5em;
+    box-sizing: border-box;
+    color: var(--text-primary);
+}
+
+/* ---- Frontend list ---- */
+
+#remote .remote-frontends {
+    flex: 0 0 13em;
+    text-align: center;
+    background: var(--surface-color);
+    border: 1px solid var(--menu-border);
+    border-radius: var(--rk-radius);
+    padding: 0.5em;
+    box-sizing: border-box;
+}
+
+#remote .remote-frontends .x-title {
+    margin: 0.25em 0 0.5em;
+    font-size: 125%;
+}
+
+#remote .remote-frontends ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#remote .remote-frontends a {
+    display: block;
+    padding: 0.5em 1em;
+    color: var(--link-color);
+    background-color: var(--channel-bg);
+    border: 1px dotted var(--menu-border);
+    border-radius: var(--rk-radius);
+    cursor: pointer;
+    text-decoration: none;
+    word-break: break-word;
+}
+
+#remote .remote-frontends a:hover {
+    background-color: var(--nav-hover);
+}
+
+#remote .remote-frontends a.x-offline {
+    opacity: 0.55;
+}
+
+#remote .remote-frontends a.x-selected {
+    background-color: var(--accent-green);
+    border: 2px solid var(--text-secondary);
+    font-weight: bold;
+}
+
+#remote .x-notice {
+    margin: 0.5em 0;
+    padding: 0.5em;
+    color: #fbb;
+    background-color: #360000;
+    border: 1px solid #F03030;
+    border-radius: var(--rk-radius);
+}
+
+/* ---- Main column: tabs and content ---- */
+
+#remote .remote-main {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+#remote .remote-sections ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 0.5em;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    border-bottom: 1px solid var(--menu-border);
+}
+
+#remote .remote-sections a {
+    display: block;
+    padding: 4px 10px;
+    color: var(--text-primary);
+    background-color: var(--border-dark);
+    border: 2px solid var(--menu-border);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+#remote .remote-sections a:hover,
+#remote .remote-sections a.x-selected {
+    color: #fff;
+    background-color: var(--accent-box);
+}
+
+#remote .remote-content {
+    background-color: var(--accent-box);
+    border: 1px solid var(--menu-border);
+    border-top: none;
+    padding: 0.5em;
+}
+
+/* ---- Keyboard ---- */
+
+#remote_keys {
+    font-size: clamp(10px, 1.6vw, 15px);
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#remote_keys .rk-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--rk-gap);
+    margin-bottom: 0.5em;
+}
+
+#remote_keys .rk-type {
+    display: none;
+    flex: 1 1 10em;
+    min-width: 0;
+    padding: 0.5em;
+    font-size: 16px; /* prevents iOS zoom on focus */
+    color: var(--text-primary);
+    background: var(--bg-color);
+    border: 1px solid var(--text-secondary);
+    border-radius: var(--rk-radius);
+}
+
+#remote_keys .rk-type.active {
+    display: block;
+}
+
+#remote_keys .rk-board {
+    display: flex;
+    gap: 1.5em;
+    align-items: flex-end;
+}
+
+#remote_keys .rk-main {
+    flex: 15 1 0;
+    min-width: 0;
+}
+
+#remote_keys .rk-nav {
+    flex: 3 1 0;
+    min-width: 9em;
+    max-width: 16em;
+}
+
+#remote_keys .rk-row {
+    display: flex;
+    gap: var(--rk-gap);
+    margin-bottom: var(--rk-gap);
+}
+
+#remote_keys .rk-key {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 2.6em;
+    padding: 0.25em 0.1em;
+    font: inherit;
+    font-weight: bold;
+    color: var(--text-primary);
+    background-color: var(--accent-green);
+    border: 1px solid var(--text-secondary);
+    border-radius: var(--rk-radius);
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#remote_keys .rk-toolbar .rk-key {
+    flex: 0 0 auto;
+    padding: 0.5em 1em;
+}
+
+#remote_keys .rk-key:hover {
+    background-color: var(--accent-green-hover);
+}
+
+#remote_keys .rk-key:active {
+    transform: translateY(1px);
+    background-color: var(--accent-green-hover);
+}
+
+#remote_keys .rk-key.pressed {
+    color: var(--bg-color);
+    background-color: var(--text-secondary);
+}
+
+#remote_keys .rk-key:focus-visible {
+    outline: 2px solid var(--highlight-color);
+    outline-offset: 1px;
+}
+
+#remote_keys .rk-spacer {
+    visibility: hidden;
+    cursor: default;
+}
+
+/* ---- Tablets and phones ---- */
+
+@media screen and (max-width: 900px) {
+    #remote.remote-layout {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5em;
+        margin-top: 0.5em;
+        padding: 0 4px;
+    }
+
+    #remote .remote-frontends {
+        flex: none;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        text-align: left;
+        padding: 6px;
+    }
+
+    #remote .remote-frontends .x-title {
+        margin: 0;
+        font-size: 100%;
+    }
+
+    #remote .remote-frontends ul {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    #remote .remote-frontends a {
+        padding: 0.4em 0.9em;
+        border-radius: 999px;
+    }
+
+    #remote .remote-content {
+        padding: 4px;
+    }
+
+    #remote_keys {
+        font-size: clamp(10px, 3.2vw, 15px);
+    }
+
+    #remote_keys .rk-board {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75em;
+    }
+
+    #remote_keys .rk-nav {
+        align-self: center;
+        width: 60%;
+        max-width: 18em;
+    }
+
+    #remote_keys .rk-nav .rk-key {
+        min-height: 3em;
+    }
+}
+
+/* ---- Small phones ---- */
+@media screen and (max-width: 480px) {
+    #remote_keys {
+        --rk-gap: 2px;
+        font-size: clamp(9px, 3vw, 13px);
+    }
+
+    #remote_keys .rk-main .rk-key {
+        min-height: 2.8em;
+        padding: 0;
+        border-radius: 4px;
+    }
+
+    #remote_keys .rk-nav {
+        width: 80%;
+    }
+}
+
+/* ---- Remote ---- */
+
+#remote_buttons {
+    --rb-gap: clamp(4px, 1.3vw, 7px);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--rb-gap);
+    width: min(100%, 22em);
+    margin: 0 auto;
+    padding: 0.5em 0 1em;
+    font-size: clamp(14px, 4.2vw, 19px);
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#remote_buttons .rb-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5em;
+    padding: 0;
+    font: inherit;
+    color: #fff;
+    background-color: var(--accent-green);
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+}
+
+#remote_buttons .rb-btn:hover {
+    background-color: var(--accent-green-hover);
+}
+
+#remote_buttons .rb-btn:active {
+    filter: brightness(1.25);
+}
+
+#remote_buttons .rb-btn:focus-visible {
+    outline: 2px solid var(--highlight-color);
+    outline-offset: 2px;
+}
+
+#remote_buttons .rb-btn svg {
+    width: 1.2em;
+    height: 1.2em;
+    fill: none;
+    stroke: currentColor;
+}
+
+#remote_buttons .rb-btn svg .f {
+    fill: currentColor;
+    stroke: none;
+}
+
+#remote_buttons .rb-btn svg .cut {
+    stroke: var(--accent-green);
+}
+#remote_buttons .rb-btn:hover svg .cut {
+    stroke: var(--accent-green-hover);
+}
+
+#remote_buttons .rb-gap {
+    grid-column: 1 / -1;
+    height: calc(var(--rb-gap) * 1.5);
+}
+
+#remote_buttons .rb-spacer {
+    visibility: hidden;
+}

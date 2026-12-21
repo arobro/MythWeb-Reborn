@@ -420,6 +420,7 @@
 "Exec. Producer"
     Productor ejec.
 "Extended Check"
+"Fast forward"
 "ffmpeg with MP3 support not detected"
 "File Size"
     tamaño fichero
@@ -514,6 +515,7 @@
 "IMDBTYPE"
 "Inactive"
     Inactivo
+"Info"
 "info: activate recording"
 "info: default recording"
 "info: dont record"
@@ -543,6 +545,8 @@
 "Internet Reference #"
 "Jump"
     Saltar
+"Jump back"
+"Jump forward"
 "Jump Points"
 "Jump to"
     Saltar a
@@ -553,9 +557,10 @@
 "Key Bindings"
 "Key bindings"
     Teclas
-"Key Controls"
 "Keybindings Editor"
     Editor Teclas
+"Keyboard"
+    Teclado
 "Keyword"
     Palabra clave
 "Keyword Search"
@@ -607,6 +612,7 @@
     coincidencias
 "Max star rating for movies"
     Máx. calificación para películas
+"Menu"
 "Metadata Home Page"
 "Metadata Lookup"
 "Metadata Lookup Error"
@@ -643,6 +649,7 @@
     Música
 "Music Specials"
     Especiales Música
+"Mute"
 "My Session"
 "MythMusic on the web."
     MythMusic en el web
@@ -690,6 +697,7 @@
 "NO DATA"
     SIN DATOS
 "No Frontends allow remote control."
+"No frontends were listed by the backend API at $1."
 "No Genre"
 "No matches found"
     Sin resultados
@@ -724,6 +732,7 @@
 "Number of timeslots"
     Número de bloques horarios
 "Off"
+"Offline"
 "OK"
 "Only a certain channel number"
 "Only channels marked as commercial free"
@@ -977,6 +986,7 @@
 "Reset template and skin to defaults"
 "Retry"
 "Return to Statistics Page"
+"Rewind"
 "right"
 "Right"
 "Root Directory"

@@ -482,6 +482,7 @@
     Producer
 "Extended Check"
     Udvidet kontrol
+"Fast forward"
 "ffmpeg with MP3 support not detected"
     ffmpeg med MP3 understøttelse ikke fundet
 "File Size"
@@ -601,6 +602,7 @@
 "IMDBTYPE"
 "Inactive"
     Inaktiv
+"Info"
 "info: activate recording"
     Tving denne specifikke visning til at optage.
 "info: default recording"
@@ -636,6 +638,8 @@
 "Internet Reference #"
 "Jump"
     Gå
+"Jump back"
+"Jump forward"
 "Jump Points"
     Menu genveje
 "Jump to"
@@ -648,10 +652,10 @@
     Tastatur genveje
 "Key bindings"
     Tastatur genveje
-"Key Controls"
-    Tastatur kontrol
 "Keybindings Editor"
     Tastatur genveje
+"Keyboard"
+    Tastatur
 "Keyword"
     Nøgleord
 "Keyword Search"
@@ -721,6 +725,7 @@
     passer på
 "Max star rating for movies"
     Maksimalt antal stjerne for film
+"Menu"
 "Metadata Home Page"
     Metadata hjemmeside
 "Metadata Lookup"
@@ -771,6 +776,7 @@
     Musik
 "Music Specials"
     Musik specials
+"Mute"
 "My Session"
     Min session
 "MythMusic on the web."
@@ -833,6 +839,7 @@
     INGEN DATA
 "No Frontends allow remote control."
     Ingen Frontends tillader fjernbetjening.
+"No frontends were listed by the backend API at $1."
 "No Genre"
     Ingen genre
 "No matches found"
@@ -873,6 +880,7 @@
     Antal tidsrum
 "Off"
     Fra
+"Offline"
 "OK"
     OK
 "Only a certain channel number"
@@ -1212,6 +1220,7 @@
     Forsøg igen
 "Return to Statistics Page"
     Tilbage til statistik siden
+"Rewind"
 "right"
     højre
 "Right"

@@ -474,6 +474,7 @@
     Výkonný producent
 "Extended Check"
     Rozšířená kontrola
+"Fast forward"
 "ffmpeg with MP3 support not detected"
     ffmpeg s podporou MP3 nenalezen
 "File Size"
@@ -586,6 +587,7 @@
 "IMDBTYPE"
 "Inactive"
     Neaktivní
+"Info"
 "info: activate recording"
 "info: default recording"
 "info: dont record"
@@ -615,6 +617,8 @@
 "Internet Reference #"
 "Jump"
     Skočit
+"Jump back"
+"Jump forward"
 "Jump Points"
 "Jump to"
     Skočit na
@@ -623,8 +627,9 @@
 "JumpPoints Editor"
 "Key Bindings"
 "Key bindings"
-"Key Controls"
 "Keybindings Editor"
+"Keyboard"
+    Klávesnice
 "Keyword"
     Klíčová slova
 "Keyword Search"
@@ -686,6 +691,7 @@
 "matches"
     shody
 "Max star rating for movies"
+"Menu"
 "Metadata Home Page"
 "Metadata Lookup"
 "Metadata Lookup Error"
@@ -726,6 +732,7 @@
 "Music"
     Hudba
 "Music Specials"
+"Mute"
 "My Session"
 "MythMusic on the web."
     MythMusic na webu.
@@ -782,6 +789,7 @@
     ŽÁDNÁ DATA
 "No Frontends allow remote control."
     Žádné frontendy nepovolují dálkové ovládaní
+"No frontends were listed by the backend API at $1."
 "No Genre"
     Žánr
 "No matches found"
@@ -817,6 +825,7 @@
 "Number of songs"
 "Number of timeslots"
 "Off"
+"Offline"
 "OK"
 "Only a certain channel number"
 "Only channels marked as commercial free"
@@ -1130,6 +1139,7 @@
     Znovu
 "Return to Statistics Page"
     Návrat na stránku statistiky
+"Rewind"
 "right"
     vpravo
 "Right"

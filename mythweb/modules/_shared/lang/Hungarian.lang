@@ -461,6 +461,7 @@
     Külső támogató
 "Extended Check"
     Részletes vizsgálat
+"Fast forward"
 "ffmpeg with MP3 support not detected"
 "File Size"
     Fájlméret
@@ -575,6 +576,7 @@
     Imdb
 "Inactive"
     Inkaktív
+"Info"
 "info: activate recording"
     Ezen műsor rögzítésének kényszerítése.
 "info: default recording"
@@ -613,6 +615,8 @@
 "Internet Reference #"
 "Jump"
     Ugrás
+"Jump back"
+"Jump forward"
 "Jump Points"
     Ugrás pontra
 "Jump to"
@@ -625,10 +629,10 @@
     Gomb Hozzárendelések
 "Key bindings"
     Gomb Hozzárendelések
-"Key Controls"
-    Gomb Vezérlések
 "Keybindings Editor"
     Gomb Hozzárendelés Szerkesztő
+"Keyboard"
+    Billentyűzet
 "Keyword"
     Kulcsszó
 "Keyword Search"
@@ -694,6 +698,7 @@
     egyeztetés
 "Max star rating for movies"
     Legnagyobb szereplői értékelés a filmekhez
+"Menu"
 "Metadata Home Page"
 "Metadata Lookup"
 "Metadata Lookup Error"
@@ -735,6 +740,7 @@
     Zene
 "Music Specials"
     Zenei specialitás
+"Mute"
 "My Session"
     Saját rész
 "MythMusic on the web."
@@ -794,6 +800,7 @@
     NINCS ADAT
 "No Frontends allow remote control."
     A lejátszók nem engedik a távoli vezérlést.
+"No frontends were listed by the backend API at $1."
 "No Genre"
 "No matches found"
     A lista üres
@@ -831,6 +838,7 @@
     Időkeretek száma
 "Off"
     Ki
+"Offline"
 "OK"
 "Only a certain channel number"
 "Only channels marked as commercial free"
@@ -1141,6 +1149,7 @@
     Újra
 "Return to Statistics Page"
     Vissza a statisztikai oldalra
+"Rewind"
 "right"
     jobb
 "Right"

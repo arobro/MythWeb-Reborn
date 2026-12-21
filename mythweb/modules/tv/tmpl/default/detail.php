@@ -83,15 +83,17 @@
     }
 
     function watchShow(host, chanid, starttime) {
-        new Ajax.Request('<?php echo root_url;?>remote/play_program_on_frontend', {
-                         method: 'get',
-                         parameters: {exit: 1,
-                                      host: host,
-                                      chanid: chanid,
-                                      starttime: starttime
-                                      }
-                        }
-                        );
+        function dec(v) { return decodeURIComponent(String(v).replace(/\+/g, ' ')); }
+        fetch('<?php echo root_url;?>remote/play_program_on_frontend', {
+            method:      'POST',
+            credentials: 'same-origin',
+            headers:     { 'X-CSRF-Token': <?php echo json_encode((string)($_SESSION['csrf_token'] ?? ''), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
+                           'Content-Type': 'application/x-www-form-urlencoded' },
+            body:        new URLSearchParams({ exit: 1, host: dec(host), chanid: dec(chanid), starttime: dec(starttime) })
+        }).then(function(r) { return r.text(); }).then(function(text) {
+            if (text.indexOf('err:') === 0)
+                alert(text.substr(4));
+        });
     }
 
     // Tries to find metadata for the current item
@@ -899,11 +901,12 @@
 
         <?php
             flush();
-            $frontends = MythFrontend::findFrontends();
+            require_once 'modules/remote/classes/RemoteFrontend.php';
+            $frontends = RemoteFrontend::findFrontends();
             if (is_array($frontends)) {
                 echo '<div class="x-frontends">'.t('Play Recording on Frontend').':<ul>';
                     foreach ($frontends as $frontend)
-                        echo '<li><a onclick="watchShow(\''.urlencode($frontend->getHost()).'\', \''.urlencode($program->chanid).'\', \''.urlencode($program->recstartts).'\');">'.$frontend->getHost().'</a><br>';
+                        echo '<li><a onclick="watchShow(\''.urlencode($frontend->getHost()).'\', \''.urlencode($program->chanid).'\', \''.urlencode($program->recstartts).'\');">'.html_entities($frontend->getHost()).'</a><br>';
                 echo '</ul></div>';
             }
         ?>

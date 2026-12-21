@@ -9,14 +9,11 @@
  *
  **/
 
-    if (isset($tmpl) && $tmpl == 'default') {
-    // Add the module
-        $Modules['remote'] = array('path'        => 'remote',
-                                   'sort'        => 6,
-                                   'name'        => t('Remote'),
-                                   'links'       => array(#'jump' => t('Jump Points'),
-                                                          'keys' => t('Key Controls'),
-                                                          #'play' => t('Play'),
-                                                         ),
-                                  );
-    }
+// Add the module
+    $Modules['remote'] = array('path'        => 'remote',
+                               'sort'        => 6,
+                               'name'        => t('Remote'),
+                               'links'       => array('buttons' => t('Remote'),
+                                                      'keys'    => t('Keyboard'),
+                                                     ),
+                              );

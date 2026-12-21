@@ -496,6 +496,7 @@
     Producent
 "Extended Check"
     Utbredd kontroll
+"Fast forward"
 "ffmpeg with MP3 support not detected"
     ffmpeg med MP3-stöd hittades inte
 "File Size"
@@ -619,6 +620,7 @@
     IMDBTYP
 "Inactive"
     Inaktiv
+"Info"
 "info: activate recording"
     aktivera inspelning
 "info: default recording"
@@ -663,6 +665,8 @@
     Internetreferens-#
 "Jump"
     Gå
+"Jump back"
+"Jump forward"
 "Jump Points"
     Hoppmarkeringar
 "Jump To"
@@ -675,10 +679,10 @@
     Knappbindningar
 "Key bindings"
     Knappbindningar
-"Key Controls"
-    Nyckelkontroller
 "Keybindings Editor"
     Redigera knappar
+"Keyboard"
+    Tangentbord
 "Keyword"
     Nyckelord
 "Keyword Search"
@@ -751,6 +755,7 @@
     Träffar
 "Max star rating for movies"
     Max stjärnbetyg för filmer
+"Menu"
 "Metadata Home Page"
 "Metadata Lookup"
 "Metadata Lookup Error"
@@ -796,6 +801,7 @@
     Musik
 "Music Specials"
     Musikspecialer
+"Mute"
 "My Session"
     Min session
 "MythMusic on the web."
@@ -863,6 +869,7 @@
     Inga avsnitt
 "No Frontends allow remote control."
     Inga Frontends tillåter fjärrkontroll.
+"No frontends were listed by the backend API at $1."
 "No Genre"
     Ingen genre
 "No matches found"
@@ -905,6 +912,7 @@
     Antal tidsluckor
 "Off"
     Av
+"Offline"
 "OK"
 "Only a certain channel number"
     Endast ett bestämt kanalnummer
@@ -1252,6 +1260,7 @@
     Försök igen
 "Return to Statistics Page"
     Återvänd till statistiksida
+"Rewind"
 "Right"
     Höger
 "right"

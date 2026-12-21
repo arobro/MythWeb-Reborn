@@ -501,6 +501,7 @@
     Producteur exécutif
 "Extended Check"
     Contrôle étendu
+"Fast forward"
 "ffmpeg with MP3 support not detected"
     ffmpeg avec support MP3 non détecté
 "File Size"
@@ -624,6 +625,7 @@
     Imdb
 "Inactive"
     Inactif
+"Info"
 "info: activate recording"
     Forcer l'enregistrement de cette diffusion.
 "info: default recording"
@@ -668,6 +670,8 @@
     N° référence Internet
 "Jump"
     Aller
+"Jump back"
+"Jump forward"
 "Jump Points"
     Raccourcis menu
 "Jump To"
@@ -680,10 +684,10 @@
     Assignation des touches
 "Key bindings"
     Assignation des touches
-"Key Controls"
-    Contrôles des touches
 "Keybindings Editor"
     Éditeur d'assignation des touches
+"Keyboard"
+    Clavier
 "Keyword"
     Mot-clé
 "Keyword Search"
@@ -756,6 +760,7 @@
     contient
 "Max star rating for movies"
     Nombre maximal d'étoiles pour les films
+"Menu"
 "Metadata Home Page"
     Page d'accueil des métadonnées
 "Metadata Lookup"
@@ -804,6 +809,7 @@
     Musique
 "Music Specials"
     Spéciaux musicaux
+"Mute"
 "My Session"
     Ma session
 "MythMusic on the web."
@@ -872,6 +878,7 @@
     Pas d'épisodes
 "No Frontends allow remote control."
     Aucun frontal ne permet le contrôle à distance
+"No frontends were listed by the backend API at $1."
 "No Genre"
     Pas de genre
 "No matches found"
@@ -916,6 +923,7 @@
     Nombre de tranches horaires
 "Off"
     Désactivé
+"Offline"
 "OK"
     OK
 "Only a certain channel number"
@@ -1265,6 +1273,7 @@
     Réessayer
 "Return to Statistics Page"
     Retourner à la page des statistiques
+"Rewind"
 "Right"
     Droite
 "right"

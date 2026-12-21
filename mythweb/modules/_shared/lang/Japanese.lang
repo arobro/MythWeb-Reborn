@@ -340,6 +340,7 @@
 "Exec. Producer"
     製作責任者
 "Extended Check"
+"Fast forward"
 "ffmpeg with MP3 support not detected"
 "File Size"
     ファイルサイズ
@@ -430,6 +431,7 @@
 "IMDBTYPE"
 "Inactive"
     無効
+"Info"
 "info: activate recording"
 "info: default recording"
 "info: dont record"
@@ -459,6 +461,8 @@
 "Internet Reference #"
 "Jump"
     移動
+"Jump back"
+"Jump forward"
 "Jump Points"
 "Jump to"
     移動
@@ -469,9 +473,10 @@
 "Key Bindings"
 "Key bindings"
     キーバインド
-"Key Controls"
 "Keybindings Editor"
     キーバインドエディター
+"Keyboard"
+    キーボード
 "Keyword"
     キーワード
 "Keyword Search"
@@ -524,6 +529,7 @@
     条件
 "Max star rating for movies"
     映画の最大格付けスター
+"Menu"
 "Metadata Home Page"
 "Metadata Lookup"
 "Metadata Lookup Error"
@@ -557,6 +563,7 @@
 "Music"
     ミュージック
 "Music Specials"
+"Mute"
 "My Session"
 "MythMusic on the web."
     MythMusic オンザウェブ
@@ -602,6 +609,7 @@
 "No"
 "NO DATA"
 "No Frontends allow remote control."
+"No frontends were listed by the backend API at $1."
 "No Genre"
 "No matches found"
     一致する物がありませんでした
@@ -634,6 +642,7 @@
 "Number of timeslots"
     タイムスロット数
 "Off"
+"Offline"
 "OK"
 "Only a certain channel number"
 "Only channels marked as commercial free"
@@ -886,6 +895,7 @@
 "Reset template and skin to defaults"
 "Retry"
 "Return to Statistics Page"
+"Rewind"
 "right"
 "Right"
 "Root Directory"
