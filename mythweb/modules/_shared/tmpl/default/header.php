@@ -62,6 +62,7 @@ EOF;
     <link rel="stylesheet" type="text/css" href="<?php echo skin_url ?>theme.css">
     <link rel="stylesheet" type="text/css" href="<?php echo skin_url ?>/style.css">
     <link rel="stylesheet" type="text/css" href="<?php echo skin_url ?>/header.css">
+    <link rel="stylesheet" type="text/css" href="<?php echo root_url ?>skins/nav_common.css">
     <link rel="stylesheet" type="text/css" href="<?php echo root_url ?>skins/tooltip.css">
     <link rel="stylesheet" type="text/css" href="<?php echo root_url ?>skins/dialog.css">
     <link rel="stylesheet" type="text/css" href="<?php echo skin_url ?>/programming.css">
@@ -203,7 +204,87 @@ EOF;
             <a href="backend_log"><?php echo t('Backend Logs') ?></a>
         <?php } ?>
     </div>
+<?php
+// Compact navigation for small screens
+    $nav_current = implode('/', array_slice(array_filter($Path, 'strlen'), 0, 3));
+    $nav_link = function($href, $label) use ($nav_current) {
+        $active = $href !== '' && ($nav_current === $href || strpos($nav_current.'/', $href.'/') === 0);
+        return '<a href="'.html_entities($href).'"'.($active ? ' class="nav-current" aria-current="page"' : '').'>'
+              .html_entities($label).'</a>';
+    };
+?>
+    <div id="nav_compact">
+        <button type="button" id="nav_all_open" aria-controls="nav_all" aria-expanded="false">
+            <span class="nav-burger" aria-hidden="true"></span><?php echo t('All') ?>
+        </button>
+        <a href="<?php echo root_url ?>">MythTV</a>
+        <?php if (Modules::getModule('tv')) echo $nav_link('tv/list', t('Listings')), $nav_link('tv/upcoming', t('Upcoming Recordings')); ?>
+    </div>
 </div>
+
+<div id="nav_all" role="dialog" aria-modal="true" aria-label="<?php echo html_entities(t('All')) ?>" hidden>
+    <div class="nav-all-head">
+        <a href="<?php echo root_url ?>" class="nav-all-title">MythTV</a>
+        <button type="button" id="nav_all_close" aria-label="<?php echo html_entities(t('Cancel')) ?>">&times;</button>
+    </div>
+    <div class="nav-all-body">
+<?php if (Modules::getModule('tv')) { ?>
+        <ul>
+            <li><?php echo $nav_link('tv/list', t('Listings')) ?></li>
+            <li><?php echo $nav_link('tv/searches', t('Searches')) ?></li>
+            <li><?php echo $nav_link('tv/schedules', t('Recording Schedules')) ?></li>
+            <li class="nav-sub"><?php echo $nav_link('tv/schedules/manual', t('Manual')) ?></li>
+            <li class="nav-sub"><?php echo $nav_link('tv/schedules/custom', t('Custom')) ?></li>
+            <li><?php echo $nav_link('tv/upcoming', t('Upcoming Recordings')) ?></li>
+            <li><?php echo $nav_link('tv/recorded', t('Recorded Programs')) ?></li>
+        </ul>
+<?php } ?>
+        <ul>
+            <li><?php echo $nav_link('status', t('Backend Status')) ?></li>
+<?php if (Modules::getModule('backend_log')) { ?>
+            <li><?php echo $nav_link('backend_log', t('Backend Logs')) ?></li>
+<?php } ?>
+        </ul>
+<?php
+    $nav_modules = array();
+    foreach (Modules::getModules() as $id => $module) {
+        if (in_array($id, array('tv', 'status', 'backend_log'), true) || empty($module['path']))
+            continue;
+        $nav_modules[] = '            <li>'.$nav_link($module['path'], strip_tags($module['name'])).'</li>';
+    }
+    if (!array_key_exists('settings', Modules::getModules(true)))
+        $nav_modules[] = '            <li>'.$nav_link('settings', t('Settings')).'</li>';
+    if ($nav_modules) {
+        echo "        <ul>\n", implode("\n", $nav_modules), "\n        </ul>\n";
+    }
+?>
+    </div>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var menu  = document.getElementById('nav_all');
+    var open  = document.getElementById('nav_all_open');
+    var close = document.getElementById('nav_all_close');
+    if (!menu || !open || !close) return;
+
+    function show(on) {
+        menu.hidden = !on;
+        open.setAttribute('aria-expanded', on ? 'true' : 'false');
+        document.documentElement.classList.toggle('nav-all-open', on);
+        (on ? close : open).focus();
+    }
+
+    open.addEventListener('click', function() { show(true); });
+    close.addEventListener('click', function() { show(false); });
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && !menu.hidden) show(false);
+    });
+    menu.addEventListener('click', function(e) {
+        if (e.target.closest('a')) show(false);
+    });
+})();
+</script>
 
 <?php
 // Errors go here

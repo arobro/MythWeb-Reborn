@@ -1,0 +1,162 @@
+/*
+ * MythWeb Navigation - Compact menu for small screens
+*/
+
+#nav_compact,
+#nav_all {
+    display: none;
+}
+
+@media screen and (max-width: 600px) {
+
+    #command_choices {
+        display: none !important;
+    }
+
+    /* One row only: links that don't fit wrap out of view */
+    #nav_compact {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px 8px;
+        height: 50px;
+        padding: 8px 10px;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    /* Links keep the standard menu link style */
+    #nav_compact a {
+        display: inline-block;
+        padding: 4px 6px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    #nav_compact button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 34px;
+        padding: 0 12px;
+        font: inherit;
+        font-size: 14px;
+        font-weight: bold;
+        color: var(--link-color, #E0E0FF);
+        background-color: var(--channel-bg, #202a49);
+        border: 1px solid var(--menu-border, #9090B0);
+        border-radius: 6px;
+        white-space: nowrap;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    #nav_compact button:active {
+        background-color: var(--nav-hover, #347);
+    }
+
+    .nav-burger,
+    .nav-burger::before,
+    .nav-burger::after {
+        display: block;
+        width: 18px;
+        height: 2px;
+        background: currentColor;
+        border-radius: 1px;
+    }
+
+    .nav-burger {
+        position: relative;
+    }
+
+    .nav-burger::before,
+    .nav-burger::after {
+        content: "";
+        position: absolute;
+        left: 0;
+    }
+
+    .nav-burger::before { top: -6px; }
+    .nav-burger::after  { top: 6px; }
+
+    /* ---- Full screen menu ---- */
+
+    #nav_all:not([hidden]) {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        background-color: var(--bg-color, #191c26);
+        color: var(--text-primary, #dedede);
+    }
+
+    html.nav-all-open,
+    html.nav-all-open body {
+        overflow: hidden;
+    }
+
+    #nav_all .nav-all-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 8px 8px 16px;
+        background-color: var(--menu-bg, #265990);
+        border-bottom: 1px solid var(--menu-border, #9090B0);
+    }
+
+    #nav_all .nav-all-title {
+        font-size: 20px;
+        font-weight: bold;
+        color: var(--link-color, #E0E0FF);
+        text-decoration: none;
+    }
+
+    #nav_all_close {
+        width: 44px;
+        height: 44px;
+        font-size: 30px;
+        line-height: 1;
+        color: var(--link-color, #E0E0FF);
+        background: transparent;
+        border: none;
+        cursor: pointer;
+    }
+
+    #nav_all .nav-all-body {
+        flex: 1 1 auto;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 4px 0 24px;
+    }
+
+    #nav_all ul {
+        list-style: none;
+        margin: 0 0 16px;
+        padding: 0;
+        border-top: 1px solid var(--border-dark, #304943);
+    }
+
+    #nav_all li a {
+        display: block;
+        padding: 13px 16px;
+        font-size: 17px;
+        color: var(--link-color, #E0E0FF);
+        text-decoration: none;
+        border-bottom: 1px solid var(--border-dark, #304943);
+    }
+
+    #nav_all li.nav-sub a {
+        padding-left: 36px;
+        font-size: 15px;
+    }
+
+    #nav_all li a:active {
+        background-color: var(--nav-hover, #347);
+    }
+
+    #nav_all li a.nav-current {
+        color: var(--highlight-color, yellow);
+        font-weight: bold;
+    }
+}
