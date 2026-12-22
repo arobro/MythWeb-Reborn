@@ -13,8 +13,11 @@ if (!empty($Path[1])) {
     $cover = $Path[1];
 }
 
+// Plain file names only, never paths
+$cover = basename((string)$cover);
+
 // No match?
-if (empty($cover) || !preg_match('/\w/', $cover)) {
+if (empty($cover) || $cover[0] === '.' || !preg_match('/\w/', $cover)) {
     header("Content-Type: text/plain; charset=UTF-8");
     echo "Unknown cover requested.\n";
     exit;
@@ -34,9 +37,35 @@ if (isset($db)) {
     $sh->finish();
 }
 
+// 3. Respect the video parental lock: refuse a cover when every video using
+//    it is above the default parental level (unless the admin key was entered)
+if (!empty($filename) && isset($db)) {
+    $admin_key = (string)setting('VideoAdminPassword', hostname);
+    if ($admin_key !== '' && empty($_SESSION['video']['admin_ok'])) {
+        $like = '%/'.addcslashes($cover, '%_\\');
+        $levels = $db->query_list('SELECT showlevel FROM videometadata WHERE coverfile = ? OR coverfile LIKE ?', $cover, $like);
+        if ($levels) {
+            $default = (int)setting('VideoDefaultParentalLevel', hostname);
+            $allowed = false;
+            foreach ($levels as $level) {
+                if ((int)$level <= $default) {
+                    $allowed = true;
+                    break;
+                }
+            }
+            if (!$allowed) {
+                http_response_code(403);
+                header("Content-Type: text/plain; charset=UTF-8");
+                echo "This cover is locked by parental control.";
+                exit;
+            }
+        }
+    }
+}
+
 if (empty($filename)) {
     header("Content-Type: text/plain; charset=UTF-8");
-    echo "$cover does not exist in any recognized storage group directories for this host.";
+    echo "The requested cover does not exist in any recognized storage group directories for this host.";
     exit;
 }
 
@@ -104,13 +133,13 @@ if (!empty($_SERVER['HTTP_RANGE'])) {
     header("Accept-Ranges: bytes");
     header("Content-Range: bytes $start-$end/$total_size");
     header("Last-Modified: " . gmdate('D, d M Y H:i:s', $mtime) . ' GMT');
-    header('Content-Disposition: attachment; filename="' . $cover . '"');
+    header('Content-Disposition: inline; filename="' . str_replace('"', '', $cover) . '"');
 } else {
     header("Content-Type: $type");
     header("Content-Length: $size");
     header("Accept-Ranges: bytes");
     header("Last-Modified: " . gmdate('D, d M Y H:i:s', $mtime) . ' GMT');
-    header('Content-Disposition: attachment; filename="' . $cover . '"');
+    header('Content-Disposition: inline; filename="' . str_replace('"', '', $cover) . '"');
 }
 
 // 8. Output content stream

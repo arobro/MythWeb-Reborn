@@ -2,135 +2,166 @@
 /**
  * Edit MythVideo file information
  *
+ * GET  video/edit?intid=N             full page (works without JavaScript)
+ * GET  video/edit?intid=N&fragment=1  form only, for the edit dialog
+ * POST video/edit                     save; JSON for the dialog, else redirect
+ *
+ * @license     GPL
  *
  * @package     MythWeb
  * @subpackage  Video
- *
  **/
 
-/** @todo FIXME: this file needs to be rewritten to split out content/display */
+    $is_fetch = ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'fetch';
 
-header("Content-Type: text/html; charset=utf-8");
-?>
-
-<!DOCTYPE html>
-<html>
-<head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <link rel="stylesheet" type="text/css" href="<?php echo root_url; ?>dcss/style.css" />
-    <style type="text/css">
-    <!--
-        body {
-           font-family:         Arial, Helvetica, sans-serif;
-           font-size:           12px;
-           background-color:    green;
-           color:               white;
+    function video_edit_fail($code, $message) {
+        global $is_fetch;
+        http_response_code($code);
+        if ($is_fetch) {
+            header('Content-Type: application/json');
+            echo json_encode(array('ok' => false, 'error' => $message));
         }
-
-        input, select, textarea {
-            width:              90%;
-            margin-left:        1em;
+        else {
+            header('Content-Type: text/plain; charset=utf-8');
+            echo $message;
         }
+        exit;
+    }
 
-    -->
-    </style>
-<?php
-//get data to prefill form if we're editing an existing entry
-    $intid = $_REQUEST['intid'] ?? null;
+// Which video?
+    $intid = video_param('intid', '');
+    if (!ctype_digit($intid))
+        video_edit_fail(400, 'Invalid video.');
+    $intid = (int)$intid;
     $Video = new Video($intid);
 
-//check to see if the form has been submitted
-    if (isset($_REQUEST['submit'])) {
-        $Video->title       = $_REQUEST['title'] ?? null;
-        $Video->subtitle    = $_REQUEST['subtitle'] ?? null;
-        $Video->season      = $_REQUEST['season'] ?? null;
-        $Video->episode     = $_REQUEST['episode'] ?? null;
-        $Video->director    = $_REQUEST['director'] ?? null;
-        $Video->plot        = $_REQUEST['plot'] ?? null;
-        $Video->category    = $_REQUEST['category'] ?? null;
-        $Video->rating      = $_REQUEST['rating'] ?? null;
-        $Video->inetref     = $_REQUEST['inetref'] ?? null;
-        $Video->year        = $_REQUEST['year'] ?? null;
-        $Video->userrating  = $_REQUEST['userrating'] ?? null;
-        $Video->length      = $_REQUEST['length'] ?? null;
-        $Video->showlevel   = $_REQUEST['showlevel'] ?? null;
-        $Video->browse      = $_REQUEST['browse'] ?? null;
-        if (isset($_FILES['coverfile']['tmp_name']) && is_uploaded_file($_FILES['coverfile']['tmp_name'])) {
-            $filename = setting('VideoArtworkDir', hostname).'/id-'.$intid.'.jpg';
-            move_uploaded_file($_FILES['coverfile']['tmp_name'], $filename);
-            chmod($filename, 0644); // make cover file readable by other users
-            $Video->cover_file = $filename;
+// Respect the parental lock
+    if (!video_level_allowed($Video->showlevel))
+        video_edit_fail(403, 'This video is locked by parental control.');
+
+// Save
+    if (isset($_POST['submit'])) {
+        $sent = video_param('csrf_token', '', $_POST);
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST'
+                || empty($_SESSION['csrf_token']) || !hash_equals((string)$_SESSION['csrf_token'], $sent))
+            video_edit_fail(403, 'Invalid security token. Reload the page and try again.');
+    // Every field must be plain text; refuse rather than blank a field
+        foreach ($_POST as $value) {
+            if (!is_scalar($value))
+                video_edit_fail(400, 'Invalid form data.');
         }
+
+        $Video->title       = video_param('title', null, $_POST);
+        $Video->subtitle    = video_param('subtitle', null, $_POST);
+        $Video->season      = (int)(video_param('season', '0', $_POST));
+        $Video->episode     = (int)(video_param('episode', '0', $_POST));
+        $Video->director    = video_param('director', null, $_POST);
+        $Video->plot        = video_param('plot', null, $_POST);
+        $Video->category    = (int)(video_param('category', '0', $_POST));
+        $Video->rating      = video_param('rating', null, $_POST);
+        $Video->inetref     = video_param('inetref', null, $_POST);
+        $Video->year        = (int)(video_param('year', '0', $_POST));
+        $Video->userrating  = (float)(video_param('userrating', '0', $_POST));
+        $Video->length      = (int)(video_param('length', '0', $_POST));
+        $Video->showlevel   = max(1, min(4, (int)(video_param('showlevel', '1', $_POST))));
+        $Video->browse      = video_param('browse', '0', $_POST) === '1' ? 1 : 0;
+    // Without the admin key, don't allow raising a video above the default level
+        if (!video_level_allowed($Video->showlevel))
+            $Video->showlevel = (int)setting('VideoDefaultParentalLevel', hostname);
         $Video->save();
-        ?>
-        <script type="text/javascript">
-        <!--Hide script from old browsers
-            parent.update_video('<?php echo htmlspecialchars((string)$intid, ENT_QUOTES); ?>');
-            parent.$('window').hide();
-        //Stop hiding script from old browsers -->
-        </script>
-        <?php
+
+        if ($is_fetch) {
+        // Category names, for the updated details
+            global $Category_String;
+            $Category_String = array(0 => t('Uncategorized'));
+            $sh = $db->query('SELECT intid, category FROM videocategory');
+            while ($row = $sh->fetch_assoc())
+                $Category_String[$row['intid']] = $row['category'];
+            $sh->finish();
+            $saved = new Video($intid);
+            header('Content-Type: application/json');
+            echo json_encode(array('ok' => true, 'video' => $saved->metadata()));
+            exit;
+        }
+        header('Location: '.root_url.'video#video-'.$intid);
+        exit;
     }
 
-?>
+/**
+ * Print the edit form
+ **/
+    function video_edit_form($Video, $intid, $standalone) {
+        global $db;
+        $text = function($name, $label, $value, $size = null) {
+            echo '<label class="ve-field"><span>', t($label), '</span>',
+                 '<input name="', $name, '" type="text"', $size ? ' size="'.(int)$size.'" inputmode="numeric"' : '',
+                 ' value="', htmlspecialchars((string)$value, ENT_QUOTES), '"></label>', "\n";
+        };
+        echo '<form class="video-edit-form" method="post" action="', root_url, 'video/edit">', "\n";
+        $text('title',    'Title',    $Video->title ?? '');
+        $text('subtitle', 'Subtitle', $Video->subtitle ?? '');
+        echo '<div class="ve-row">';
+        $text('season',  'Season',  (int)($Video->season ?? 0), 3);
+        $text('episode', 'Episode', (int)($Video->episode ?? 0), 3);
+        $text('year',    'Year',    is_numeric($Video->year) ? (int)$Video->year : '', 4);
+        $text('length',  'Length in minutes', (int)($Video->length ?? 0), 4);
+        echo "</div>\n";
+        $text('director', 'Director', $Video->director ?? '');
+        echo '<label class="ve-field"><span>', t('Plot'), '</span>',
+             '<textarea name="plot" rows="5">', htmlspecialchars((string)($Video->plot ?? ''), ENT_QUOTES), "</textarea></label>\n";
 
-</head>
-<body>
+        echo '<div class="ve-row">';
+        echo '<label class="ve-field"><span>', t('Category'), '</span><select name="category">',
+             '<option value="0"', (($Video->category ?? 0) == 0 ? ' selected' : ''), '>', t('Uncategorized'), '</option>';
+        $sh = $db->query('SELECT intid, category FROM videocategory ORDER BY category');
+        while ($cat = $sh->fetch_assoc()) {
+            echo '<option value="', (int)$cat['intid'], '"', (($Video->category ?? null) == $cat['intid'] ? ' selected' : ''), '>',
+                 html_entities($cat['category']), '</option>';
+        }
+        $sh->finish();
+        echo "</select></label>\n";
 
-<form method="post" action="<?php echo root_url ?>video/edit" enctype="multipart/form-data">
-<?php echo t('Title'); ?><br>
-<input name="title" type="text" value="<?php echo htmlspecialchars((string)($Video->title ?? ''), ENT_QUOTES ); ?>"><br><br>
-<?php echo t('Subtitle'); ?><br>
-<input name="subtitle" type="text" value="<?php echo htmlspecialchars((string)($Video->subtitle ?? ''), ENT_QUOTES ); ?>"><br><br>
-<?php echo t('Season'); ?><br>
-<input name="season" type="text" size="3" value="<?php echo intval($Video->season ?? 0); ?>"><br><br>
-<?php echo t('Episode'); ?><br>
-<input name="episode" type="text" size="3" value="<?php echo intval($Video->episode ?? 0); ?>"><br><br>
-<?php echo t('Director'); ?><br>
-<input name="director" type="text" value="<?php echo htmlspecialchars((string)($Video->director ?? ''), ENT_QUOTES ); ?>"><br><br>
-<?php echo t('Plot'); ?><br>
-<textarea name="plot" rows="5" cols="30" wrap="VIRTUAL"><?php echo htmlspecialchars((string)($Video->plot ?? ''), ENT_QUOTES ); ?></textarea><br><br>
-<?php echo t('Category'); ?><br>
-<select name="category">
-<option <?php if (($Video->category ?? null) == 0) echo ' SELECTED'; ?> value="0"><?php echo t('Uncategorized'); ?></option>
-<?php
-    $sh = $db->query('SELECT * FROM videocategory');
-    while ($cat_data = $sh->fetch_assoc()) {
-        echo '<option value="'.$cat_data['intid'].'"';
-        if (($Video->category ?? null) == $cat_data['intid'])
-            echo ' SELECTED';
-        echo '>'.html_entities($cat_data['category']).'</option>';
+        echo '<label class="ve-field"><span>', t('Parental Level'), '</span><select name="showlevel">';
+        foreach (array(1 => t('1 - Lowest'), 2 => '2', 3 => '3', 4 => t('4 - Highest')) as $level => $label)
+            echo '<option value="', $level, '"', (($Video->showlevel ?? null) == $level ? ' selected' : ''), '>', $label, '</option>';
+        echo "</select></label>\n";
+
+        echo '<label class="ve-field"><span>', t('Browsable'), '</span><select name="browse">',
+             '<option value="1"', (($Video->browse ?? null) == 1 ? ' selected' : ''), '>', t('Yes'), '</option>',
+             '<option value="0"', (($Video->browse ?? null) == 0 ? ' selected' : ''), '>', t('No'), '</option>',
+             "</select></label>\n";
+        echo "</div>\n";
+
+        echo '<div class="ve-row">';
+        $text('rating',     'Rating',      $Video->rating ?? '');
+        $text('userrating', 'User Rating', is_numeric($Video->userrating) ? $Video->userrating : '', 3);
+        $text('inetref',    'IMDB',        $Video->inetref ?? '');
+        echo "</div>\n";
+
+        echo '<input type="hidden" name="intid" value="', (int)$intid, '">',
+             '<input type="hidden" name="csrf_token" value="', htmlspecialchars((string)($_SESSION['csrf_token'] ?? ''), ENT_QUOTES), '">', "\n";
+
+        echo '<div class="ve-buttons">';
+        if ($standalone)
+            echo '<a class="ve-cancel" href="', root_url, 'video">', t('Cancel'), '</a>';
+        else
+            echo '<button type="button" class="ve-cancel" data-close>', t('Cancel'), '</button>';
+        echo '<input class="submit" type="submit" name="submit" value="', html_entities(t('Submit')), '">',
+             "</div>\n</form>\n";
     }
-    $sh->finish();
-?></select><br><br>
-<?php echo t('Rating'); ?><br>
-<input name="rating" type="text" value="<?php echo htmlspecialchars((string)($Video->rating ?? ''), ENT_QUOTES); ?>"><br><br>
-<?php echo t('IMDB'); ?><br>
-<input name="inetref" type="text" value="<?php echo htmlspecialchars((string)($Video->inetref ?? ''), ENT_QUOTES); ?>"><br><br>
-<?php echo t('Year'); ?><br>
-<input name="year" type="text" size="4" value="<?php echo htmlspecialchars((string)($Video->year ?? ''), ENT_QUOTES); ?>"><br><br>
-<?php echo t('User Rating'); ?><br>
-<input name="userrating" type="text" size="3" value="<?php echo htmlspecialchars((string)($Video->userrating ?? ''), ENT_QUOTES); ?>"><br><br>
-<?php echo t('Length in minutes'); ?><br>
-<input name="length" type="text" size="3" value="<?php echo htmlspecialchars((string)($Video->length ?? ''), ENT_QUOTES); ?>"><br><br>
-<?php echo t('Browsable'); ?><br>
-<select name="browse">
- <option value="0" <?php if (($Video->browse ?? null) == 0) echo ' SELECTED'; ?>><?php echo t('No'); ?></option>
- <option value="1" <?php if (($Video->browse ?? null) == 1) echo ' SELECTED'; ?>><?php echo t('Yes'); ?></option>
-</select><br><br>
-<?php echo t('Parental Level'); ?><br>
-<select name="showlevel">
- <option value="1" <?php if (($Video->showlevel ?? null) == 1) echo ' SELECTED'; ?>><?php echo t('1 - Lowest'); ?></option>
- <option value="2" <?php if (($Video->showlevel ?? null) == 2) echo ' SELECTED'; ?>>2</option>
- <option value="3" <?php if (($Video->showlevel ?? null) == 3) echo ' SELECTED'; ?>>3</option>
- <option value="4" <?php if (($Video->showlevel ?? null) == 4) echo ' SELECTED'; ?>><?php echo t('4 - Highest'); ?></option>
-</select><br><br>
-<?php echo t('Cover Image'); ?><br>
-<input type="file" name="coverfile"><br><br>
-<input type="hidden" name="intid" value="<?php echo htmlspecialchars((string)$intid, ENT_QUOTES); ?>">
-<input class="submit" type="submit" name="submit" value="<?php echo t('Submit'); ?>">
 
-</form>
+// Form only, for the dialog
+    if (video_param('fragment', '', $_GET) !== '') {
+        header('Content-Type: text/html; charset=utf-8');
+        video_edit_form($Video, $intid, false);
+        exit;
+    }
 
-</body>
-</html>
+// Full page
+    $page_title = 'MythWeb - '.t('Videos');
+    $headers[]  = '<link rel="stylesheet" type="text/css" href="'.root_url.'skins/video_common.css">';
+    require 'modules/_shared/tmpl/'.tmpl.'/header.php';
+    echo '<div id="video_edit_page"><h2>', html_entities(t('Editing ').' '.($Video->title ?? '')), "</h2>\n";
+    video_edit_form($Video, $intid, true);
+    echo "</div>\n";
+    require 'modules/_shared/tmpl/'.tmpl.'/footer.php';

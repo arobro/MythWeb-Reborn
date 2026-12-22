@@ -206,7 +206,8 @@ EOF;
     </div>
 <?php
 // Compact navigation for small screens
-    $nav_current = implode('/', array_slice(array_filter($Path, 'strlen'), 0, 3));
+    $nav_path    = isset($GLOBALS['Path']) && is_array($GLOBALS['Path']) ? $GLOBALS['Path'] : array();
+    $nav_current = implode('/', array_slice(array_filter($nav_path, 'strlen'), 0, 3));
     $nav_link = function($href, $label) use ($nav_current) {
         $active = $href !== '' && ($nav_current === $href || strpos($nav_current.'/', $href.'/') === 0);
         return '<a href="'.html_entities($href).'"'.($active ? ' class="nav-current" aria-current="page"' : '').'>'

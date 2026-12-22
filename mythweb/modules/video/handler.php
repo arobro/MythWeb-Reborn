@@ -2,23 +2,11 @@
 /**
  * View MythVideo files
  *
+ * @license     GPL
  *
  * @package     MythWeb
  * @subpackage  Video
- *
  **/
-
-/**
- * This points to the local filesystem path where MythVideo has been told to
- * look for videos.
- *
- * @global  string   $GLOBALS['mythvideo_dir']
- * @name    $mythvideo_dir
- **/
-
-//// dont need this...
-//    global $mythvideo_dir;
-//    $mythvideo_dir = setting('VideoStartupDir', hostname);
 
 // Load the video storage directories
     $video_dirs = $db->query_list('
@@ -32,6 +20,7 @@
 
 // a extra function
     function makeImdbWebUrl($num) {
+        $num = rawurlencode((string)$num);
         $imdbwebtype = setting('web_video_imdb_type', hostname);
         switch ($imdbwebtype) {
             case 'ALLOCINE':    return "http://www.allocine.fr/film/fichefilm_gen_cfilm=".$num.".html";
@@ -39,87 +28,46 @@
         }
     }
 
-/** nor any of this...
-// Make sure the video directory exists
-    if (file_exists('data/video')) {
-    // File is not a directory or a symlink
-        if (!is_dir('data/video') && !is_link('data/video')) {
-            custom_error('An invalid file exists at data/video.  Please remove it in'
-                        .' order to use the video portions of MythWeb.');
-        }
+/**
+ * A request value as a string, or $default if it is missing or not plain text
+ * (for example an array sent as name[]=...).
+ **/
+    function video_param($name, $default = null, $source = null) {
+        $source = $source ?? $_REQUEST;
+        $value  = $source[$name] ?? null;
+        return is_scalar($value) ? (string)$value : $default;
     }
-// Create the symlink, if possible.
-    else {
-        if ($mythvideo_dir) {
-        // You can't symlink on windows
-            if (strtoupper(substr(php_uname('s'), 0, 3)) != 'WIN') {
-                $ret = @symlink($mythvideo_dir, 'data/video');
-                if (!$ret) {
-                    custom_error("Could not create a symlink to $mythvideo_dir, the local MythVideo"
-                                .' directory for this hostname ('.hostname.').  Please create a'
-                                .' symlink to your MythVideo directory at data/video in order to'
-                                .' use the video portions of MythWeb.');
-                }
-            }
-        }
-        else {
-            custom_error('Could not find a value in the database for the'
-                        .' MythVideo directory for this hostname ('.hostname.').'
-                        .' Please update your <a href="'.root_url.'settings/mythweb">settings</a>'
-                        .' to point to the correct location.');
+
+/**
+ * Has the parental-control admin key been entered for this session?
+ * Always true when no admin key is configured.
+ **/
+    function video_admin_unlocked() {
+        $key = (string)setting('VideoAdminPassword', hostname);
+        return $key === '' || !empty($_SESSION['video']['admin_ok']);
+    }
+
+/**
+ * May this session see a video with the given parental level?
+ **/
+    function video_level_allowed($showlevel) {
+        if (video_admin_unlocked())
+            return true;
+        return (int)$showlevel <= (int)setting('VideoDefaultParentalLevel', hostname);
+    }
+
+/**
+ * Require a POST request with a valid session token.
+ **/
+    function video_require_post_csrf() {
+        $sent = $_POST['csrf_token'] ?? '';
+        if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !is_string($sent)
+                || empty($_SESSION['csrf_token']) || !hash_equals((string)$_SESSION['csrf_token'], $sent)) {
+            http_response_code(403);
+            die('Invalid security token. Reload the page and try again.');
         }
     }
 
-// Make sure the video covers directory exists
-    if (file_exists('data/video_covers')) {
-    // File is not a directory or a symlink
-        if (!is_dir('data/video_covers') && !is_link('data/video_covers')) {
-            custom_error('An invalid file exists at data/video_covers.  Please'
-                        .' remove it in order to use the video portions of MythWeb.');
-        }
-    }
-// Create the symlink, if possible.
-    else {
-        $artwork_dirs = $db->query_list('
-            SELECT  dirname
-            FROM    storagegroup
-            WHERE   groupname="Coverart"
-            ');
-        if (empty($artwork_dirs)) {
-            custom_error('MythWeb now requires use of the Coverart Storage Group.');
-        }
-    // You can't symlink on windows
-        if (strtoupper(substr(php_uname('s'), 0, 3)) == 'WIN') {
-            custom_error('MythWeb would like to create a symlink at data/video_covers,'
-                        .' but this host is running Windows, which does not work with'
-                        .' symbolic links.  Please create this directory manually and'
-                        .' reload this page.');
-        }
-    // Create a symlink to the first artwork directory that we find.
-    // @todo we should really support multiple directories, but it's too much effort to hack in at the moment.
-        else {
-            foreach ($artwork_dirs as $dir) {
-                if (is_dir($dir) || is_link($dir)) {
-                    $artwork_dir = $dir;
-                    break;
-                }
-            }
-            if (empty($artwork_dir)) {
-                custom_error("Could not find any valid Coverart storage directories.  Please"
-                            .' create a symlink to your Coverart storage directory at'
-                            .' data/video_covers in order to use the video artwork portions'
-                            .' of MythWeb.');
-            }
-            $ret = @symlink($artwork_dir, 'data/video_covers');
-            if (!$ret) {
-                custom_error("Could not create a symlink to $dir, the local MythVideo artwork"
-                            .' directory for this hostname ('.hostname.').  Please create a'
-                            .' symlink to your MythVideo directory at data/video_covers in order to'
-                            .' use the video artwork portions of MythWeb.');
-            }
-        }
-    }
-*/
 
     define('video_img_height',  _or(setting('web_video_thumbnail_height', hostname), 140));
     define('video_img_width',   _or(setting('web_video_thumbnail_width', hostname),   94));
@@ -130,18 +78,61 @@
         case 'edit':
             require_once 'modules/video/edit.php';
             exit;
-//// this is probably doing bad things
-//        case 'imdb':
-//            require_once 'modules/video/imdb.php';
-//            exit;
-//// this is broken, so disable it
-//        case 'scan':
-//            require_once 'modules/video/scan.php';
-//            exit;
-//// new stuff
+    // Video details as JSON for the page
+        case 'details':
+            header('Content-Type: application/json');
+            header('Cache-Control: no-store');
+            $id = video_param('id', '');
+            if (!ctype_digit($id)) {
+                http_response_code(400);
+                echo json_encode(array('error' => array('Not available')));
+                exit;
+            }
+        // The listing page needs the category names for the details
+            $Category_String = array(0 => t('Uncategorized'));
+            $sh = $db->query('SELECT intid, category FROM videocategory');
+            while ($row = $sh->fetch_assoc())
+                $Category_String[$row['intid']] = $row['category'];
+            $sh->finish();
+            $video = new Video((int)$id);
+            if (!video_level_allowed($video->showlevel)) {
+                http_response_code(403);
+                echo json_encode(array('error' => array('Locked')));
+                exit;
+            }
+            echo json_encode(array('ok' => true, 'video' => $video->metadata()));
+            exit;
         case 'stream':
             require_once 'modules/video/stream.php';
             exit;
+    }
+
+// Deal with the parental locks.  The key is only accepted by POST, is never
+// stored, and repeated wrong guesses are slowed down.
+    unset($_SESSION['video']['VideoAdminPassword']);
+    $token_ok = !empty($_SESSION['csrf_token'])
+             && hash_equals((string)$_SESSION['csrf_token'], video_param('csrf_token', '', $_POST));
+    if ($token_ok && video_param('VideoAdminPassword', null, $_POST) !== null) {
+        $entered = video_param('VideoAdminPassword', '', $_POST);
+        $key     = (string)setting('VideoAdminPassword', hostname);
+        $locked  = ($_SESSION['video']['admin_locked_until'] ?? 0) > time();
+        if ($entered === '') {
+            unset($_SESSION['video']['admin_ok']);
+        }
+        elseif (!$locked && $key !== '' && hash_equals($key, $entered)) {
+            $_SESSION['video']['admin_ok']       = true;
+            $_SESSION['video']['admin_failures'] = 0;
+        }
+        else {
+            unset($_SESSION['video']['admin_ok']);
+            if (!$locked) {
+                $_SESSION['video']['admin_failures'] = ($_SESSION['video']['admin_failures'] ?? 0) + 1;
+                if ($_SESSION['video']['admin_failures'] >= 5) {
+                    $_SESSION['video']['admin_locked_until'] = time() + 60;
+                    $_SESSION['video']['admin_failures']     = 0;
+                }
+            }
+        }
     }
 
 // Get the filesystem layout
@@ -149,6 +140,7 @@
     $sh = $db->query('
         SELECT      DISTINCT IF(INSTR(filename,"/"), LEFT(filename, CHAR_LENGTH(filename) - LOCATE("/", REVERSE(filename))), "/") AS dirname
         FROM        videometadata
+        '.(video_admin_unlocked() ? '' : 'WHERE showlevel <= '.(int)setting('VideoDefaultParentalLevel', hostname)).'
         ORDER BY    dirname');
     while ($dirname = $sh->fetch_col()) {
     // Skip the root path, which we already know exists
@@ -193,7 +185,7 @@
         }
         $active_path = $_SESSION['video']['path'] ?? '';
         if (strlen($path['path']) > 0) {
-            echo '<a class="'.($active_path == $path['path']?'active':'').'" href="'.root_url.'video?path='.urlencode($path['path']).'">'.$path['display']."</a><br>\n";
+            echo '<a class="'.($active_path == $path['path']?'active':'').'" href="'.root_url.'video?path='.urlencode($path['path']).'">'.html_entities($path['display'])."</a><br>\n";
         }
         if (count($path['subs'])) {
             foreach ($path['subs'] AS $p) {
@@ -223,81 +215,64 @@
 
 // Parse the list
 // Filter_Category of -1 means All, 0 mean uncategorized
-    $Total_Programs = 0;
     $All_Videos     = array();
     $where          = '';
-    if (isset($_REQUEST['category']) ) {
-        $Filter_Category = $_REQUEST['category'];
+    if (video_param('category') !== null) {
+        $Filter_Category = video_param('category');
         if ($Filter_Category != -1) {
-            $where = ' AND videometadata.category='.$db->escape($Filter_Category);
+            $where = ' AND videometadata.category='.(int)$Filter_Category;
         }
     }
     else
         $Filter_Category = -1;
 
 // New:  sort fields
-    if (isset($_REQUEST['genre']) ) {
-        $Filter_Genre = $_REQUEST['genre'];
+    if (video_param('genre') !== null) {
+        $Filter_Genre = video_param('genre');
         if ($Filter_Genre != -1) {
-            $where .= ' AND videometadatagenre.idgenre='.$db->escape($Filter_Genre);
+            $where .= ' AND EXISTS (SELECT 1 FROM videometadatagenre'
+                     .' WHERE videometadatagenre.idvideo = videometadata.intid'
+                     .' AND videometadatagenre.idgenre = '.(int)$Filter_Genre.')';
         }
     }
     else {
         $Filter_Genre = -1;
     }
 
-    if (isset($_REQUEST['browse']))
-        $_SESSION['video']['browse'] = $_REQUEST['browse'];
+    if (video_param('browse') !== null)
+        $_SESSION['video']['browse'] = (int)video_param('browse');
 
-    if (isset($_SESSION['video']['browse']) ) {
+    if (isset($_SESSION['video']['browse']) && is_int($_SESSION['video']['browse'])) {
         $Filter_Browse = $_SESSION['video']['browse'];
         if ($Filter_Browse != -1) {
-            $where .= ' AND videometadata.browse='.$db->escape($Filter_Browse);
+            $where .= ' AND videometadata.browse='.(int)$Filter_Browse;
         }
     }
     else {
         $Filter_Browse = -1;
     }
 
-    if (isset($_REQUEST['search']) ) {
-        $Filter_Search = $_REQUEST['search'];
+    if (video_param('search') !== null) {
+        $Filter_Search = video_param('search');
         if (strlen($Filter_Search) != 0)
             $where .= ' AND videometadata.title LIKE '.$db->escape("%".$Filter_Search."%");
     }
     else
         $Filter_Search = "";
 
-    if (isset($_REQUEST['path'])) {
-        $_REQUEST['path'] = str_replace('//', '/', $_REQUEST['path']);
-        $_SESSION['video']['path'] = preg_replace('#^/*#', '/', preg_replace('#/+$#', '', $_REQUEST['path']));
+    if (video_param('path') !== null) {
+        $path = str_replace('//', '/', video_param('path'));
+        $_SESSION['video']['path'] = preg_replace('#^/*#', '/', preg_replace('#/+$#', '', $path));
     }
 
-    if (isset($_SESSION['video']['path'])) {
+    if (isset($_SESSION['video']['path']) && is_string($_SESSION['video']['path'])) {
         $where .= ' AND CONCAT("/", IF(INSTR(filename,"/"), LEFT(filename, CHAR_LENGTH(filename) - LOCATE("/", REVERSE(filename))), "")) = '.$db->escape($_SESSION['video']['path']);
     }
-// Deal with the parental locks
-    if (isset($_REQUEST['VideoAdminPassword']))
-        $_SESSION['video']['VideoAdminPassword'] = $_REQUEST['VideoAdminPassword'];
+    if (!video_admin_unlocked())
+        $where .= ' AND videometadata.showlevel <= '.(int)setting('VideoDefaultParentalLevel', hostname);
 
-    $admin_pass = $_SESSION['video']['VideoAdminPassword'] ?? null;
-    if ($admin_pass != setting('VideoAdminPassword', hostname))
-        $where .= ' AND videometadata.showlevel <= '.$db->escape(setting('VideoDefaultParentalLevel', hostname));
-
-    if ($where)
-        $where = 'WHERE '.substr($where, 4);
-
-    $sh = $db->query('
-        SELECT      videometadata.intid
-        FROM        videometadata
-        LEFT JOIN   videometadatagenre
-                 ON videometadata.intid = videometadatagenre.idvideo
-        ' . $where . '
-        GROUP BY    intid
-        ORDER BY    title,season,episode');
-    while ($intid = $sh->fetch_col()) {
-        $All_Videos[] = new Video($intid);
-    }
-    $sh->finish();
+// Load the videos (a few queries for the whole list)
+    $All_Videos = Video::load_list($where ? substr($where, 5) : '');
 
 // Set sorting
     if (!isset($_SESSION['video_sortby']) || !is_array($_SESSION['video_sortby']))

@@ -1,0 +1,270 @@
+/*
+ * MythWeb Video - Common layout and behaviour
+*/
+
+/* ---- Filter bar ---- */
+
+.video-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin: 0;
+    padding: 6px 10px;
+    background-color: var(--menu-bg);
+    border-bottom: 1px solid var(--menu-border);
+}
+
+.video-toolbar .vt-field {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.video-toolbar input[type="search"] {
+    width: 12em;
+}
+
+.video-toolbar .vt-count {
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+/* ---- Video list ---- */
+
+.video[hidden] {
+    display: none;
+}
+
+#videos {
+    --video-card-width: 202px;      /* set by the page from the thumbnail size */
+    --video-card-height: 168px;
+}
+
+.video {
+    position: relative;
+    float: left;
+    width: var(--video-card-width);
+    height: var(--video-card-height);
+    margin-top: 1em;
+    margin-left: 1em;
+    padding: 1em;
+    background-color: var(--channel-bg);
+    border: 1px solid var(--border-dark);
+}
+
+.video .title {
+    height: 2.5em;
+    margin-bottom: .5em;
+    overflow: hidden;
+    font-weight: bold;
+}
+
+.video img {
+    float: left;
+    padding-right: 1em;
+}
+
+.video .command {
+    position: absolute;
+    bottom: 1em;
+    right: 1em;
+}
+
+#path {
+    position: relative;
+    float: left;
+    min-width: var(--video-card-width);
+    min-height: var(--video-card-height);
+    margin-top: 1em;
+    margin-left: 1em;
+    padding: 1em;
+    background-color: var(--accent-box);
+    border: 1px solid var(--border-dark);
+}
+
+#path .active {
+    color: var(--highlight-color);
+}
+
+/* Details tooltip */
+.details_list dt {
+    clear: left;
+    float: left;
+    width: 6em;
+    padding-top: 3px;
+    font-weight: bold;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.details_list dd {
+    margin-left: 6.5em;
+    padding-top: 3px;
+}
+
+/* ---- Small screens ---- */
+
+@media screen and (max-width: 600px) {
+    .video-toolbar select,
+    .video-toolbar .vt-field {
+        flex: 1 1 40%;
+        min-width: 0;
+    }
+
+    .video-toolbar .vt-field input {
+        flex: 1 1 auto;
+        min-width: 0;
+        width: auto;
+        font-size: 16px; /* prevents iOS zoom on focus */
+    }
+
+    .video-toolbar .vt-count {
+        margin-left: 0;
+    }
+
+    #path {
+        float: none;
+        min-width: 0;
+        min-height: 0;
+        margin: 1em 8px 0;
+    }
+
+    .video {
+        box-sizing: border-box;
+        width: calc(50% - 12px);
+        min-width: 0;
+        height: auto;
+        min-height: var(--video-card-height);
+        margin: 8px 0 0 8px;
+        padding: .75em .75em 2.5em;
+    }
+
+    .video img {
+        max-width: 40%;
+        height: auto;
+    }
+}
+
+/* ---- Edit dialog and edit page ---- */
+
+#video_edit_dialog {
+    width: min(640px, calc(100vw - 24px));
+    max-height: calc(100vh - 24px);
+    padding: 0;
+    color: var(--text-primary);
+    background-color: var(--bg-color);
+    border: 1px solid var(--menu-border);
+    border-radius: 8px;
+    box-shadow: 0 8px 30px var(--shadow-color);
+}
+
+#video_edit_dialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+}
+
+#video_edit_dialog .ve-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 8px 8px 16px;
+    background-color: var(--menu-bg);
+    border-bottom: 1px solid var(--menu-border);
+}
+
+#video_edit_dialog .ve-title {
+    font-weight: bold;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#video_edit_dialog .ve-close {
+    width: 36px;
+    height: 36px;
+    font-size: 26px;
+    line-height: 1;
+    color: var(--link-color);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+#video_edit_dialog .ve-body {
+    padding: 12px 16px 16px;
+}
+
+/* ---- Edit form ---- */
+
+#video_edit_page {
+    max-width: 640px;
+    margin: 1em auto;
+    padding: 0 12px;
+}
+
+.video-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.video-edit-form .ve-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.video-edit-form .ve-row .ve-field {
+    flex: 1 1 120px;
+}
+
+.video-edit-form .ve-field {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.video-edit-form .ve-field > span {
+    font-size: 90%;
+    color: var(--text-secondary);
+}
+
+.video-edit-form input[type="text"],
+.video-edit-form select,
+.video-edit-form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 6px 8px;
+    font: inherit;
+    font-size: 16px; /* prevents iOS zoom on focus */
+    border-radius: 4px;
+}
+
+.video-edit-form textarea {
+    resize: vertical;
+}
+
+.video-edit-form .ve-buttons {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.video-edit-form .ve-cancel {
+    padding: 6px 14px;
+    font: inherit;
+    color: var(--link-color);
+    background: transparent;
+    border: 1px solid var(--menu-border);
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+}

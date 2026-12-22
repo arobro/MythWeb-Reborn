@@ -6,337 +6,281 @@
  *
  * @package     MythWeb
  * @subpackage  Video
- *
  **/
 
 // Set the desired page title
     $page_title = 'MythWeb - '.t('Videos');
 
 // Custom headers
-    $headers[] = '<link rel="stylesheet" type="text/css" href="'.(defined('root_url') ? root_url : '').'dcss/video.css">';
-    $headers[] = '<link rel="stylesheet" type="text/css" href="'.(defined('root_url') ? root_url : '').'skins/'.(defined('skin') ? skin : '').'/video.css">';
+    $headers[] = '<link rel="stylesheet" type="text/css" href="'.root_url.'skins/video_common.css">';
 
 // Print the page header
-    require 'modules/_shared/tmpl/'.(defined('tmpl') ? tmpl : '').'/header.php';
+    require 'modules/_shared/tmpl/'.tmpl.'/header.php';
+
+    $json_flags  = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
+    $video_count = is_array($All_Videos ?? null) ? count($All_Videos) : 0;
 ?>
 
 <script type="text/javascript">
-	document.addEventListener('DOMContentLoaded', function() {
-        const rootUrl = '<?php echo defined('root_url') ? root_url : ''; ?>';
+(function() {
+    var root    = <?php echo json_encode(root_url, $json_flags) ?>;
+    var strings = <?php echo json_encode(array(
+                        'editing'  => trim(t('Editing ')),
+                        'error'    => t('Error'),
+                        'plot'     => t('Plot:'),
+                        'rating'   => t('Rating:'),
+                        'director' => t('Director:'),
+                        'year'     => t('Year:'),
+                    ), $json_flags) ?>;
 
-        if (window.mythTooltip) {
-            window.mythTooltip.options.fetchData = function(element) {
-                const intId = element.getAttribute('data-intid');
+    function escapeHtml(value) {
+        var div = document.createElement('div');
+        div.textContent = value == null ? '' : String(value);
+        return div.innerHTML;
+    }
 
-                if (!intId) return null;
+    function card(id) {
+        return document.querySelector('#videos .video[data-intid="' + Number(id) + '"]');
+    }
 
-                const url = `${rootUrl}video/imdb?action=metadata&id=${encodeURIComponent(intId)}`;
+// Read a response as JSON, or show the start of what the server sent instead
+    function readJson(response) {
+        return response.text().then(function(text) {
+            try { return JSON.parse(text); }
+            catch (e) {
+                var doc = new DOMParser().parseFromString(text, 'text/html');
+                throw new Error((doc.body.textContent || text).trim().slice(0, 300) || strings.error);
+            }
+        });
+    }
 
-                return fetch(url)
-                    .then(response => response.json())
-                    .then(data => {
-                        const video = data.metadata || {};
-                        return `
-                            <dl class="details_list">
-                                <dt><?php echo addslashes(t('Plot:')); ?></dt>     <dd>${video.plot || '&nbsp;'}</dd>
-                                <dt><?php echo addslashes(t('Rating:')); ?></dt>   <dd>${video.rating || '&nbsp;'}</dd>
-                                <dt><?php echo addslashes(t('Director:')); ?></dt> <dd>${video.director || '&nbsp;'}</dd>
-                                <dt><?php echo addslashes(t('Year:')); ?></dt>     <dd>${video.year || '&nbsp;'}</dd>
-                            </dl>
-                        `;
-                    })
-                    .catch(err => {
-                        console.error('Error fetching video details:', err);
-                        return '';
-                    });
-            };
+/* ---- Details tooltip ---- */
+
+    function details(element) {
+        var id = element.getAttribute('data-intid');
+        if (!id) return null;
+        return fetch(root + 'video/details?id=' + encodeURIComponent(id), { credentials: 'same-origin' })
+            .then(readJson)
+            .then(function(data) {
+                var v = data.video || {};
+                var rows = [['plot', v.plot], ['rating', v.rating], ['director', v.director], ['year', v.year]];
+                return '<dl class="details_list">' + rows.map(function(r) {
+                    return '<dt>' + escapeHtml(strings[r[0]]) + '</dt><dd>' + (r[1] ? escapeHtml(r[1]) : '&nbsp;') + '</dd>';
+                }).join('') + '</dl>';
+            })
+            .catch(function(err) {
+                console.error('Error fetching video details:', err);
+                return '';
+            });
+    }
+
+/* ---- Edit dialog ---- */
+
+    function openEditor(id) {
+        var dialog = document.getElementById('video_edit_dialog');
+        var body   = dialog.querySelector('.ve-body');
+        var c      = card(id);
+        dialog.querySelector('.ve-title').textContent = strings.editing + ' ' + (c ? c.querySelector('.title a').textContent : '');
+        body.textContent = '';
+        dialog.showModal();
+        fetch(root + 'video/edit?fragment=1&intid=' + encodeURIComponent(id), { credentials: 'same-origin' })
+            .then(function(r) {
+                return r.text().then(function(text) {
+                    if (!r.ok) throw new Error(text);
+                    return text;
+                });
+            })
+            .then(function(html) {
+                body.innerHTML = html;
+                var first = body.querySelector('input[type="text"]');
+                if (first) first.focus();
+            })
+            .catch(function(err) {
+                body.textContent = err.message || strings.error;
+            });
+    }
+
+    function saveEditor(form) {
+        var data   = new FormData(form);
+        var fields = form.querySelectorAll('input, select, textarea, button');
+        data.append('submit', '1');
+        fields.forEach(function(el) { el.disabled = true; });
+        fetch(form.action, {
+            method:      'POST',
+            credentials: 'same-origin',
+            headers:     { 'X-Requested-With': 'fetch' },
+            body:        data
+        })
+            .then(readJson)
+            .then(function(result) {
+                if (!result.ok) throw new Error(result.error || strings.error);
+                updateCard(result.video);
+                document.getElementById('video_edit_dialog').close();
+                applyFilter();
+            })
+            .catch(function(err) {
+                alert(err.message || strings.error);
+                fields.forEach(function(el) { el.disabled = false; });
+            });
+    }
+
+// Show the saved details on the video's card
+    function updateCard(v) {
+        var c = card(v.intid);
+        if (!c) return;
+        c.querySelector('.title a').textContent = v.title;
+        var episode = c.querySelector('.episode');
+        episode.textContent = v.season > 0 && v.episode >= 0
+            ? '(S' + String(v.season).padStart(2, '0') + ' E' + String(v.episode).padStart(2, '0') + ')' : '';
+        c.querySelector('.subtitle').textContent = v.subtitle;
+        c.querySelector('.category').textContent = v.category;
+        c.querySelector('.playtime').textContent = v.playtime;
+        var imdb = c.querySelector('.imdb');
+        imdb.textContent = '';
+        if (v.inetref) {
+            var a = document.createElement('a');
+            a.href = v.imdb_url;
+            a.textContent = v.inetref;
+            imdb.appendChild(a);
         }
+        c.dataset.title    = String(v.title).toLowerCase();
+        c.dataset.category = v.category_id;
+        c.dataset.genres   = v.genres.join(' ');
+        c.dataset.browse   = v.browse;
+    }
+
+/* ---- Instant filtering ---- */
+
+    var filterTimer = null;
+
+    function applyFilter() {
+        var title    = document.getElementById('filter_box').value.trim().toLowerCase();
+        var category = document.getElementById('category').value;
+        var genre    = document.getElementById('genre').value;
+        var browse   = document.getElementById('browse').value;
+        document.querySelectorAll('#videos .video').forEach(function(c) {
+            var genres = (c.dataset.genres || '').split(' ');
+            var show = (category === '-1' || c.dataset.category === category)
+                    && (genre    === '-1' || genres.indexOf(genre) !== -1)
+                    && (browse   === '-1' || c.dataset.browse === browse)
+                    && (title    === ''   || (c.dataset.title || '').indexOf(title) !== -1);
+            c.hidden = !show;
+        });
+    }
+
+    function scheduleFilter() {
+        clearTimeout(filterTimer);
+        filterTimer = setTimeout(applyFilter, 250);
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        if (window.mythTooltip)
+            window.mythTooltip.options.fetchData = details;
+
+        ['category', 'genre', 'browse'].forEach(function(id) {
+            document.getElementById(id).addEventListener('change', applyFilter);
+        });
+        document.getElementById('filter_box').addEventListener('input', scheduleFilter);
+
+        var dialog = document.getElementById('video_edit_dialog');
+        if (!dialog || typeof dialog.showModal !== 'function') return;  // old browser: Edit opens the edit page
+        document.addEventListener('click', function(e) {
+            var a = e.target.closest('a[data-video-edit]');
+            if (!a) return;
+            e.preventDefault();
+            openEditor(a.getAttribute('data-video-edit'));
+        });
+        dialog.addEventListener('click', function(e) {
+            if (e.target.closest('[data-close]') || e.target === dialog) dialog.close();
+        });
+        dialog.addEventListener('submit', function(e) {
+            var form = e.target.closest('form.video-edit-form');
+            if (!form) return;
+            e.preventDefault();
+            saveEditor(form);
+        });
     });
-
-    function newWindow(id) {
-        $('window_title').innerHTML   = '<?php echo addslashes(t('Editing ')); ?> ' + $(id+'-title').childNodes[1].innerHTML;
-        $('window_content').innerHTML = '<iframe src="<?php echo defined('root_url') ? root_url : ''; ?>video/edit?intid='+id+'">';
-        $('window').show();
-    }
-
-    function imdb_lookup(id, title) {
-        if (pending_ajax_requests > 0) {
-            alert('<?php echo addslashes(t('Please wait for the pending AJAX request')); ?>');
-            return;
-        }
-        ajax_add_request();
-    // Clean up the title string
-        title = title.replace('&', '%26');
-        new Ajax.Request('<?php echo defined('root_url') ? root_url : '' ?>video/imdb',
-                         {
-                            method:     'get',
-                            parameters: {
-                                            action: 'lookup',
-                                            id:     id,
-                                            title:  title
-                                        },
-                            onSuccess:  imdb_handler
-                         });
-    }
-
-    function imdb_handler(response) {
-        ajax_remove_request();
-        var result  = response.responseJSON;
-
-        if (result['error']) {
-            for (var key in result['error']) {
-                console.error(result['error'][key]);
-            }
-            return;
-        }
-        if (result['warning']) {
-            for (var key in result['warning']) {
-                console.warn(result['warning'][key]);
-            }
-            return
-        }
-
-        for (var key in result['update']) {
-            update_video(result['update'][key]);
-        }
-
-        if (result['action'] == 'lookup') {
-            if (result['matches']) {
-                $('window_title').innerHTML   = '<?php echo addslashes(t('Video: IMDB: Window Title')); ?> (<a href="javascript: imdb_prompt(\''+result['id']+'\');"><?php echo addslashes(t('Custom Search')); ?><\/a>)';
-                $('window_content').innerHTML = '';
-                for (var key in result['matches'])
-                    if (result['matches'][key]['title'])
-                    $('window_content').innerHTML += '<br>'
-                                                  +  '<a href="'+makeImdbWebUrl(result['matches'][key]['imdbid'])+'" style="float: right; margin-left: 1em;" target="_blank">(IMDB)</a>'
-                                                  +  '<a href="javascript:imdb_select(\''+result['id']+'\',\''+result['matches'][key]['imdbid']+'\')">'+result['matches'][key]['title']+'</a>';
-
-            }
-            else {
-                $('window_title').innerHTML   = '<?php echo addslashes(t('Video: IMDB: Window Title')); ?> (<a href="javascript: imdb_prompt(\''+result['id']+'\');"><?php echo addslashes(t('Custom Search')); ?><\/a>)';
-                $('window_content').innerHTML = '<?php echo addslashes(t('Video: IMDB: No Matches'));   ?>';
-
-            }
-            $('window').show();
-        }
-    }
-
-    function makeImdbWebUrl(num) {
-        var imdb = "<?php echo setting('web_video_imdb_type', defined('hostname') ? hostname : null); ?>";
-        if (imdb == 'ALLOCINE')
-            return "http://www.allocine.fr/film/fichefilm_gen_cfilm="+num+".html";
-        return "http://www.imdb.com/Title?"+num;
-    }
-
-    function imdb_select(id, number) {
-        ajax_add_request();
-        $('window').hide();
-        new Ajax.Request('<?php echo defined('root_url') ? root_url : ''; ?>video/imdb',
-            {
-                method:     'get',
-                parameters: {
-                    action: 'grab',
-                    id:     id,
-                    number: number
-                    },
-                onSuccess:  imdb_handler
-            });
-    }
-
-    function imdb_prompt(id) {
-        var title  = $(id+'-title').childNodes[1].innerHTML;
-        var number = prompt('<?php echo addslashes(t('Please enter an IMDB number or a title to do another search')); ?>', title);
-        if (typeof(number) != 'string' || number.length == 0)
-            return;
-        $('window').hide();
-        if (number.match(/^(\d*)$/))
-            imdb_select(id, number);
-        else
-            imdb_lookup(id, number);
-    }
-
-    function update_video(id) {
-        if (!id.match(/^(\d*)$/))
-            return;
-        ajax_add_request();
-        new Ajax.Request('<?php echo defined('root_url') ? root_url : ''; ?>video/imdb',
-            {
-                method:     'get',
-                parameters: {
-                    action: 'metadata',
-                    id:     id
-                    },
-                onSuccess:  update_video_result
-            });
-    }
-
-    function update_video_result(result) {
-        var video    = result.responseJSON.metadata;
-    // Update the video
-        for (var key in video) {
-            if (key == 'title')
-                $(video['intid']+'-'+key).childNodes[0].innerHTML = video[key];
-            var element = $(video['intid']+'_'+key);
-                if (element != null & typeof(element) != 'undefined')
-                    element.innerHTML = video[key];
-        }
-        ajax_remove_request();
-    }
-
-// The filter timeout is done because it can take awhile to filter the page
-// The timeout prevents the script from fireing while the user is setting options
-
-    var filter_timeout = null;
-
-    function filter() {
-        if (filter_timeout != null)
-            window.clearTimeout(filter_timeout);
-        filter_timeout = window.setTimeout('filter_action()', 1050);
-    }
-
-    function filter_action() {
-        ajax_add_request();
-        var title    = $('filter_box').value.toLowerCase();
-        var category = $('category').value;
-        var genre    = $('genre').value;
-        var browse   = $('browse').value;
-
-        for (key in $$('#videos div.video') ) {
-            var video = $$('#videos div.video')[key];
-            if (!video.id)
-                continue;
-            var hide = false;
-            if (category    != -1 &  $(video.id+'_categoryid').innerHTML != category)
-                hide = true;
-            if (genre       != -1 & !$(video.id+'_genre').innerHTML.match(' '+video.id+' '))
-                hide = true;
-            if (browse      != -1 &  $(video.id+'_browse').innerHTML != browse)
-                hide = true;
-            if (title.length  > 0 &  $(video.id+'-title').childNodes[0].innerHTML.toLowerCase().match(title) == null )
-                hide = true;
-            if (hide)
-                $(video.id).hide();
-            else
-                $(video.id).show();
-        }
-        ajax_remove_request();
-    }
-
-// We currently do require a reload after a scan event
-    function scan() {
-        ajax_add_request();
-        new Ajax.Request('<?php echo defined('root_url') ? root_url : ''; ?>video/scan',
-            {
-                method:    'get',
-                onSuccess: reload
-            });
-    }
-
-    function reload() {
-        location.reload(true);
-    }
-
+})();
 </script>
 
-<div id="window" style="display: none">
- <a style="position: absolute; right: 1px; top: 1px;" onclick="$('window').hide()">[X]</a>
- <span id="window_video_title" class="hidden"></span>
- <span id="window_title"></span><br>
- <div id="window_content"></div>
-</div>
+<dialog id="video_edit_dialog" aria-labelledby="video_edit_title">
+ <div class="ve-head">
+  <span class="ve-title" id="video_edit_title"></span>
+  <button type="button" class="ve-close" data-close aria-label="<?php echo html_entities(t('Cancel')); ?>">&times;</button>
+ </div>
+ <div class="ve-body"></div>
+</dialog>
 
-<table width="100%" border="0" cellpadding="4" cellspacing="2" class="list small">
-<tr class="menu">
-<td>
-<!-- Bad! Don't do this! <span style="float: right"><input type="button" value="<?php echo t('Scan Collection'); ?>" class="submit" onclick="scan()"></span> -->
- <form action="<?php echo defined('root_url') ? root_url : ''; ?>video" method="GET">
-  <?php echo t('Display'); ?>:
-  <select name="category" id="category" onchange="filter();">
-   <option value="-1" <?php if(isset($Filter_Category) && $Filter_Category == -1) echo 'SELECTED'; ?>><?php echo t('All Categories'); ?></option>
-   <?php
-    if (isset($Category_String) && is_array($Category_String)) {
-        foreach (array_keys($Category_String) as $i) {
-            echo "<option value=\"$i\"";
-            if( isset($Filter_Category) && $i == $Filter_Category )
-                echo ' SELECTED';
-            echo '>'.html_entities($Category_String[$i])."</option>\n";
-        }
+<form id="video_filters" class="video-toolbar" action="<?php echo root_url ?>video" method="POST">
+    <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars((string)($_SESSION['csrf_token'] ?? ''), ENT_QUOTES); ?>">
+    <span class="vt-label"><?php echo t('Display'); ?>:</span>
+    <select name="category" id="category">
+        <option value="-1"<?php if ($Filter_Category == -1) echo ' selected'; ?>><?php echo t('All Categories'); ?></option>
+<?php
+    foreach ($Category_String as $i => $name) {
+        echo '        <option value="', (int)$i, '"', ($i == $Filter_Category && $Filter_Category != -1 ? ' selected' : ''), '>',
+             html_entities($name), "</option>\n";
     }
-   ?>
-  </select>&nbsp;&nbsp;
-  <select name="genre" id="genre" onchange="filter();">
-   <option value="-1" <?php if (isset($Filter_Genre) && $Filter_Genre == -1) echo 'SELECTED'; ?>><?php echo t('All Genres'); ?></option>
-   <?php
-    if (isset($Genre_String) && is_array($Genre_String)) {
-        foreach (array_keys($Genre_String) as $i) {
-            echo "<option value=\"$i\"";
-            if( isset($Filter_Genre) && $i == $Filter_Genre )
-                echo ' SELECTED';
-            echo '>'.html_entities($Genre_String[$i])."</option>\n";
-        }
+?>
+    </select>
+    <select name="genre" id="genre">
+        <option value="-1"<?php if ($Filter_Genre == -1) echo ' selected'; ?>><?php echo t('All Genres'); ?></option>
+<?php
+    foreach ($Genre_String as $i => $name) {
+        echo '        <option value="', (int)$i, '"', ($i == $Filter_Genre && $Filter_Genre != -1 ? ' selected' : ''), '>',
+             html_entities($name), "</option>\n";
     }
-   ?>
-  </select>&nbsp;&nbsp;
-  <select name="browse" id="browse" onchange="filter();">
-   <option value="-1" <?php if (isset($Filter_Browse) && $Filter_Browse == -1) echo 'SELECTED'; ?>><?php echo t('Browse all'); ?></option>
-   <option value="1"  <?php if (isset($Filter_Browse) && $Filter_Browse ==  1) echo 'SELECTED'; ?>><?php echo t('Browse = yes'); ?></option>
-   <option value="0"  <?php if (isset($Filter_Browse) && $Filter_Browse ==  0) echo 'SELECTED'; ?>><?php echo t('Browse = no'); ?></option>
-  </select>&nbsp;&nbsp;
-  <?php echo t('Title search'); ?>: <input id="filter_box" name="search" value="<?php echo isset($Filter_Search) ? $Filter_Search : ''; ?>" onchange="filter();" onkeyup="filter();">
-  <?php echo t('Admin Key'); ?>: <input type="password" name="VideoAdminPassword" value="<?php echo isset($_SESSION['video']['VideoAdminPassword']) ? $_SESSION['video']['VideoAdminPassword'] : ''; ?>" size="5">
-  <input type="submit" class="submit" value="<?php echo t('Save') ?>">
- </form>
-</td>
-<td style="text-align: right;">
- <?php 
-     $video_count = (isset($All_Videos) && (is_array($All_Videos) || $All_Videos instanceof Countable)) ? count($All_Videos) : 0;
-     if( $video_count ) {
-         echo tn('$1 video', '$1 videos', $video_count); 
-     } else {
-         echo t('No videos');
-     }
- ?>
-</td>
-</tr>
-</table>
+?>
+    </select>
+    <select name="browse" id="browse">
+        <option value="-1"<?php if ($Filter_Browse == -1) echo ' selected'; ?>><?php echo t('Browse all'); ?></option>
+        <option value="1"<?php  if ($Filter_Browse ==  1) echo ' selected'; ?>><?php echo t('Browse = yes'); ?></option>
+        <option value="0"<?php  if ((string)$Filter_Browse === '0') echo ' selected'; ?>><?php echo t('Browse = no'); ?></option>
+    </select>
+    <label class="vt-field"><?php echo t('Title search'); ?>:
+        <input id="filter_box" type="search" name="search" value="<?php echo html_entities($Filter_Search); ?>"></label>
+    <label class="vt-field"><?php echo t('Admin Key'); ?>:
+        <input type="password" name="VideoAdminPassword" value="" autocomplete="off" size="5"<?php if (!empty($_SESSION['video']['admin_ok'])) echo ' placeholder="'.html_entities(t('Unlocked')).'"'; ?>></label>
+    <input type="submit" class="submit" value="<?php echo t('Save') ?>">
+    <span class="vt-count"><?php echo $video_count ? tn('$1 video', '$1 videos', $video_count) : t('No videos'); ?></span>
+</form>
 
-<div id="videos">
+<div id="videos" style="--video-card-width: <?php echo (int)video_img_width + 106; ?>px; --video-card-height: <?php echo (int)video_img_height + 28; ?>px;">
 
 <div id="path">
-  <b><?php echo t('Directory Structure'); ?></b><hr>
-  <a class="<?php if (!isset($_SESSION['video']['path']) || $_SESSION['video']['path'] == '/') echo 'active'; ?>" href="<?php echo defined('root_url') ? root_url : ''; ?>video?path=/"><?php echo t('Root Directory'); ?></a><br><br>
-  <?php if (isset($PATH_TREE) && is_iterable($PATH_TREE)) { foreach ($PATH_TREE as $path) { output_path_picker($path); } } ?>
+    <b><?php echo t('Directory Structure'); ?></b><hr>
+    <a class="<?php if (empty($_SESSION['video']['path']) || $_SESSION['video']['path'] == '/') echo 'active'; ?>" href="<?php echo root_url ?>video?path=/"><?php echo t('Root Directory'); ?></a><br><br>
+<?php foreach ($PATH_TREE as $path) output_path_picker($path); ?>
 </div>
 
 <?php
-    if (isset($All_Videos) && is_iterable($All_Videos)) {
-        foreach ($All_Videos as $video) {
+    $show_covers = !empty($_SESSION['show_video_covers']);
+    foreach ($All_Videos as $video) {
+        $id = (int)$video->intid;
 ?>
-    <div id="<?php echo $video->intid; ?>" class="video" data-tooltip="true" data-intid="<?php echo $video->intid; ?>">
-        <div id="<?php echo $video->intid; ?>_categoryid" class="hidden"><?php echo $video->category; ?></div>
-        <div id="<?php echo $video->intid; ?>_genre" class="hidden"><?php if ($video->genres != null && (is_array($video->genres) || $video->genres instanceof Countable) && count($video->genres)) foreach ($video->genres as $genre) echo ' '.$genre.' ';?></div>
-        <div id="<?php echo $video->intid; ?>_browse" class="hidden"><?php echo $video->browse; ?></div>
-        <div id="<?php echo $video->intid; ?>-title" class="title">
-            <a href="<?php echo $video->url; ?>"><?php echo html_entities($video->title); ?></a><?php
-                  if (($video->season > 0) && ($video->episode >= 0))
-                      printf('(S%02d E%02d)', $video->season, $video->episode);
-                  if (is_string($video->subtitle) && strlen($video->subtitle) > 0)
-                      echo '<br>' . html_entities($video->subtitle);
-            ?></div>
-        <div id="<?php echo $video->intid; ?>_img">                <img <?php if (isset($_SESSION["show_video_covers"]) && $_SESSION["show_video_covers"] && (strcmp((string)$video->cover_url, '') != 0)) echo 'src="'.$video->cover_url.'"'; echo ' width="'.$video->cover_scaled_width.'" height="'.$video->cover_scaled_height.'"'; ?> alt="<?php echo t('Missing Cover'); ?>"></div>
-        <div id="<?php echo $video->intid; ?>-category">           <?php echo isset($Category_String[$video->category]) ? $Category_String[$video->category] : ''; ?></div>
-        <div id="<?php echo $video->intid; ?>_playtime">           <?php echo nice_length($video->length * 60); ?></div>
-        <div id="<?php echo $video->intid; ?>_imdb">               <?php if ($video->inetref != '00000000') { ?><a href="<?php echo makeImdbWebUrl($video->inetref); ?>"><?php echo $video->inetref ?></a><?php } ?></div>
+    <div class="video" id="video-<?php echo $id; ?>" data-tooltip="true" data-intid="<?php echo $id; ?>"
+         data-title="<?php echo html_entities(function_exists('mb_strtolower') ? mb_strtolower((string)$video->title) : strtolower((string)$video->title)); ?>"
+         data-category="<?php echo (int)$video->category; ?>"
+         data-genres="<?php echo implode(' ', array_map('intval', $video->genres)); ?>"
+         data-browse="<?php echo (int)$video->browse; ?>">
+        <div class="title">
+            <a href="<?php echo html_entities($video->url); ?>"><?php echo html_entities($video->title); ?></a>
+            <span class="episode"><?php if ($video->season > 0 && $video->episode >= 0) printf('(S%02d E%02d)', $video->season, $video->episode); ?></span>
+            <div class="subtitle"><?php echo html_entities($video->subtitle); ?></div>
+        </div>
+        <div class="cover"><img<?php if ($show_covers && $video->cover_url !== '') echo ' src="'.html_entities($video->cover_url).'"'; ?> width="<?php echo (int)$video->cover_scaled_width; ?>" height="<?php echo (int)$video->cover_scaled_height; ?>" alt="<?php echo html_entities(t('Missing Cover')); ?>"></div>
+        <div class="category"><?php echo html_entities($Category_String[$video->category] ?? ''); ?></div>
+        <div class="playtime"><?php echo nice_length($video->length * 60); ?></div>
+        <div class="imdb"><?php if (strlen((string)$video->inetref) && $video->inetref != '00000000') { ?><a href="<?php echo html_entities(makeImdbWebUrl($video->inetref)); ?>"><?php echo html_entities($video->inetref); ?></a><?php } ?></div>
         <div class="command">
-            <span class="commands"><a href="javascript:newWindow('<?php echo $video->intid ?>')" ><?php echo t('Edit') ?></a></span>
-            <span class="commands"><a href="javascript:imdb_lookup('<?php echo $video->intid ?>','<?php echo addslashes($video->title); ?>')"><?php echo t('IMDB') ?></a></span>
+            <span class="commands"><a href="<?php echo root_url ?>video/edit?intid=<?php echo $id; ?>" data-video-edit="<?php echo $id; ?>"><?php echo t('Edit') ?></a></span>
         </div>
     </div>
 <?php
-        }
     }
 ?>
 </div>
 <?php
 
 // Print the page footer
-    require 'modules/_shared/tmpl/'.(defined('tmpl') ? tmpl : '').'/footer.php';
+    require 'modules/_shared/tmpl/'.tmpl.'/footer.php';

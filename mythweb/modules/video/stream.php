@@ -12,12 +12,22 @@
     global $db;
 
 // Pull video ID
-    $vid_id = $_GET['Id'] ?? null;
+    $vid_id = video_param('Id', '', $_GET);
+    if (!ctype_digit($vid_id)) {
+        http_response_code(400);
+        die('Invalid video.');
+    }
+    $vid_id = (int)$vid_id;
 
 // Get filename
-    list($fname) = $db->query_row('SELECT filename
-                                     FROM videometadata
-                                    WHERE intid = ?', $vid_id);
+    $row = $db->query_row('SELECT filename
+                             FROM videometadata
+                            WHERE intid = ?', $vid_id);
+    if (!$row) {
+        http_response_code(404);
+        die('Video not found.');
+    }
+    list($fname) = $row;
 
 // Mime type
     $ext = strtolower(pathinfo($fname ?? '', PATHINFO_EXTENSION));
@@ -56,7 +66,7 @@
     header('Content-Type: '.$mime);
 
 // Send the filename
-    header('Content-Disposition: filename="'.$fname.'"');
+    header('Content-Disposition: filename="'.str_replace(array('"', '\\', "\r", "\n"), '', basename((string)$fname)).'"');
 
 // Send data via the backend
     $Master_Host = setting('MasterServerIP');
@@ -68,7 +78,7 @@
     if (ob_get_level()) {
         ob_end_clean();
     }
-    readfile("http://$Master_Host:$port/Content/GetVideo?Id=".$vid_id);
+    readfile("http://$Master_Host:".(int)$port."/Content/GetVideo?Id=".$vid_id);
 
 // Nothing else to do
     exit;
