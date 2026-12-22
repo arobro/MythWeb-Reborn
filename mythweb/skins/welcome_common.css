@@ -1,0 +1,123 @@
+/*
+ * MythWeb Welcome page - Common layout and behaviour
+*/
+
+#modules {
+    width: 600px;
+    margin: 100px auto;
+}
+
+#module_names {
+    margin: 0;
+    padding: 0;
+    float: left;
+    width: 7em;
+    font-size: 2em;
+    min-height: 15em;
+}
+
+#module_names ul {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+    text-align: right;
+}
+
+#module_names li {
+    position: relative;
+    z-index: 2;
+    margin: 0 -6px var(--welcome-tab-gap, 0) 0;
+    padding: 0 .5em .15em 0;
+    background-color: var(--welcome-tab-bg, transparent);
+    border: 2px solid transparent;
+    border-radius: var(--welcome-radius, 8px) 0 0 var(--welcome-radius, 8px);
+    box-shadow: var(--welcome-tab-shadow, none);
+    white-space: nowrap;
+}
+
+#module_names li a {
+    color: var(--welcome-tab-text, var(--link-color));
+}
+
+#module_names li.selected {
+    background-color: var(--welcome-selected-bg, #475);
+    border-color: var(--welcome-selected-border, #48f);
+    border-right-color: var(--welcome-selected-border-right, #688);
+    border-radius: var(--welcome-radius, 8px);
+}
+
+#module_names li.selected a {
+    display: block;
+    color: var(--welcome-selected-text, var(--link-color));
+}
+
+#module_info {
+    background-color: var(--welcome-info-bg, #355);
+    margin-left: 14em;
+    border: 2px solid var(--welcome-info-border, #48f);
+    border-radius: var(--welcome-radius, 8px);
+    box-shadow: var(--welcome-info-shadow, none);
+    min-width: 314px;
+    height: 30em;
+    padding: .5em 1em;
+    text-align: var(--welcome-info-align, left);
+}
+
+.module_icon {
+    display: block;
+    margin: auto;
+}
+
+#mythtv_link {
+    float: left;
+    width: 14em;
+    text-align: center;
+    margin-top: -1.5em;
+}
+
+#tv_warning {
+    float: left;
+    width: 65em;
+    text-align: left;
+    margin-top: 1.5em;
+}
+
+/* ---- Small screens: same layout, scaled to fit ---- */
+
+@media screen and (max-width: 600px) {
+
+    #modules {
+        width: auto;
+        margin: 1em 8px;
+    }
+
+    #module_names {
+        width: 6.5em;
+        font-size: clamp(14px, 4.6vw, 2em);
+        min-height: 0;
+    }
+
+    #module_info {
+        margin-left: calc(6.5 * clamp(14px, 4.6vw, 2em) + 2px);
+        min-width: 0;
+        height: auto;
+        min-height: 20em;
+        overflow-wrap: anywhere;
+    }
+
+    #module_info img {
+        max-width: 25%;
+        height: auto;
+    }
+
+    #mythtv_link {
+        width: auto;
+        float: none;
+        margin-top: 0.5em;
+    }
+
+    #tv_warning {
+        width: auto;
+        float: none;
+    }
+}

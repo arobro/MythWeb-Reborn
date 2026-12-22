@@ -16,5 +16,20 @@
     --tooltip-border: #909090;
     --highlight-color: #cc9900;
     --shadow-color: rgba(0, 0, 0, 0.30);
+
+    /* Welcome page */
+    --welcome-selected-bg: #4a7ab5;
+    --welcome-selected-text: #ffffff;
+    --welcome-selected-border: transparent;
+    --welcome-selected-border-right: transparent;
+    --welcome-tab-bg: #e4e4e4;
+    --welcome-tab-text: #000000;
+    --welcome-tab-shadow: 1px 1px 5px #999;
+    --welcome-info-bg: #c5d8e9;
+    --welcome-info-border: transparent;
+    --welcome-info-shadow: 1px 1px 5px #999;
+    --welcome-info-align: left;
+    --welcome-radius: 8px;
+    --welcome-tab-gap: .42em;
 }
 

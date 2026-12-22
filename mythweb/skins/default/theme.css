@@ -16,5 +16,17 @@
     --tooltip-border: #127;
     --highlight-color: yellow;
     --shadow-color: rgba(0, 0, 0, 0.5);
+
+    /* Welcome page */
+    --welcome-selected-bg: #475;
+    --welcome-selected-border: #48f;
+    --welcome-selected-border-right: #688;
+    --welcome-tab-bg: transparent;
+    --welcome-tab-shadow: none;
+    --welcome-info-bg: #355;
+    --welcome-info-border: #48f;
+    --welcome-info-shadow: none;
+    --welcome-info-align: left;
+    --welcome-radius: 8px;
 }
 

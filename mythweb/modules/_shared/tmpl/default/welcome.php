@@ -13,7 +13,7 @@
     $page_title = 'Welcome to MythWeb!';
 
 // Custom headers
-    $headers[] = '<link rel="stylesheet" type="text/css" href="'.skin_url.'/welcome.css">';
+    $headers[] = '<link rel="stylesheet" type="text/css" href="'.root_url.'skins/welcome_common.css">';
 
 // Print the page header
     require 'modules/_shared/tmpl/'.tmpl.'/header.php';

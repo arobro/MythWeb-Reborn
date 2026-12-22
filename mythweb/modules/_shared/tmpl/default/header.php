@@ -163,7 +163,7 @@ EOF;
                     <input type="hidden" name="type" value="q">
                     <input id="search_text" type="text" name="s" size="15" value="">
                     <input id="search_submit" type="submit" class="submit" name="search" value="<?php echo t('Search') ?>">
-                    (<a href="tv/search"><?php echo t('Advanced') ?></a>)
+                    <span class="search-advanced">(<a href="tv/search"><?php echo t('Advanced') ?></a>)</span>
                 </div>
             </form>
         </div>
@@ -218,7 +218,7 @@ EOF;
             <span class="nav-burger" aria-hidden="true"></span><?php echo t('All') ?>
         </button>
         <a href="<?php echo root_url ?>">MythTV</a>
-        <?php if (Modules::getModule('tv')) echo $nav_link('tv/list', t('Listings')), $nav_link('tv/upcoming', t('Upcoming Recordings')); ?>
+        <?php if (Modules::getModule('tv')) echo $nav_link('tv/list', t('Listings')), $nav_link('tv/upcoming', t('Upcoming Recordings')), $nav_link('tv/recorded', t('Recorded Programs')); ?>
     </div>
 </div>
 

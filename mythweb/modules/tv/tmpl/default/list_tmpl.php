@@ -10,7 +10,7 @@
  **/
 
 $page_title = 'MythWeb - ' . t('Program Listing') . ': ' . date($_SESSION['date_statusbar2'] ?? 'Y-m-d H:i', $list_starttime);
-$headers[] = '<link rel="stylesheet" type="text/css" href="' . root_url . '/skins/epg_common.css">' .
+$headers[] = '<link rel="stylesheet" type="text/css" href="' . root_url . 'skins/epg_common.css">' .
              '<script src="' . root_url . 'js/epg_debug.js"></script>';
 
 if (!isset($initial_epg_data)) {
@@ -86,6 +86,25 @@ require 'modules/_shared/tmpl/'.tmpl.'/header.php';
     var INITIAL_EPG_DATA = <?php echo json_encode($initial_epg_data); ?>;
 </script>
 <script src="<?php echo root_url ?>js/epg.js"></script>
+<script type="text/javascript">
+// Mark the header when Jump To wraps below the time, so both can be centred
+(function() {
+    var form = document.getElementById('program_listing');
+    var time = document.getElementById('epg_time_status');
+    var jump = form ? form.querySelector('.jumpto-container') : null;
+    if (!form || !time || !jump) return;
+    function check() {
+        form.classList.remove('is-wrapped');
+        if (jump.offsetTop > time.offsetTop + time.offsetHeight / 2)
+            form.classList.add('is-wrapped');
+    }
+    if (window.ResizeObserver)
+        new ResizeObserver(check).observe(document.getElementById('list_header'));
+    else
+        window.addEventListener('resize', check);
+    check();
+})();
+</script>
 
 <div id="ajax_working" class="hidden" style="z-index: 10;">
     <span id="ajax_num_requests">0</span> requests pending.
