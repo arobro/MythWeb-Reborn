@@ -151,6 +151,8 @@
     Vous permet de rechercher un seul caractère
 "Allows you to search through other database tables when using a power search"
     Vous permet de rechercher parmi d'autres tables de la base de données lors d'une recherche avancée
+"Alternative Screenings:"
+    Autres diffusions :
 "An error occurred while adding your playlist."
     Une erreur est survenue lors de l'ajout de votre liste de lecture.
 "and"
@@ -350,6 +352,8 @@
     Enregistrement actuel
 "Current recordings"
     Enregistrements actuels
+"Currently Browsing:"
+    Actuellement affiché :
 "Currently Browsing:  $1"
     Actuellement affiché :  $1
 "Currently Recording:  Edit"
@@ -872,6 +876,8 @@
 "Next"
 "No"
     Non
+"No alternative screenings."
+    Aucune autre diffusion.
 "NO DATA"
     PAS DE DONNÉES
 "No episodes"

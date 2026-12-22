@@ -102,6 +102,8 @@
 "Allows you to match any string of any length (including zero length)"
 "Allows you to match on a single character"
 "Allows you to search through other database tables when using a power search"
+"Alternative Screenings:"
+    Andere uitzendingen:
 "An error occurred while adding your playlist."
 "and"
 "Any"
@@ -240,6 +242,8 @@
 "Current Recording"
 "Current recordings"
     Huidige Opnames
+"Currently Browsing:"
+    Tijdstip:
 "Currently Browsing:  $1"
     Tijdstip: $1
 "Currently Recording:  Edit"
@@ -612,6 +616,8 @@
 "Next"
 "No"
     Nee
+"No alternative screenings."
+    Geen andere uitzendingen.
 "NO DATA"
     GEEN DATA
 "No Frontends allow remote control."

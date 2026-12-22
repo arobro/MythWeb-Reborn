@@ -922,7 +922,7 @@
 <div id="content">
 	<table id="x-info" width="100%" border="0" cellspacing="0" cellpadding="0">
 		<tr>
-			<td><h3 style="padding-left: 10px;"><?php echo ('Alternative Screenings:') ?></h3></td>
+			<td><h3 style="padding-left: 10px;"><?php echo t('Alternative Screenings:') ?></h3></td>
 		</tr>
 		<tr>
 			<td>
@@ -937,7 +937,7 @@
 						<?php if (empty($alt_screenings)): ?>
 							<tr>
 								<td colspan="5" style="text-align: left;">
-									<em><?php echo ('No alternative screenings.') ?></em>
+									<em><?php echo t('No alternative screenings.') ?></em>
 								</td>
 							</tr>
 						<?php else: ?>

@@ -142,6 +142,8 @@
     Tillader dig at matche på et bogstav
 "Allows you to search through other database tables when using a power search"
     Tillader dig at søge gennem andre databasetabeller ved brug af en super søgning
+"Alternative Screenings:"
+    Andre visninger:
 "An error occurred while adding your playlist."
 "and"
     og
@@ -334,6 +336,8 @@
     Nuværende optagelse
 "Current recordings"
     Nuværende optagelser
+"Currently Browsing:"
+    Lige nu vises:
 "Currently Browsing:  $1"
     Lige nu vises: $1
 "Currently Recording:  Edit"
@@ -835,6 +839,8 @@
 "Next"
 "No"
     Nej
+"No alternative screenings."
+    Ingen andre visninger.
 "NO DATA"
     INGEN DATA
 "No Frontends allow remote control."

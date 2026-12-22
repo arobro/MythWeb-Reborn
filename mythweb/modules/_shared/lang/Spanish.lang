@@ -132,6 +132,8 @@
 "Allows you to match any string of any length (including zero length)"
 "Allows you to match on a single character"
 "Allows you to search through other database tables when using a power search"
+"Alternative Screenings:"
+    Otras emisiones:
 "An error occurred while adding your playlist."
 "and"
     y
@@ -307,6 +309,8 @@
 "Current Recording"
 "Current recordings"
     Grabaciones actuales
+"Currently Browsing:"
+    Navegando por:
 "Currently Browsing:  $1"
     Navegando por:  $1
 "Currently Recording:  Edit"
@@ -694,6 +698,8 @@
     Nuevos Títulos, Estrenos
 "Next"
 "No"
+"No alternative screenings."
+    No hay otras emisiones.
 "NO DATA"
     SIN DATOS
 "No Frontends allow remote control."

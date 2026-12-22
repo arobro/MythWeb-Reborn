@@ -100,6 +100,8 @@
 "Allows you to match any string of any length (including zero length)"
 "Allows you to match on a single character"
 "Allows you to search through other database tables when using a power search"
+"Alternative Screenings:"
+    他の放送:
 "An error occurred while adding your playlist."
 "and"
 "Any"
@@ -238,6 +240,8 @@
 "Current Recording"
 "Current recordings"
     現在の録画
+"Currently Browsing:"
+    表示日:
 "Currently Browsing:  $1"
     表示日: $1
 "Currently Recording:  Edit"
@@ -607,6 +611,8 @@
 "New Titles, Premieres"
 "Next"
 "No"
+"No alternative screenings."
+    他の放送はありません。
 "NO DATA"
 "No Frontends allow remote control."
 "No frontends were listed by the backend API at $1."

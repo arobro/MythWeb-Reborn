@@ -144,6 +144,8 @@
     Σας επιτρέπει να ταιριάξετε ένα χαρακτήρα
 "Allows you to search through other database tables when using a power search"
     Επιτρέπει σε δυναμική αναζήτηση να ψάξει και σε άλλους πίνακες της βάσης δεδομένων
+"Alternative Screenings:"
+    Άλλες προβολές:
 "An error occurred while adding your playlist."
     Προκλήθηκε σφάλμα κατά την προσθήκη της λίστας αναπαραγωγής σας.
 "and"
@@ -342,6 +344,8 @@
     Τρέχουσα Εγγραφή
 "Current recordings"
     Τρέχουσες εγγραφές
+"Currently Browsing:"
+    Βρίσκεστε σε:
 "Currently Browsing:  $1"
     Βρίσκεστε σε:  $1
 "Currently Recording:  Edit"
@@ -801,6 +805,8 @@
 "Next"
 "No"
     Όχι
+"No alternative screenings."
+    Δεν υπάρχουν άλλες προβολές.
 "NO DATA"
 "No Frontends allow remote control."
     Κανένας Η/Υ δεν επιτρέπει απομακρυσμένο έλεγχο.

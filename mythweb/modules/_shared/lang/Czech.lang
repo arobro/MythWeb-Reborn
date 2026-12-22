@@ -141,6 +141,8 @@
 "Allows you to match on a single character"
 "Allows you to search through other database tables when using a power search"
     Při použití pokročilého vyhledávání umožňuje vyhledat pomocí dalších databázových tabulek
+"Alternative Screenings:"
+    Další vysílání:
 "An error occurred while adding your playlist."
     Při přidávání playlistu se vyskytla chyba.
 "and"
@@ -332,6 +334,8 @@
     Současná nahrávka
 "Current recordings"
     Současné nahrávky
+"Currently Browsing:"
+    Právě prohlížíte:
 "Currently Browsing:  $1"
     Právě prohlížíte:  $1
 "Currently Recording:  Edit"
@@ -785,6 +789,8 @@
 "Next"
 "No"
     Ne
+"No alternative screenings."
+    Žádná další vysílání.
 "NO DATA"
     ŽÁDNÁ DATA
 "No Frontends allow remote control."

@@ -143,6 +143,8 @@
     Le permite buscar un único carácter
 "Allows you to search through other database tables when using a power search"
     Le permite buscar en otras tablas de la base de datos al usar la búsqueda avanzada
+"Alternative Screenings:"
+    Otras emisiones:
 "An error occurred while adding your playlist."
     Ocurrió un error al añadir su lista de reproducción.
 "and"
@@ -333,6 +335,8 @@
     Grabación Actual
 "Current recordings"
     Grabaciones actuales
+"Currently Browsing:"
+    Navegando por:
 "Currently Browsing:  $1"
     Navegando por:  $1
 "Currently Recording:  Edit"
@@ -833,6 +837,8 @@
 "Next"
 "No"
     No
+"No alternative screenings."
+    No hay otras emisiones.
 "NO DATA"
     SIN DATOS
 "No Frontends allow remote control."

@@ -145,6 +145,8 @@
     Sallii haun osuvan yhteen merkkiin
 "Allows you to search through other database tables when using a power search"
     Sallii haut muihin tietokannan tauluihin kun tehdään tehohaku
+"Alternative Screenings:"
+    Muut esityskerrat:
 "An error occurred while adding your playlist."
     Tapahtui virhe lisättäessä soittolistaa.
 "and"
@@ -343,6 +345,8 @@
     Nykyinen tallennus
 "Current recordings"
     Nykyiset tallennukset
+"Currently Browsing:"
+    Selataan:
 "Currently Browsing:  $1"
     Selataan:  $1
 "Currently Recording:  Edit"
@@ -858,6 +862,8 @@
 "Next"
 "No"
     ei
+"No alternative screenings."
+    Ei muita esityskertoja.
 "NO DATA"
     EI DATAA
 "No Frontends allow remote control."

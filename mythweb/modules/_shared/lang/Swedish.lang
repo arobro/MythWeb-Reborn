@@ -148,6 +148,8 @@
     Låter dig matcha på ett enskilt tecken
 "Allows you to search through other database tables when using a power search"
     Låter dig söka igenom andra databastabeller när en avancerad sökning används
+"Alternative Screenings:"
+    Andra sändningar:
 "An error occurred while adding your playlist."
     Ett fel upstod under tillägg av din spellista
 "and"
@@ -345,6 +347,8 @@
     Nuvarande inspelning
 "Current recordings"
     Nuvarande inspelningar
+"Currently Browsing:"
+    Just nu visas:
 "Currently Browsing:  $1"
     Just nu visas:  $1
 "Currently Recording:  Edit"
@@ -863,6 +867,8 @@
 "Next"
 "No"
     Nej
+"No alternative screenings."
+    Inga andra sändningar.
 "NO DATA"
     INGA DATA
 "No episodes"

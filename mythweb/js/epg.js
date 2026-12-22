@@ -11,6 +11,8 @@
 		channels: {},
 		channelOrder: [],
 		loadedWindows: {},
+		failedWindows: {},
+		detailsCache: {},
 		minLoadedTime: GRID_ORIGIN_TIME,
 		maxLoadedTime: GRID_ORIGIN_TIME + getWindowSeconds()
 	};
@@ -21,13 +23,37 @@
 		isFetching: false,
 		isDragging: false,
 		isProgrammaticScroll: false,
-		suppressScrollEvents: false,
 		scrollDebounceTimer: null,
 		isUpdatingEllipsis: false,
 		activeAjaxRequests: 0,
 		lastKnownScrollLeft: 0,
-		jumpRetryCount: 0
+		jumpRetryCount: 0,
+		anchorTime: GRID_ORIGIN_TIME,
+		scrollHolds: {}
 	};
+
+	const SCROLL_HOLD_MAX_MS = 10000;
+
+	function holdScroll(owner) {
+		const h = UIState.scrollHolds[owner];
+		if (h) h.count++;
+		else UIState.scrollHolds[owner] = { count: 1, since: Date.now() };
+	}
+
+	function releaseScroll(owner) {
+		const h = UIState.scrollHolds[owner];
+		if (!h) return;
+		if (--h.count <= 0) delete UIState.scrollHolds[owner];
+	}
+
+	Object.defineProperty(UIState, 'suppressScrollEvents', {
+		get: function() {
+			const now = Date.now();
+			return Object.keys(UIState.scrollHolds).some(function(owner) {
+				return now - UIState.scrollHolds[owner].since < SCROLL_HOLD_MAX_MS;
+			});
+		}
+	});
 
 	console.log('[EPG Init] GRID_ORIGIN_TIME:', GRID_ORIGIN_TIME, '(' + new Date(GRID_ORIGIN_TIME * 1000).toLocaleString() + ')');
 
@@ -39,9 +65,17 @@
 	}
 
 	function escapeHtml(text) {
-		const div = document.createElement('div');
-		div.innerText = text || '';
-		return div.innerHTML;
+		return String(text == null ? '' : text)
+			.replace(/&/g, '&amp;')
+			.replace(/</g, '&lt;')
+			.replace(/>/g, '&gt;')
+			.replace(/"/g, '&quot;')
+			.replace(/'/g, '&#39;');
+	}
+
+	function decodeEntities(text) {
+		const doc = new DOMParser().parseFromString('<!DOCTYPE html><body>' + (text || ''), 'text/html');
+		return doc.body.textContent || '';
 	}
 
 	function parseHashTimestamp() {
@@ -300,12 +334,12 @@ function getTimestampForServerTime(year, month, day, hour, minute) {
 		console.groupEnd();
 	}
 
-	function cacheShowDetails(cardId, data) {
-		const keys = Object.keys(UIState.detailsCache);
+	function cacheShowDetails(cacheKey, html) {
+		const keys = Object.keys(EpgStore.detailsCache);
 		if (keys.length >= MAX_CACHE_SIZE) {
-			delete UIState.detailsCache[keys[0]];
+			delete EpgStore.detailsCache[keys[0]];
 		}
-		UIState.detailsCache[cardId] = data;
+		EpgStore.detailsCache[cacheKey] = html;
 	}
 
 	// ==================================================================
@@ -449,9 +483,7 @@ function getTimestampForServerTime(year, month, day, hour, minute) {
 		let fullTitle = prog.title || '';
 		if (prog.movie_info) fullTitle += ' ' + prog.movie_info;
 
-		const tempDiv = document.createElement('div');
-		tempDiv.innerHTML = fullTitle;
-		const decodedTitle = tempDiv.textContent || tempDiv.innerText || fullTitle;
+		const decodedTitle = decodeEntities(fullTitle);
 
 		const titleWrapper = document.createElement('div');
 		titleWrapper.className = 'prog-title-wrapper';
@@ -506,9 +538,9 @@ function getTimestampForServerTime(year, month, day, hour, minute) {
 			if (!chanId || !start) return;
 
 			const container = document.getElementById('scrollContainer');
-			const currentEpgTime = container ? pixelsToTime(container.scrollLeft) : EpgStore.minLoadedTime;
+			const currentEpgTime = UIState.anchorTime || (container ? pixelsToTime(container.scrollLeft) : EpgStore.minLoadedTime);
 
-			window.location.href = ROOT_URL + 'tv/detail/' + chanId + '/' + start + '?epg_time=' + currentEpgTime;
+			window.location.href = ROOT_URL + 'tv/detail/' + encodeURIComponent(chanId) + '/' + encodeURIComponent(start) + '?epg_time=' + currentEpgTime;
 		});
 	}
 
@@ -768,7 +800,12 @@ function getTimestampForServerTime(year, month, day, hour, minute) {
 		timelineHeader.style.willChange = 'transform';
 	}
 
+	function browsingLabel() {
+		return (typeof EPG_STRINGS !== 'undefined' && EPG_STRINGS.browsing) ? EPG_STRINGS.browsing : 'Currently Browsing:';
+	}
+
 	function syncHeaderAndDropdowns(timestamp) {
+		UIState.anchorTime = timestamp;
 		const dateObj = new Date(timestamp * 1000);
 		const sParts = getServerDateParts(timestamp);
 
@@ -784,7 +821,16 @@ function getTimestampForServerTime(year, month, day, hour, minute) {
 				hour12: true,
 				timeZone: SERVER_TIMEZONE
 			}).format(dateObj);
-			browsingElem.innerHTML = '<a href="' + ROOT_URL + 'tv/list" class="cb-link"><span id="lbl_currently_browsing">Currently Browsing:</span></a> ' + formatted;
+			const link = document.createElement('a');
+			link.href = ROOT_URL + 'tv/list';
+			link.className = 'cb-link';
+			const label = document.createElement('span');
+			label.id = 'lbl_currently_browsing';
+			label.textContent = browsingLabel();
+			link.appendChild(label);
+			browsingElem.textContent = '';
+			browsingElem.appendChild(link);
+			browsingElem.appendChild(document.createTextNode(' ' + formatted));
 		}
 
 		const hourSelect = document.getElementById('hour_select');
@@ -888,14 +934,14 @@ function getTimestampForServerTime(year, month, day, hour, minute) {
 		const offsetSeconds = targetTimestamp - EpgStore.minLoadedTime;
 		const targetScrollLeft = Math.max(0, (offsetSeconds / totalSeconds) * UIState.totalWidthPx);
 
-		UIState.suppressScrollEvents = true;
+		holdScroll('scrollTo');
 		container.scrollLeft = targetScrollLeft;
 		syncTimelinePosition(targetScrollLeft);
 		syncHeaderAndDropdowns(targetTimestamp);
 		requestEllipsisUpdate();
 
 		setTimeout(function() {
-			UIState.suppressScrollEvents = false;
+			releaseScroll('scrollTo');
 
 			if (!skipHistory && container) {
 				container.dispatchEvent(new Event('scroll'));
@@ -959,7 +1005,7 @@ function getTimestampForServerTime(year, month, day, hour, minute) {
 			targetTimestamp >= (EpgStore.maxLoadedTime + FAR_THRESHOLD);
 
 		if (isOutOfBounds) {
-			UIState.suppressScrollEvents = true;
+			holdScroll('jump');
 			resetGridForJump(targetTimestamp);
 
 			fetchWindow(targetTimestamp, 'jump', function() {
@@ -975,7 +1021,7 @@ function getTimestampForServerTime(year, month, day, hour, minute) {
 
 				ensureViewportBuffer(function() {
 					setTimeout(function() {
-						UIState.suppressScrollEvents = false;
+						releaseScroll('jump');
 					}, 300);
 				});
 			});
@@ -1021,18 +1067,24 @@ function getTimestampForServerTime(year, month, day, hour, minute) {
 	// ==================================================================
 	// 8. Network Engine
 	// ==================================================================
+	const FETCH_RETRY_MS = 30000;
+
 	function fetchWindow(windowStart, direction, callback) {
 		const windowKey = String(windowStart);
-		if (EpgStore.loadedWindows[windowKey] || UIState.isFetching) {
-			console.log('[EPG Fetch Bypassed] Window already loaded or fetch in progress:', windowStart,
-				'| loaded:', !!EpgStore.loadedWindows[windowKey],
-				'| isFetching:', UIState.isFetching);
-			if (typeof callback === 'function') callback();
+		if (EpgStore.loadedWindows[windowKey]) {
+			if (typeof callback === 'function') callback(true);
 			return;
 		}
+		const failedAt = EpgStore.failedWindows[windowKey];
+		if (UIState.isFetching || (failedAt && Date.now() - failedAt < FETCH_RETRY_MS)) {
+			console.log('[EPG Fetch Bypassed] Fetch in progress or recently failed:', windowStart);
+			if (typeof callback === 'function') callback(false);
+			return;
+		}
+		let fetchOk = false;
 
 		UIState.isFetching = true;
-		UIState.suppressScrollEvents = true;
+		holdScroll('fetch');
 
 		const container = document.getElementById('scrollContainer');
 		if (container) container.style.pointerEvents = 'none';
@@ -1040,17 +1092,21 @@ function getTimestampForServerTime(year, month, day, hour, minute) {
 		updateAjaxStatus(1);
 
 		const gridBody = document.getElementById('gridBody');
-		const oldScrollLeft = container ? container.scrollLeft : 0;
 		const oldMinTime = EpgStore.minLoadedTime;
-		const oldTotalSeconds = EpgStore.maxLoadedTime - EpgStore.minLoadedTime;
-		const currentTargetTime = oldMinTime + Math.floor((oldScrollLeft / (UIState.totalWidthPx || 1)) * oldTotalSeconds);
 
 		fetch(ROOT_URL + 'tv/list?ajax=1&start=' + encodeURIComponent(windowStart))
 			.then(function(res) {
+				if (!res.ok) throw new Error('HTTP ' + res.status);
 				return res.json();
 			})
 			.then(function(data) {
+				const keepTime = (UIState.scrollHolds.resize || !container)
+					? UIState.anchorTime
+					: pixelsToTime(container.scrollLeft);
+
 				ingestEpgData(data, windowStart);
+				fetchOk = true;
+				delete EpgStore.failedWindows[windowKey];
 
 				updateLayoutDimensions();
 				renderTimeHeader();
@@ -1061,7 +1117,7 @@ function getTimestampForServerTime(year, month, day, hour, minute) {
 				if (direction === 'left' && container && gridBody) {
 					const addedTime = oldMinTime - EpgStore.minLoadedTime;
 					const addedPx = (addedTime / newTotalSeconds) * UIState.totalWidthPx;
-					const targetScrollLeft = oldScrollLeft + addedPx;
+					const targetScrollLeft = Math.max(0, ((keepTime - EpgStore.minLoadedTime) / newTotalSeconds) * UIState.totalWidthPx);
 
 					if (window.EPG_AdjustDragAnchor) {
 						window.EPG_AdjustDragAnchor(addedPx);
@@ -1071,7 +1127,7 @@ function getTimestampForServerTime(year, month, day, hour, minute) {
 					syncTimelinePosition(targetScrollLeft);
 					UIState.lastKnownScrollLeft = targetScrollLeft;
 				} else if (direction === 'right' && container && gridBody) {
-					const offsetSeconds = currentTargetTime - EpgStore.minLoadedTime;
+					const offsetSeconds = keepTime - EpgStore.minLoadedTime;
 					const targetScrollLeft = Math.max(0, (offsetSeconds / newTotalSeconds) * UIState.totalWidthPx);
 
 					container.scrollLeft = targetScrollLeft;
@@ -1084,22 +1140,21 @@ function getTimestampForServerTime(year, month, day, hour, minute) {
 			})
 			.catch(function(err) {
 				console.error('[EPG Fetch Error]', err);
+				EpgStore.failedWindows[windowKey] = Date.now();
 				if (container) container.style.pointerEvents = '';
 			})
 			.finally(function() {
 				UIState.isFetching = false;
 				updateAjaxStatus(-1);
 
-				if (direction !== 'jump') {
+				window.requestAnimationFrame(function() {
 					window.requestAnimationFrame(function() {
-						window.requestAnimationFrame(function() {
-							UIState.suppressScrollEvents = false;
-						});
+						releaseScroll('fetch');
 					});
-				}
+				});
 
 				if (typeof callback === 'function') {
-					callback();
+					callback(fetchOk);
 				}
 			});
 	}
@@ -1142,8 +1197,9 @@ function getTimestampForServerTime(year, month, day, hour, minute) {
 
             console.log('[EPG Cache] Pre-fetching 3 hours BEFORE:', windowStart);
 
-            fetchWindow(windowStart, 'left', function() {
-                fetchBefore();
+            fetchWindow(windowStart, 'left', function(ok) {
+                if (ok) fetchBefore();
+                else if (typeof callback === 'function') callback();
             });
         }
 
@@ -1157,8 +1213,9 @@ function getTimestampForServerTime(year, month, day, hour, minute) {
 
             console.log('[EPG Cache] Pre-fetching 3 hours AFTER:', windowStart);
 
-            fetchWindow(windowStart, 'right', function() {
-                fetchAfter();
+            fetchWindow(windowStart, 'right', function(ok) {
+                if (ok) fetchAfter();
+                else if (typeof callback === 'function') callback();
             });
         }
 
@@ -1186,7 +1243,7 @@ function getTimestampForServerTime(year, month, day, hour, minute) {
 			timeZone: SERVER_TIMEZONE
 		}).format(dateObj);
 
-		dragElem.innerText = 'Currently Browsing: ' + formatted;
+		dragElem.textContent = browsingLabel() + ' ' + formatted;
 	}
 
 	function initDragScroll() {
@@ -1304,7 +1361,7 @@ function getTimestampForServerTime(year, month, day, hour, minute) {
 		shiftTimeHours: function(hours) {
 			const container = document.getElementById('scrollContainer');
 			if (!container) return;
-			const currentTs = pixelsToTime(container.scrollLeft);
+			const currentTs = UIState.anchorTime || pixelsToTime(container.scrollLeft);
 			navigateToTime(currentTs + (hours * 3600));
 		},
 		pixelsToTime: pixelsToTime,
@@ -1359,7 +1416,7 @@ function getTimestampForServerTime(year, month, day, hour, minute) {
 		const initialHashTime = parseHashTimestamp();
 		if (initialHashTime) {
 			if (initialHashTime < EpgStore.minLoadedTime || initialHashTime >= EpgStore.maxLoadedTime) {
-				UIState.suppressScrollEvents = true;
+				holdScroll('initialJump');
 				resetGridForJump(initialHashTime);
 
 				fetchWindow(initialHashTime, 'jump', function() {
@@ -1370,7 +1427,7 @@ function getTimestampForServerTime(year, month, day, hour, minute) {
 
 					ensureViewportBuffer(function() {
 						setTimeout(function() {
-							UIState.suppressScrollEvents = false;
+							releaseScroll('initialJump');
 						}, 300);
 					});
 				});
@@ -1386,11 +1443,15 @@ function getTimestampForServerTime(year, month, day, hour, minute) {
 
 		let resizeDebounceTimer = null;
 		let isActivelyResizing = false;
+		let lastResizeWidth = window.innerWidth;
 
 		window.addEventListener('resize', function() {
+			if (window.innerWidth === lastResizeWidth) return;
+			lastResizeWidth = window.innerWidth;
+
 			if (!isActivelyResizing) {
 				isActivelyResizing = true;
-				UIState.suppressScrollEvents = true;
+				holdScroll('resize');
 			}
 
 			if (resizeDebounceTimer) clearTimeout(resizeDebounceTimer);
@@ -1402,8 +1463,7 @@ function getTimestampForServerTime(year, month, day, hour, minute) {
 					const container = document.getElementById('scrollContainer');
 					if (!container) return;
 
-					const currentHashTime = parseHashTimestamp();
-					const targetTime = currentHashTime ? currentHashTime : pixelsToTime(container.scrollLeft);
+					const targetTime = UIState.anchorTime || parseHashTimestamp() || pixelsToTime(container.scrollLeft);
 
 					updateLayoutDimensions();
 					renderTimeHeader();
@@ -1418,7 +1478,8 @@ function getTimestampForServerTime(year, month, day, hour, minute) {
 					requestEllipsisUpdate();
 
 					setTimeout(function() {
-						UIState.suppressScrollEvents = false;
+						releaseScroll('resize');
+						ensureViewportBuffer();
 					}, 100);
 				});
 			}, 200);
@@ -1437,7 +1498,7 @@ function getTimestampForServerTime(year, month, day, hour, minute) {
 
 					const cacheKey = chanId + '_' + startTime;
 
-					if (EpgStore.detailsCache && EpgStore.detailsCache[cacheKey]) {
+					if (EpgStore.detailsCache[cacheKey] !== undefined) {
 						return EpgStore.detailsCache[cacheKey];
 					}
 
@@ -1446,13 +1507,18 @@ function getTimestampForServerTime(year, month, day, hour, minute) {
 					updateAjaxStatus(1);
 
 					return fetch(url)
-						.then(res => res.json())
+						.then(res => {
+							if (!res.ok) throw new Error('HTTP ' + res.status);
+							return res.json();
+						})
 						.then(data => {
 							const html = data && data.info ? data.info : '';
-							if (EpgStore.detailsCache) {
-								EpgStore.detailsCache[cacheKey] = html;
-							}
+							cacheShowDetails(cacheKey, html);
 							return html;
+						})
+						.catch(err => {
+							console.error('[EPG Tooltip Error]', err);
+							return '';
 						})
 						.finally(() => updateAjaxStatus(-1));
 				}

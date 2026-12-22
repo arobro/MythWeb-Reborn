@@ -129,6 +129,8 @@
 "Allows you to match any string of any length (including zero length)"
 "Allows you to match on a single character"
 "Allows you to search through other database tables when using a power search"
+"Alternative Screenings:"
+    Druga predvajanja:
 "An error occurred while adding your playlist."
 "and"
     in
@@ -309,6 +311,8 @@
     Trenutni posnetek
 "Current recordings"
     Trenutni posnetki
+"Currently Browsing:"
+    Trenutno brskanje:
 "Currently Browsing:  $1"
     Trenutno brskanje:  $1
 "Currently Recording:  Edit"
@@ -764,6 +768,8 @@
     Novi filmi, premiere
 "Next"
 "No"
+"No alternative screenings."
+    Ni drugih predvajanj.
 "NO DATA"
     NI PODATKOV
 "No Frontends allow remote control."

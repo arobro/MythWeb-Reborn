@@ -149,6 +149,8 @@
     Findet ein einzelnes Zeichen
 "Allows you to search through other database tables when using a power search"
     Ermöglicht die Suche anderer Datenbanktabellen wenneine  Powersuche verwendet wird
+"Alternative Screenings:"
+    Weitere Ausstrahlungen:
 "An error occurred while adding your playlist."
     Ein Fehler ist beim hinzufügen Ihrer Playlist aufgetreten.
 "and"
@@ -347,6 +349,8 @@
     Aktuelle Aufnahmen
 "Current recordings"
     Aktuelle Aufnahmen
+"Currently Browsing:"
+    Aktuell:
 "Currently Browsing:  $1"
     Aktuell: $1
 "Currently Recording:  Edit"
@@ -858,6 +862,8 @@
 "Next"
 "No"
     Nein
+"No alternative screenings."
+    Keine weiteren Ausstrahlungen.
 "NO DATA"
     Kein Programm verfügbar
 "No episodes"

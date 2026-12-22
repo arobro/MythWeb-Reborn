@@ -136,6 +136,8 @@
 "Allows you to match any string of any length (including zero length)"
 "Allows you to match on a single character"
 "Allows you to search through other database tables when using a power search"
+"Alternative Screenings:"
+    További vetítések:
 "An error occurred while adding your playlist."
 "and"
     és
@@ -322,6 +324,8 @@
     Jelenleg rögzítés alatt
 "Current recordings"
     Jelenleg rögzítés alatt
+"Currently Browsing:"
+    Megjelenítve:
 "Currently Browsing:  $1"
     Megjelenítve:  $1
 "Currently Recording:  Edit"
@@ -796,6 +800,8 @@
     Újdonságok, Bemutatók
 "Next"
 "No"
+"No alternative screenings."
+    Nincs további vetítés.
 "NO DATA"
     NINCS ADAT
 "No Frontends allow remote control."

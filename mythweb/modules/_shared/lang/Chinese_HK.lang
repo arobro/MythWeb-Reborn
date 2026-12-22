@@ -134,6 +134,8 @@
 "Allows you to match any string of any length (including zero length)"
 "Allows you to match on a single character"
 "Allows you to search through other database tables when using a power search"
+"Alternative Screenings:"
+    其他播放時段：
 "An error occurred while adding your playlist."
     添加至播放清單時出錯。
 "and"
@@ -324,6 +326,8 @@
     當前錄影
 "Current recordings"
     當前錄影
+"Currently Browsing:"
+    當前正在瀏覽：
 "Currently Browsing:  $1"
     當前正在瀏覽：$1
 "Currently Recording:  Edit"
@@ -803,6 +807,8 @@
 "Next"
 "No"
     否
+"No alternative screenings."
+    沒有其他播放時段。
 "NO DATA"
     無資料
 "No Frontends allow remote control."

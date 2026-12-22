@@ -145,6 +145,8 @@
     Permette di combinare su un singolo capitolo
 "Allows you to search through other database tables when using a power search"
     Permette la ricerca attraverso altri tabelle del database quando si sta usando la ricerca potenziata
+"Alternative Screenings:"
+    Altre trasmissioni:
 "An error occurred while adding your playlist."
     Si è verificato un errore mentre si aggiungeva la playlist
 "and"
@@ -349,6 +351,8 @@
     Registazione in corso
 "Current recordings"
     Registazioni in corso
+"Currently Browsing:"
+    Navigazione corrente
 "Currently Browsing:  $1"
     Navigazione corrente $1
 "Currently Recording:  Edit"
@@ -865,6 +869,8 @@
 "Next"
 "No"
     No
+"No alternative screenings."
+    Nessuna altra trasmissione.
 "NO DATA"
     NO Dati
 "No Frontends allow remote control."

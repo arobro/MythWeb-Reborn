@@ -84,6 +84,7 @@ require 'modules/_shared/tmpl/'.tmpl.'/header.php';
     var ROOT_URL         = <?php echo json_encode(root_url); ?>;
     var SKIN_URL         = <?php echo json_encode(skin_url); ?>;
     var INITIAL_EPG_DATA = <?php echo json_encode($initial_epg_data); ?>;
+    var EPG_STRINGS      = <?php echo json_encode(array('browsing' => t('Currently Browsing:')), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
 </script>
 <script src="<?php echo root_url ?>js/epg.js"></script>
 <script type="text/javascript">
