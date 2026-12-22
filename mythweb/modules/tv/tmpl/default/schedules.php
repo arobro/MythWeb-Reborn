@@ -181,6 +181,42 @@
 ?>
 
 </table>
+
+<style>
+    #listings.wrap-heads th   { white-space: normal; }
+    #listings.hide-priority   .x-priority,
+    #listings.hide-transcoder .x-transcoder,
+    #listings.hide-sgroup     .x-sgroup,
+    #listings.hide-profile    .x-profile,
+    #listings.hide-group      .x-group { display: none; }
+</style>
+<script type="text/javascript">
+// When the table doesn't fit, let the headings wrap first, then hide the less
+// important columns one at a time until it does
+    (function () {
+        var table = document.getElementById('listings');
+        if (!table)
+            return;
+        var order = ['wrap-heads', 'hide-priority', 'hide-transcoder', 'hide-sgroup', 'hide-profile', 'hide-group'];
+        var queued = false;
+
+        function fit() {
+            queued = false;
+            order.forEach(function (c) { table.classList.remove(c); });
+            var room = table.parentElement.clientWidth;
+            for (var i = 0; i < order.length && table.offsetWidth > room; i++)
+                table.classList.add(order[i]);
+        }
+
+        window.addEventListener('resize', function () {
+            if (!queued) {
+                queued = true;
+                requestAnimationFrame(fit);
+            }
+        });
+        fit();
+    })();
+</script>
 <?php
 
 // Print the page footer
