@@ -58,6 +58,8 @@ EOF;
     <meta http-equiv="content-type" content="text/html; charset=utf-8">
     <meta name="robots" content="noindex, nofollow">
 	<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+    <meta name="csrf-token" content="<?php echo htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8') ?>">
+    <script src="<?php echo root_url ?>js/csrf.js"></script>
 
     <link rel="stylesheet" type="text/css" href="<?php echo skin_url ?>theme.css">
     <link rel="stylesheet" type="text/css" href="<?php echo skin_url ?>/style.css">

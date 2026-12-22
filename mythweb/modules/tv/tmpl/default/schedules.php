@@ -115,7 +115,7 @@
 
             if ( $cur_group != $prev_group && $group_field != '' ) {
 ?><tr class="list_separator">
-    <td colspan="6" class="list_separator"><?php echo $cur_group ?></td>
+    <td colspan="6" class="list_separator"><?php echo html_entities($cur_group) ?></td>
 </tr><?php
             }
         // Print the content
@@ -141,9 +141,9 @@
             else
                 echo 'detail?recordid='.$schedule->recordid;
         // Finish off the link
-            echo '">'.$schedule->title;
-            if (in_array($schedule->type, array(rectype_once, rectype_override, rectype_dontrec)) && preg_match('/\\w/', $schedule->subtitle))
-                echo ":  $schedule->subtitle";
+            echo '">'.html_entities($schedule->title);
+            if (in_array($schedule->type, array(rectype_once, rectype_override, rectype_dontrec)) && preg_match('/\\w/', (string)$schedule->subtitle))
+                echo ':  ', html_entities($schedule->subtitle);
             echo '</a>';
         ?></td>
     <td class="x-priority"><?php
@@ -155,23 +155,23 @@
             } else {
                 if (!empty($_SESSION["prefer_channum"])) {
                     if ($schedule->channel->channum)
-                        echo $schedule->channel->channum.' - ';
+                        echo html_entities($schedule->channel->channum).' - ';
                 }
                 else {
                     if ($schedule->channel->callsign)
-                        echo $schedule->channel->callsign.' - ';
+                        echo html_entities($schedule->channel->callsign).' - ';
                 }
-                echo $schedule->channel->name;
+                echo html_entities($schedule->channel->name);
             }
         ?></td>
-    <td class="x-profile"><?php echo _or($schedule->profile,  '&nbsp;') ?></td>
+    <td class="x-profile"><?php echo _or(html_entities($schedule->profile),  '&nbsp;') ?></td>
     <td class="x-transcoder"><?php
         global $Transcoders;
-        echo _or($Transcoders[$schedule->transcoder] ?? null,  '&nbsp;')
+        echo _or(html_entities($Transcoders[$schedule->transcoder] ?? null),  '&nbsp;')
         ?></td>
-    <td class="x-group"><?php echo _or($schedule->recgroup, '&nbsp;') ?></td>
-    <td class="x-type"><?php  echo $schedule->texttype ?></td>
-    <td class="x-sgroup"><?php echo _or($schedule->storagegroup, '&nbsp;') ?></td>
+    <td class="x-group"><?php echo _or(html_entities($schedule->recgroup), '&nbsp;') ?></td>
+    <td class="x-type"><?php  echo html_entities($schedule->texttype) ?></td>
+    <td class="x-sgroup"><?php echo _or(html_entities($schedule->storagegroup), '&nbsp;') ?></td>
     <td class="x-startoffset"><?php echo _or($schedule->startoffset, '&nbsp;') ?></td>
     <td class="x-endoffset"><?php echo _or($schedule->endoffset, '&nbsp;') ?></td>
     <td class="x-lastrec"><?php echo _or($schedule->last_record, '&nbsp;') ?></td>

@@ -34,8 +34,8 @@
         new Ajax.Request('<?php echo root_url ?>tv/lookup_metadata',
                          {
                             parameters: {
-                                              'title'        : "<?php echo preg_replace('/[\n\r]/', '\\n', $schedule->title) ?>",
-                                              'subtitle'     : "<?php echo preg_replace('/[\n\r]/', '\\n', $schedule->subtitle) ?>",
+                                              'title'        : <?php echo json_encode((string)$schedule->title, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
+                                              'subtitle'     : <?php echo json_encode((string)$schedule->subtitle, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
                                               'inetref'      : $("inetref").value,
                                               'season'       : $("season").value,
                                               'episode'      : $("episode").value,
@@ -84,7 +84,7 @@
     // tries to find the correct item in list based off of the TMSref
     // if we can find it, cool, if not return null
     function guessItem(list) {
-        var tmsRef = "<?php echo $schedule->seriesid ?>";
+        var tmsRef = <?php echo json_encode((string)$schedule->seriesid, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
         for (var i=0; i < list.VideoLookups.length; i++) {
             var item = list.VideoLookups[i];
             if (tmsRef && item.TMSRef == tmsRef) {
@@ -188,18 +188,19 @@
         var img = generateItemImg(item);
         div.insert(img);
         var title = new Element("div", {"class": "title"});
-        var titleString = item.Title;
+        var titleString = String(item.Title || '');
         if (item.Year && item.Year > 0) {
             var suffix = " (" + item.Year + ")";
             titleString = titleString.endsWith(suffix) ? titleString : titleString + suffix;
         }
 
-        title.update(titleString);
+        title.update(titleString.escapeHTML());
         div.insert(title);
 
         var desc = new Element("div", {"class": "description"});
-        var descString = item.Description.length > 450 ? item.Description.substring(0, 450) + "..." : item.Description;
-        desc.update(descString);
+        var descText = String(item.Description || '');
+        var descString = descText.length > 450 ? descText.substring(0, 450) + "..." : descText;
+        desc.update(descString.escapeHTML());
         div.insert(desc);
 
         return div;
@@ -213,7 +214,7 @@
              var thumbUrl = art.Thumbnail;
 
              // hack to allow proxying of ttvdb.com images since they don't allow hot linking
-             if (<?php echo $_SERVER['HTTPS'] == 'on' ? "false" : "true"?> &&  thumbUrl.startsWith("http://www.thetvdb.com")) {
+             if (<?php echo ($_SERVER['HTTPS'] ?? '') == 'on' ? "false" : "true"?> &&  thumbUrl.startsWith("http://www.thetvdb.com")) {
                  thumbUrl = "<?php echo root_url ?>tv/ttvdb_proxy?url=" + thumbUrl.substring(22);
              }
 

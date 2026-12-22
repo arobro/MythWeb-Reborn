@@ -303,6 +303,48 @@ if (isset($_SESSION['last_activity']) && ($now - $_SESSION['last_activity'] > SE
 }
 $_SESSION['last_activity'] = $now;
 
+function csrf_token(): string {
+    return (string)($_SESSION['csrf_token'] ?? '');
+}
+
+function csrf_query(): string {
+    return 'csrf_token=' . rawurlencode(csrf_token());
+}
+
+function csrf_request_valid(): bool {
+    $sent = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? ($_POST['csrf_token'] ?? ($_GET['csrf_token'] ?? ''));
+    return is_string($sent) && $sent !== '' && csrf_token() !== '' && hash_equals(csrf_token(), $sent);
+}
+
+function csrf_reject(): void {
+    http_response_code(403);
+    header('Content-Type: text/plain; charset=UTF-8');
+    exit('Security token missing or out of date. Go back, reload the page and try again.');
+}
+
+// Every POST, and every GET that changes something, must carry the session token
+$csrf_get_actions = array(
+    'tv'       => array('delete', 'undelete', 'toggle_autoexpire', 'job', 'forget_old',
+                        'never_record', 'default', 'dontrec', 'record', 'activate'),
+    'settings' => array('save', 'delete'),
+);
+$csrf_module = (isset($Path) && is_array($Path)) ? (string)($Path[0] ?? '') : '';
+
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+    if (!csrf_request_valid())
+        csrf_reject();
+}
+elseif (isset($csrf_get_actions[$csrf_module])) {
+    foreach ($csrf_get_actions[$csrf_module] as $csrf_param) {
+        if (isset($_GET[$csrf_param]) && !csrf_request_valid())
+            csrf_reject();
+    }
+}
+
+if (isset($_GET['TRIGGER_MYTHWEB_LOCKDOWN']) && !csrf_request_valid()) {
+    unset($_GET['TRIGGER_MYTHWEB_LOCKDOWN'], $_REQUEST['TRIGGER_MYTHWEB_LOCKDOWN']);
+}
+
 function renderAuthPage(string $error_msg = '', bool $no_password_set = false, bool $can_create_user = false, bool $is_registration = false) {
     global $is_whitelisted;
 

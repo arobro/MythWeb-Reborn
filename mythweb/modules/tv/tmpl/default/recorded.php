@@ -139,10 +139,11 @@
 
             if ( $cur_group != $prev_group && $group_field != '' ) {
                 $section++;
+                $cur_group_html = html_entities($cur_group);
                 $colspan = 11 + $recgroup_cols;
                 print <<<EOM
 <tr id="breakrow_$section" class="list_separator">
-    <td colspan="$colspan" class="list_separator">$cur_group</td>
+    <td colspan="$colspan" class="list_separator">{$cur_group_html}</td>
 </tr>
 EOM;
             }
@@ -173,23 +174,23 @@ EOM;
     <td class="x-title"><?php echo '<a href="', root_url, 'tv/detail/', $show->chanid, '/', $show->recstartts, '"'
                     .(!empty($_SESSION['recorded_pixmaps']) ? '' : " name=\"$row\"")
                     .' title="', t('Recording Details'), '"'
-                    .'>'.$show->title.'</a>' ?></td>
+                    .'>'.html_entities($show->title).'</a>' ?></td>
     <td class="x-subtitle"><?php echo '<a href="', root_url, 'tv/detail/', $show->chanid, '/', $show->recstartts, '"'
                     .' title="', t('Recording Details'), '"'
-                    .'>'.$show->subtitle.'</a>' ?></td>
+                    .'>'.html_entities($show->subtitle).'</a>' ?></td>
     <td class="x-seasep"><?php if ($show->episode > 0) {echo $show->season,'x',str_pad($show->episode,2,"0",STR_PAD_LEFT);} ?></td>
-    <td class="x-programid"><?php echo $show->programid ?></td>
-    <td class="x-originalairdate"><?php echo $show->airdate ?></td>
+    <td class="x-programid"><?php echo html_entities($show->programid) ?></td>
+    <td class="x-originalairdate"><?php echo html_entities($show->airdate) ?></td>
     <td class="x-airdate"><?php echo isset($_SESSION['date_recorded2']) ? date($_SESSION['date_recorded2'], $show->starttime) : date('Y-m-d', $show->starttime) ?></td><?php
         if (isset($_SESSION["show_channel_icons"]) && $_SESSION["show_channel_icons"] == true && !empty($show->channel->icon)) {
     ?><td class="x-chanicon" rowspan="2"><a href="<?php echo root_url ?>tv/channel/<?php echo $show->channel->chanid, '/', $list_starttime ?? time() ?>"
                     title="<?php echo t('Details for: $1', html_entities($show->channel->name)) ?>">
-                    <img class="channelicon" src="<?php echo $show->channel->icon ?>"></a></td><?php
+                    <img class="channelicon" src="<?php echo html_entities($show->channel->icon) ?>"></a></td><?php
         } else { ?>
-    <td class="x-channum" rowspan="2"><?php echo $show->channel->channum, ' - ', $show->channel->name ?></td><?php
+    <td class="x-channum" rowspan="2"><?php echo html_entities($show->channel->channum.' - '.$show->channel->name) ?></td><?php
         }
     if ($recgroup_cols)
-        echo "    <td class=\"-recgroup\">$show->recgroup</td>\n";
+        echo '    <td class="-recgroup">', html_entities($show->recgroup), "</td>\n";
 ?>
     <td class="x-length"><?php echo nice_length($show->length) ?></td>
     <td class="x-filesize"><?php echo nice_filesize($show->filesize) ?></td>
@@ -214,14 +215,14 @@ EOM;
 
 <?php       if ($show->recgroup == 'Deleted') {
                 echo '<a href="', root_url, 'tv/recorded?undelete=yes&chanid=', $show->chanid,
-                    '&starttime=', $show->recstartts, '" ' ?>
+                    '&amp;starttime=', $show->recstartts, '&amp;', csrf_query(), '" ' ?>
                 title="<?php echo html_entities(t('Undelete: $1', preg_replace('/: $/', '', $show->title.': '.$show->subtitle))) ?>"
                 <?php echo '>' , t('Undelete') ?></a>
 <?php       } ?>
 <?php   } ?>
         </td>
 </tr><tr id="statusrow_<?php echo $row ?>" class="recorded statusrow">
-    <td colspan="6" valign="top"><?php echo $show->description ?></td>
+    <td colspan="6" valign="top"><?php echo html_entities($show->description) ?></td>
     <td colspan="<?php echo 2 + $recgroup_cols ?>" class="x-progflags"><?php
         // Auto expire is interactive
             echo '<a onclick="set_autoexpire(', $row, ')" class="_autoexpire">',
@@ -318,8 +319,8 @@ EOM;
         foreach ($All_Shows as $show) {
 ?>
     file = new Object();
-    file.title      = '<?php echo addslashes($show->title)                  ?>';
-    file.subtitle   = '<?php echo str_replace("\n", '', nl2br(addslashes($show->subtitle)))               ?>';
+    file.title      = <?php echo json_encode((string)$show->title, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+    file.subtitle   = <?php echo json_encode(str_replace(array("\r", "\n"), ' ', (string)$show->subtitle), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
     file.chanid     = '<?php echo addslashes($show->chanid)                 ?>';
     file.starttime  = '<?php echo addslashes($show->recstartts)             ?>';
     file.recgroup   = '<?php echo addslashes(str_replace('%2F', '/', rawurlencode($show->recgroup)))    ?>';
@@ -369,6 +370,7 @@ EOM;
             if (programs_shown == 1)
                 location.href = '<?php echo root_url ?>tv/recorded?delete=yes&chanid='+file.chanid
                                 +'&starttime='+file.starttime
+                                +'&<?php echo csrf_query() ?>'
                                 +(forget_old
                                     ? '&forget_old=yes'
                                     : ''
@@ -426,7 +428,7 @@ EOM;
             else {
                 var group_text;
                 group_text = (group_count > 1) ? ' (' + group_count + ' episodes)' : '';
-                $('Group ' + file.recgroup).innerHTML = file.recgroup + group_text;
+                $('Group ' + file.recgroup).textContent = file.recgroup + group_text;
             }
         }
     <?php } ?>
@@ -437,7 +439,7 @@ EOM;
         else {
             var count_text;
             count_text = (episode_count > 1) ? ' (' + episode_count + ' episodes)' : '';
-            $('Title ' + file.title).innerHTML = file.title + count_text;
+            $('Title ' + file.title).textContent = file.title + count_text;
         }
     // Decrement the total number of shows and update the page
         programs_shown--;
@@ -484,12 +486,12 @@ EOM;
 
     if (is_array($Program_Titles)) {
         foreach($Program_Titles as $title => $count)
-            echo 'titles['.escape($title).'] = '.escape($count).";\n";
+            echo 'titles['.json_encode((string)$title, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT).'] = '.(int)$count.";\n";
     }
 
     if (is_array($Groups)) {
         foreach($Groups as $recgroup => $count)
-            echo 'groups['.escape($recgroup).'] = '.escape($count).";\n";
+            echo 'groups['.json_encode((string)$recgroup, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT).'] = '.(int)$count.";\n";
     }
 ?>
 </script>
@@ -506,7 +508,7 @@ EOM;
           )
         .'</div>';
 
-    echo '<div id="feed_buttons"><a href="rss'.($_SERVER['REQUEST_URI'] ?? '').'"><img src="'.skin_url.'/img/rss2.0.gif"></a></div>';
+    echo '<div id="feed_buttons"><a href="', html_entities('rss'.($_SERVER['REQUEST_URI'] ?? '')), '"><img src="', skin_url, '/img/rss2.0.gif"></a></div>';
 
 // Print the page footer
     require 'modules/_shared/tmpl/'.tmpl.'/footer.php';

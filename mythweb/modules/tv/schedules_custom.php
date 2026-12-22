@@ -25,6 +25,28 @@
     else
         $schedule = new Schedule(NULL);
 
+/**
+ * True if the SQL names a database other than the current one, as in otherdb.table
+ **/
+    function custom_sql_uses_other_database($sql) {
+        global $db;
+        $current = strtolower((string)$db->query_col('SELECT DATABASE()'));
+        $others  = array();
+        $sh = $db->query('SHOW DATABASES');
+        while ($name = $sh->fetch_col()) {
+            if (strtolower($name) !== $current)
+                $others[strtolower($name)] = true;
+        }
+        $sh->finish();
+        preg_match_all('/(?:`([^`]+)`|"([^"]+)"|\b(\w+))\s*\./', $sql, $matches, PREG_SET_ORDER);
+        foreach ($matches as $match) {
+            $prefix = strtolower($match[3] ?? '') ?: (strtolower($match[2] ?? '') ?: strtolower($match[1] ?? ''));
+            if (isset($others[trim($prefix)]))
+                return true;
+        }
+        return false;
+    }
+
 // Load the utility/display functions for scheduling
     require_once 'includes/schedule_utils.php';
 
@@ -127,15 +149,25 @@
                                                       ));
             // Quick fix for LEFT JOINs to be syntaxly correct
                 $schedule->subtitle = str_replace(', LEFT JOIN', ' LEFT JOIN', $schedule->subtitle ?? '');
+            // Refuse other databases, private tables and functions that stall the server or touch files
+                $sql_text = $schedule->subtitle.' '.$schedule->description;
+                if (custom_sql_uses_other_database($sql_text)
+                        || preg_match('/\b(mythweb_\w+|users|user_permissions|user_sessions|settings)\b/i', $sql_text)
+                        || preg_match('/\b(mysql|information_schema|performance_schema|sys)\b[`"\s]*\./i', $sql_text)
+                        || preg_match('/\b(sleep|benchmark|get_lock|load_file)\s*\(|\binto\s+(outfile|dumpfile)\b/i', $sql_text)) {
+                    add_error('Your custom SQL query uses a table or function that is not allowed.');
+                }
             // Run a test query
-                $db->disable_fatal_errors();
-                $sh = $db->query('SELECT NULL FROM program, channel'.str_replace('?', '\\?', $schedule->subtitle)
-                                .' WHERE '.str_replace('?', '\\?', $schedule->description));
-                $db->enable_fatal_errors();
-                if ($db->error) {
-                    add_error("There is an error in your custom SQL query:\n\n"
-                              .preg_replace('/^.+?SQL\s+syntax;\s*/', '', $db->error)
-                             );
+                else {
+                    $db->disable_fatal_errors();
+                    $sh = $db->query('SELECT NULL FROM program, channel'.str_replace('?', '\\?', $schedule->subtitle)
+                                    .' WHERE '.str_replace('?', '\\?', $schedule->description));
+                    $db->enable_fatal_errors();
+                    if ($db->error) {
+                        add_error("There is an error in your custom SQL query:\n\n"
+                                  .preg_replace('/^.+?SQL\s+syntax;\s*/', '', $db->error)
+                                 );
+                    }
                 }
             }
             else {

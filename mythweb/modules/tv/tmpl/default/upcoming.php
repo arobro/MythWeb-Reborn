@@ -288,32 +288,32 @@
         foreach ($commands as $key => $val) {
             switch ($val) {
                 case 'dontrec':
-                    $commands[$key] = '<a href="'.$rootUrlStr.'tv/upcoming/'.$urlstr.'?dontrec=yes"'
+                    $commands[$key] = '<a href="'.$rootUrlStr.'tv/upcoming/'.$urlstr.'?dontrec=yes&amp;'.csrf_query().'"'
                                      .' title="'.html_entities(t('info: dont record')).'">'
                                      .t('Don\'t Record').'</a>';
                     break;
                 case 'never_record':
-                    $commands[$key] = '<a href="'.$rootUrlStr.'tv/upcoming/'.$urlstr.'?never_record=yes"'
+                    $commands[$key] = '<a href="'.$rootUrlStr.'tv/upcoming/'.$urlstr.'?never_record=yes&amp;'.csrf_query().'"'
                                      .' title="'.html_entities(t('info:never record')).'">'
                                      .t('Never Record').'</a>';
                     break;
                 case 'record':
-                    $commands[$key] = '<a href="'.$rootUrlStr.'tv/upcoming/'.$urlstr.'?record=yes"'
+                    $commands[$key] = '<a href="'.$rootUrlStr.'tv/upcoming/'.$urlstr.'?record=yes&amp;'.csrf_query().'"'
                                      .' title="'.html_entities(t('info: record this')).'">'
                                      .t('Record This').'</a>';
                     break;
                 case 'forget_old':
-                    $commands[$key] = '<a href="'.$rootUrlStr.'tv/upcoming/'.$urlstr.'?forget_old=yes"'
+                    $commands[$key] = '<a href="'.$rootUrlStr.'tv/upcoming/'.$urlstr.'?forget_old=yes&amp;'.csrf_query().'"'
                                      .' title="'.html_entities(t('info:forget old')).'">'
                                      .t('Forget Old').'</a>';
                     break;
                 case 'activate':
-                    $commands[$key] = '<a href="'.$rootUrlStr.'tv/upcoming/'.$urlstr.'?activate=yes"'
+                    $commands[$key] = '<a href="'.$rootUrlStr.'tv/upcoming/'.$urlstr.'?activate=yes&amp;'.csrf_query().'"'
                                      .' title="'.html_entities(t('info: activate recording')).'">'
                                      .t('Activate').'</a>';
                     break;
                 case 'default':
-                    $commands[$key] = '<a href="'.$rootUrlStr.'tv/upcoming/'.$urlstr.'?default=yes"'
+                    $commands[$key] = '<a href="'.$rootUrlStr.'tv/upcoming/'.$urlstr.'?default=yes&amp;'.csrf_query().'"'
                              .' title="'.html_entities(t('info: default recording')).'">'
                              .t('Default').'</a>';
                     break;
@@ -333,7 +333,7 @@
 
         if ( $cur_group != $prev_group && $group_field != '' ) {
 ?><tr class="list_separator">
-    <td colspan="<?php echo 4 + (isset($_SESSION['settings']['screens']['tv']['upcoming recordings']) && is_countable($_SESSION['settings']['screens']['tv']['upcoming recordings']) ? count($_SESSION['settings']['screens']['tv']['upcoming recordings']) : 0) ?>" class="list_separator"><?php echo $cur_group ?></td>
+    <td colspan="<?php echo 4 + (isset($_SESSION['settings']['screens']['tv']['upcoming recordings']) && is_countable($_SESSION['settings']['screens']['tv']['upcoming recordings']) ? count($_SESSION['settings']['screens']['tv']['upcoming recordings']) : 0) ?>" class="list_separator"><?php echo html_entities($cur_group) ?></td>
 </tr><?php
         }
 
@@ -373,9 +373,9 @@
                              $show->recordid;
                     else
                         echo ' href="', $rootUrlStr, 'tv/detail/', $urlstr;
-                    echo '">', $show->title,
+                    echo '">', html_entities($show->title),
                          ($show->subtitle
-                            ? ':  '.$show->subtitle
+                            ? ':  '.html_entities($show->subtitle)
                             : ''),
                          '</a>';
                     ?>
@@ -384,22 +384,22 @@
         }
         if (!empty($_SESSION['settings']['screens']['tv']['upcoming recordings']['original airdate']) && $_SESSION['settings']['screens']['tv']['upcoming recordings']['original airdate'] == 'on') {
             ?>
-                <td class="x-originalairdate"><?php echo $show->airdate ?></td>
+                <td class="x-originalairdate"><?php echo html_entities($show->airdate) ?></td>
             <?php
         }
         if (!empty($_SESSION['settings']['screens']['tv']['upcoming recordings']['episode number']) && $_SESSION['settings']['screens']['tv']['upcoming recordings']['episode number'] == 'on') {
             ?>
-                <td class="x-episodenumber"><?php echo $show->syndicatedepisodenumber ?></td>
+                <td class="x-episodenumber"><?php echo html_entities($show->syndicatedepisodenumber) ?></td>
             <?php
         }
         if (!empty($_SESSION['settings']['screens']['tv']['upcoming recordings']['channel']) && $_SESSION['settings']['screens']['tv']['upcoming recordings']['channel'] == 'on') {
             ?>
-                <td class="x-channum"><?php echo $show->channum, ' - ', $show->channame ?></td>
+                <td class="x-channum"><?php echo html_entities($show->channum.' - '.$show->channame) ?></td>
             <?php
         }
         if (!empty($_SESSION['settings']['screens']['tv']['upcoming recordings']['recording group']) && $_SESSION['settings']['screens']['tv']['upcoming recordings']['recording group'] == 'on') {
             ?>
-                <td class="x-recgroup"><?php echo $show->recgroup ?></td>
+                <td class="x-recgroup"><?php echo html_entities($show->recgroup) ?></td>
             <?php
         }
 		if (!empty($_SESSION['settings']['screens']['tv']['upcoming recordings']['airdate']) && $_SESSION['settings']['screens']['tv']['upcoming recordings']['airdate'] == 'on') {

@@ -490,8 +490,8 @@ class Program extends MythBase {
                        ."</dd>\n"
         // Channel
               ."\t<dt>".t('Channel').":</dt>\n"
-              ."\t<dd>".(!empty($_SESSION["prefer_channum"]) ? $this->channel->channum : $this->channel->callsign)
-                       .' - '.$this->channel->name
+              ."\t<dd>".html_entities(!empty($_SESSION["prefer_channum"]) ? $this->channel->channum : $this->channel->callsign)
+                       .' - '.html_entities($this->channel->name)
                        ."</dd>\n"
             // Title
               ."\t<dt>".t('Title').":</dt>\n"
@@ -596,7 +596,7 @@ class Program extends MythBase {
                     $people[] = $name;
                 else {
                     $root_url_val = defined('root_url') ? root_url : '';
-                    $people[] = '<a href="'.$root_url_val.'tv/search/'.str_replace('%2F', '/', rawurlencode('^'.$name.'$')).'?field=people">'.$name.'</a>';
+                    $people[] = '<a href="'.$root_url_val.'tv/search/'.str_replace('%2F', '/', rawurlencode('^'.$name.'$')).'?field=people">'.html_entities($name).'</a>';
                 }
             }
         // Cache it

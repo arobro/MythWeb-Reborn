@@ -81,9 +81,9 @@
                 <dt><?php echo t('Start Time') ?>:&nbsp;</dt>
                 <dd><input type="text" name="starttime" size="10" maxlength="8" value="<?php echo date("H:i:00", (int) $schedule->starttime) ?>"></dd>
                 <dt><?php echo t('Length (min)') ?>:&nbsp;</dt>
-                <dd><input type="text" name="length" value="<?php echo $schedule->length ?>" size="10" maxlength="4"></dd>
+                <dd><input type="text" name="length" value="<?php echo (int)$schedule->length ?>" size="10" maxlength="4"></dd>
                 <dt><?php echo t('Title') ?>:&nbsp;</dt>
-                <dd><input type="text" name="title" value="<?php echo $schedule->title ?>" size="30"></dd>
+                <dd><input type="text" name="title" value="<?php echo html_entities($schedule->title) ?>" size="30"></dd>
             </dl>
 
         </div>

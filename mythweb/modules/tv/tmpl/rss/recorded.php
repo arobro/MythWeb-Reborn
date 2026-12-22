@@ -17,10 +17,10 @@
     foreach ($All_Shows as $show) {
         $item = $Feed->createNewItem();
 
-        $item->setTitle($show->title.(strlen($show->subtitle ?? '') > 0 ? ' - '.$show->subtitle : ''));
+        $item->setTitle(htmlspecialchars($show->title.(strlen($show->subtitle ?? '') > 0 ? ' - '.$show->subtitle : ''), ENT_QUOTES | ENT_XML1, 'UTF-8'));
         $item->setLink(root_url.'tv/detail/'.$show->chanid.'/'.$show->recstartts);
         $item->setDate($show->starttime);
-        $item->setDescription($show->description);
+        $item->setDescription(htmlspecialchars((string)$show->description, ENT_QUOTES, 'UTF-8'));
 
         $Feed->addItem($item);
     }

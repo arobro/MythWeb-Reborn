@@ -66,16 +66,15 @@
     }
 
     function confirm_delete(forget_old) {
-        if (confirm("<?php echo str_replace('"', '\\"',
-                                            t('Are you sure you want to delete the following show?')
-                                            .'\n\n     '
+        if (confirm(<?php echo json_encode(t('Are you sure you want to delete the following show?')
+                                            ."\n\n     "
                                             .($program->title ?? '')
                                             .(($program && $program->subtitle)
                                               ? ': '.$program->subtitle
-                                              : '')) ?>")) {
+                                              : ''), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>)) {
             location.href = '<?php echo root_url ?>tv/recorded?delete=yes&chanid=<?php
                             echo $program->chanid ?? ''
-                            ?>&starttime=<?php echo $program->recstartts ?? '' ?>'
+                            ?>&starttime=<?php echo $program->recstartts ?? '' ?>&<?php echo csrf_query() ?>'
                             +(forget_old
                                 ? '&forget_old=yes'
                                 : '');
@@ -102,11 +101,11 @@
         new Ajax.Request('<?php echo root_url ?>tv/lookup_metadata',
                          {
                             parameters: {
-                                              'title'        : "<?php echo preg_replace('/[\n\r]/', '\\n', $schedule->title) ?>",
-                                              'subtitle'     : "<?php echo preg_replace('/[\n\r]/', '\\n', $schedule->subtitle) ?>",
-                                              'inetref'      : "<?php echo ($program ? $program->inetref : $schedule->inetref) ?>",
-                                              'season'       : "<?php echo ($program ? $program->season : $schedule->season) ?>",
-                                              'episode'      : "<?php echo ($program ? $program->episode : $schedule->episode) ?>",
+                                              'title'        : <?php echo json_encode((string)$schedule->title, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
+                                              'subtitle'     : <?php echo json_encode((string)$schedule->subtitle, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
+                                              'inetref'      : <?php echo json_encode((string)($program ? $program->inetref : $schedule->inetref), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
+                                              'season'       : <?php echo json_encode((string)($program ? $program->season : $schedule->season), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
+                                              'episode'      : <?php echo json_encode((string)($program ? $program->episode : $schedule->episode), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
                                               'allowgeneric' : "true"
                                         },
                             asynchronous: true,
@@ -137,13 +136,14 @@
 
          // if this item doesn't have a home page link then
          // remove the existing link or ignore
-         if (!item.HomePage) {
+         if (!item.HomePage || !/^https?:\/\//i.test(item.HomePage)) {
              homePage && Element.remove(homePage);
              homeButton && Element.remove(homeButton);
              traktPage && Element.remove(traktPage);
              return;
          }
-         var episodeID = item.HomePage.match(/.*&id=(\d+)/)[1];
+         var idMatch = item.HomePage.match(/.*&id=(\d+)/);
+         var episodeID = idMatch ? idMatch[1] : '';
          var traktHREF = "http://trakt.tv/search/tvdb/" + episodeID + "?id_type=episode"
 
          // update the link or create it if this item does have a trakt page
@@ -154,7 +154,7 @@
                   new Element("a",
                       {href: traktHREF,
                        target: "mythtwebtrakt", id: "trakt-page"}).
-                      update(item.Title + " " + "<?php echo t("Trakt.tv Home Page") ?>")});
+                      update(String(item.Title || '').escapeHTML() + " " + "<?php echo t("Trakt.tv Home Page") ?>")});
          }
 
          // update the link or create it if this item does have a home page
@@ -165,7 +165,7 @@
                   new Element("a",
                       {href: item.HomePage,
                        target: "_new", id: "home-page"}).
-                      update(item.Title + " " + "<?php echo t("Metadata Home Page") ?>")});
+                      update(String(item.Title || '').escapeHTML() + " " + "<?php echo t("Metadata Home Page") ?>")});
          }
 
          if (homeButton) {
@@ -203,10 +203,10 @@
                                    html_entities($channel->name))
                         ?>">
 <?php       if (isset($_SESSION["show_channel_icons"]) && $_SESSION["show_channel_icons"] == true && !empty($channel->icon)) { ?>
-                    <img src="<?php echo $channel->icon ?>">
+                    <img src="<?php echo html_entities($channel->icon) ?>">
 <?php       } ?>
                 <br>
-                    <?php echo (!empty($_SESSION["prefer_channum"]) ? $channel->callsign : $channel->channum), "\n" ?>
+                    <?php echo html_entities(!empty($_SESSION["prefer_channum"]) ? $channel->callsign : $channel->channum), "\n" ?>
                 </a>
             </td>
 <?php   } ?>
@@ -217,9 +217,9 @@
                         echo ' class="', $program->css_class, '"';
                     ?>>
                 <a href="<?php echo root_url ?>tv/search/<?php echo str_replace('%2F', '/', rawurlencode('^'.$schedule->title.'$')) ?>?field=title"><?php
-                    echo $schedule->title;
+                    echo html_entities($schedule->title);
                     if ($schedule->subtitle)
-                        echo ':<br>', $schedule->subtitle;
+                        echo ':<br>', html_entities($schedule->subtitle);
                     ?></a>
                 <div id="x-time"><?php
                 echo date('D, M j', $schedule->starttime);
@@ -235,7 +235,7 @@
         if (!empty($schedule->fancy_description)) {
         ?><tr>
             <td id="x-description" colspan="2">
-                <?php echo nl2br($schedule->fancy_description) ?>
+                <?php echo nl2br(html_entities($schedule->fancy_description)) ?>
             </td>
         </tr><?php
         }
@@ -284,51 +284,51 @@
             if (strlen($program->category)) {
         ?><tr class="x-extras">
             <th><?php echo t('Category') ?>:</th>
-            <td><?php echo $program->category ?></td>
+            <td><?php echo html_entities($program->category) ?></td>
         </tr><?php
             }
             if (strlen($program->category_type)) {
         ?><tr class="x-extras">
             <th><?php echo t('Type') ?>:</th>
-            <td><?php echo $program->category_type;
+            <td><?php echo html_entities($program->category_type);
                           if ($program->seriesid)
-                              echo ' (', $program->seriesid, ')' ?></td>
+                              echo ' (', html_entities($program->seriesid), ')' ?></td>
         </tr><?php
             }
             if (strlen($program->syndicatedepisodenumber) > 0) {
         ?><tr class="x-extras">
             <th><?php echo t('Episode Number') ?>:</th>
-            <td><?php echo $program->syndicatedepisodenumber ?></td>
+            <td><?php echo html_entities($program->syndicatedepisodenumber) ?></td>
         </tr><?php
             }
             if (strlen($program->inetref) > 0) {
         ?><tr class="x-extras">
             <th><?php echo t('Internet Reference #') ?>:</th>
-            <td><?php echo $program->inetref ?> <span class="commands" id="metadata-home-page"></span></td>
+            <td><?php echo html_entities($program->inetref) ?> <span class="commands" id="metadata-home-page"></span></td>
         </tr><?php
             }
             if ($program->season > 0) {
         ?><tr class="x-extras">
             <th><?php echo t('Season') ?>:</th>
-            <td><?php echo $program->season ?></td>
+            <td><?php echo (int)$program->season ?></td>
         </tr><?php
             }
             if ($program->episode > 0) {
         ?><tr class="x-extras">
             <th><?php echo t('Episode') ?>:</th>
-            <td><?php echo $program->episode ?></td>
+            <td><?php echo (int)$program->episode ?></td>
         </tr><?php
             }
             if (strlen($program->airdate)) {
         ?><tr class="x-extras">
             <th><?php echo t('Original Airdate') ?>:</th>
-            <td><?php echo $program->airdate ?></td>
+            <td><?php echo html_entities($program->airdate) ?></td>
         </tr><?php
             }
             if (strlen($program->programid) > 0) {
         ?><tr class="x-extras">
             <th><?php echo t('Program ID') ?>:</th>
-            <td><?php echo $program->programid ?></td>
+            <td><?php echo html_entities($program->programid) ?></td>
         </tr><?php
             }
             if ($program->get_credits('host', TRUE)) {
@@ -398,19 +398,19 @@
             if ($program->inputname) {
         ?><tr class="x-extras">
             <th><?php echo t('Input Name') ?>:</th>
-            <td><?php echo $program->inputname ?></td>
+            <td><?php echo html_entities($program->inputname) ?></td>
         </tr><?php
             }
             if (strlen($program->recgroup)) {
         ?><tr class="x-extras">
             <th><?php echo t('Recording Group') ?>:</th>
-            <td><?php echo $program->recgroup ?></td>
+            <td><?php echo html_entities($program->recgroup) ?></td>
         </tr><?php
             }
             if (strlen($program->playgroup)) {
         ?><tr class="x-extras">
             <th><?php echo t('Playback Group') ?>:</th>
-            <td><?php echo $program->playgroup ?></td>
+            <td><?php echo html_entities($program->playgroup) ?></td>
         </tr><?php
             }
         }
@@ -425,14 +425,14 @@
                     echo $GLOBALS['RecStatus_Reasons'][$program->recstatus], '<br>';
                     if ($can_dupcheck && in_array($program->recstatus, array('Recorded', 'NeverRecord', 'PreviousRecording'))) {
                         echo '<a href="'.root_url.'tv/detail/'.$program->chanid
-                            .'/'.$program->starttime.'?forget_old=yes"'
+                            .'/'.$program->starttime.'?forget_old=yes&amp;'.csrf_query().'"'
                             .'title="'.html_entities(t('info:forget old')).'">'
                             .t('Forget Old').'</a>';
                     }
                 }
                 if ($can_dupcheck && !in_array($program->recstatus, array('Recorded', 'NeverRecord'))) {
                     echo '<a href="'.root_url.'tv/detail/'.$program->chanid
-                        .'/'.$program->starttime.'?never_record=yes"'
+                        .'/'.$program->starttime.'?never_record=yes&amp;'.csrf_query().'"'
                         .'title="'.html_entities(t('info:never record')).'">'
                         .t('Never Record').'</a>';
                 }
@@ -497,8 +497,8 @@
                 if (!empty($_SESSION["show_popup_info"]))
                     echo show_popup("program_$program_id_counter", $show->details_list(), NULL, 'popup');
                 echo ' href="'.root_url.'tv/detail/'.$show->chanid.'/'.$show->starttime.'">'
-                    .$show->title
-                    .(preg_match('/\\w/', $show->subtitle) ? ":  $show->subtitle" : '')
+                    .html_entities($show->title)
+                    .(preg_match('/\\w/', (string)$show->subtitle) ? ':  '.html_entities($show->subtitle) : '')
                     .'</a>';
             }
             ?></td>
@@ -592,7 +592,7 @@
                                         : 'custom'
                                     )
                                    .'/'.$schedule->recordid.'>'
-                                   .$schedule->search_title.'</a>');
+                                   .html_entities($schedule->search_title).'</a>');
                         }
                         elseif ($schedule->recordid)
                             echo t('Cancel this schedule.');
@@ -863,7 +863,7 @@
                 echo '                <li>',
                      '<a href="',
                      root_url, 'tv/detail/', $program->chanid, '/', $program->recstartts,
-                     '?job=', $id,
+                     '?job=', (int)$id, '&amp;', csrf_query(),
                      '">', $job, "</a></li>";
             }
             echo '            </ul>';

@@ -47,13 +47,17 @@ class Translate extends MythBase {
     private $currentLanguage = '';
     private $translations = array();
 
+    public static function valid_language($language) {
+        return is_string($language) && isset(self::$Languages[$language]);
+    }
+
     public function __construct($language = null) {
         if (!is_null($language))
             $_SESSION['language'] = $language;
     // Need to detect the language?
-        if (empty($_SESSION['language']))
+        if (!self::valid_language($_SESSION['language'] ?? null))
             $_SESSION['language'] = self::get_browser_lang();
-        if (empty($_SESSION['language']))
+        if (!self::valid_language($_SESSION['language'] ?? null))
             $_SESSION['language'] = 'English';
 
     // Set the locale
@@ -148,7 +152,11 @@ class Translate extends MythBase {
  **/
     public function load_translation($language = null) {
         if (is_null($language))
-            $language = $_SESSION['language'];
+            $language = $_SESSION['language'] ?? 'English';
+        if (!self::valid_language($language)) {
+            $language = 'English';
+            $_SESSION['language'] = $language;
+        }
 
     // Already loaded?
         if ($language == $this->currentLanguage)

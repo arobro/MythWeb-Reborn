@@ -25,7 +25,8 @@
     elseif (isset($_REQUEST['RESET_TEMPLATE']))
         $tmpl = _or($_REQUEST['RESET_TEMPLATE'], 'default');
 
-    if (!file_exists(modules_path.'/_shared/tmpl/'.$tmpl.'/welcome.php'))
+    if (!is_string($tmpl) || !preg_match('/^[A-Za-z0-9][A-Za-z0-9_-]*$/', $tmpl)
+            || !file_exists(modules_path.'/_shared/tmpl/'.$tmpl.'/welcome.php'))
         $tmpl = 'default';
 
 // Figure out the skin
@@ -34,8 +35,14 @@
     if (isset($_REQUEST['RESET_SKIN']))
         $skin = _or($_REQUEST['RESET_SKIN'], 'default');
 
-    if (!file_exists('skins/'.$skin.'/img/'))
+    if (!is_string($skin) || !preg_match('/^[A-Za-z0-9][A-Za-z0-9_-]*$/', $skin)
+            || !is_dir('skins/'.$skin.'/img/'))
         $skin = 'default';
+
+    if (isset($_SESSION['tmpl']) && $_SESSION['tmpl'] !== $tmpl && !isset($_REQUEST['RESET_TMPL']) && !isset($_REQUEST['RESET_TEMPLATE']))
+        $_SESSION['tmpl'] = $tmpl;
+    if (isset($_SESSION['skin']) && $_SESSION['skin'] !== $skin && !isset($_REQUEST['RESET_SKIN']))
+        $_SESSION['skin'] = $skin;
 
 // We do want to over-ride the template for some paths.
 // We do this after setting because certain templates

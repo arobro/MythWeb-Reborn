@@ -163,7 +163,7 @@
             if ($cur_group != $prev_group && !empty($group_field)) { ?>
     <tr class="list_separator">
     <td colspan="9">
-        <?php echo $cur_group ?>
+        <?php echo html_entities($cur_group) ?>
         </td>
     </tr><?php
             }
@@ -174,16 +174,16 @@
         if ($show->hdtv)
             echo '<span class="hdtv_icon">HD</span>';
         echo '<a href="', root_url, 'tv/detail/', $show->chanid, '/', $show->starttime, '">',
-             $show->title, '</a>';
+             html_entities($show->title), '</a>';
         if ($show->subtitle)
-            echo ': ', $show->subtitle;
+            echo ': ', html_entities($show->subtitle);
     // Print some additional information for movies
         if ($show->category_type == 'movie') {
             $info = array();
             if ($show->airdate > 0)
                 $info[] = sprintf('%4d', $show->airdate);
             if (strlen($show->rating) > 0)
-                $info[] = "<i>$show->rating</i>";
+                $info[] = '<i>'.html_entities($show->rating).'</i>';
             if (strlen($show->starstring) > 0)
                 $info[] = $show->starstring;
             if (count($info) > 0)
@@ -191,9 +191,9 @@
         }
 
         ?></td>
-    <td class="x-category"><?php    echo $show->category ?></td>
-    <td class="x-description"><?php echo $show->description ?></td>
-    <td class="x-channum"><?php     echo $show->channel->channum.' - '.$show->channel->name ?></td>
+    <td class="x-category"><?php    echo html_entities($show->category) ?></td>
+    <td class="x-description"><?php echo html_entities($show->description) ?></td>
+    <td class="x-channum"><?php     echo html_entities($show->channel->channum.' - '.$show->channel->name) ?></td>
     <td class="x-airdate"><?php
             echo '<a href="'.root_url.'tv/detail/'.$show->chanid.'/'.$show->starttime.'">'.
                 date("m/d H:i", (int) $show->starttime) . '</a>';
@@ -203,7 +203,7 @@
                     echo '<br><a href="', root_url, 'tv/detail/', $chanid, '/', $showtime, '" class="italic">',
                          date("m/d H:i", (int) $showtime);
                     if ($chanid != $show->chanid)
-                        echo ' (', Channel::find($chanid)->callsign, ')';
+                        echo ' (', html_entities(Channel::find($chanid)->callsign), ')';
                     echo '</a>';
                 }
                 ?></td>

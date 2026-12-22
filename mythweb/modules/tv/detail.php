@@ -56,7 +56,7 @@
         if ($sh->affected_rows())
             echo 'success';
         else
-            echo "Failed to update the database for chanid {$_GET['chanid']} at {$_GET['starttime']}!";
+            echo 'Failed to update the database for chanid ', (int)$_GET['chanid'], ' at ', (int)$_GET['starttime'], '!';
         exit;
     }
 

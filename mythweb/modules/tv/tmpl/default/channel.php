@@ -25,9 +25,9 @@
     <form method="get" id="program_listing" action="<?php echo root_url ?>tv/channel">
     <div id="x_current_time">
 <?php   if (!empty($_SESSION["show_channel_icons"]) && !empty($this_channel->icon)) { ?>
-            <img src="<?php echo $this_channel->icon ?>">
+            <img src="<?php echo html_entities($this_channel->icon) ?>">
 <?php   } ?>
-        Channel <?php echo $this_channel->channum ?>:  <?php echo $this_channel->callsign ?> on <?php echo date('F j, Y', $_SESSION['list_time']) ?>
+        Channel <?php echo html_entities($this_channel->channum) ?>:  <?php echo html_entities($this_channel->callsign) ?> on <?php echo date('F j, Y', $_SESSION['list_time']) ?>
     </div>
     <table id="x-jumpto" class="commandbox commands" border="0" cellspacing="0" cellpadding="0">
     <tr>
@@ -69,7 +69,7 @@
             if (strlen($show->rating) > 0) {
                 if ($additional)
                     $additional .= ", ";
-                $additional .= "<i>$show->rating</i>";
+                $additional .= '<i>'.html_entities($show->rating).'</i>';
             }
             if (strlen($show->starstring) > 0) {
                 if ($additional)
@@ -87,10 +87,10 @@
         if ($show->hdtv)
                echo '<span class="hdtv_icon">HD</span>';
         echo '<a href="'.root_url.'tv/detail/'.$show->chanid.'/'.$show->starttime.'">'
-             .$show->title.$additional.'</a>';
+             .html_entities($show->title).$additional.'</a>';
         ?></td>
-    <td><?php echo $show->subtitle ?></td>
-    <td><?php echo $show->description ?></td>
+    <td><?php echo html_entities($show->subtitle) ?></td>
+    <td><?php echo html_entities($show->description) ?></td>
     <td class="nowrap"><?php echo nice_length($show->length) ?></td>
 </tr><?php
             $row++;

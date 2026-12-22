@@ -38,8 +38,9 @@
         // Exit early if we're in AJAX mode.
             if (isset($_REQUEST['ajax'])) {
                 header('Content-Type: application/json');
-                echo json_encode(array('id'   => $_REQUEST['id'] ?? null,
-                                       'file' => $_REQUEST['file'] ?? null));
+                echo json_encode(array('id'   => isset($_REQUEST['id']) ? (int)$_REQUEST['id'] : null,
+                                       'file' => is_string($_REQUEST['file'] ?? null) ? $_REQUEST['file'] : null),
+                                 JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
                 exit;
             }
         // No need to scan the rest of the items, so leave early

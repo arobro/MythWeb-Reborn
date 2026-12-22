@@ -14,7 +14,7 @@
 
     $url = $_REQUEST['url'] ?? '';
 
-    if (strpos($url, '..') !== false || strpos($url, '//') !== false) {
+    if (!is_string($url) || $url === '' || $url[0] !== '/' || strpos($url, '..') !== false || strpos($url, '//') !== false) {
         exit('Invalid URL');
     }
 
