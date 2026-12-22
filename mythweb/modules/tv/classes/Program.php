@@ -665,7 +665,7 @@ class Program extends MythBase {
                                 .'11'                                     .','
                                 .'1'                                      .','
                                 .'0'                                      .')')
-            or trigger_error('SQL Error: '.(isset($db->error) ? $db->error : ''), E_USER_ERROR);
+            or fatal_error('SQL Error: '.(isset($db->error) ? $db->error : ''));
         $sh->finish();
     // Notify the backend of the changes
         MythBackend::find()->rescheduleRecording();

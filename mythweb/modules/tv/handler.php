@@ -83,7 +83,7 @@
         $file = file_get_contents($path);
     // Error?
         if ($file === false)
-            trigger_error("Failed to open tv category file:  $path", FATAL);
+            fatal_error("Failed to open tv category file:  $path");
     // Parse the file
         global $Categories;
         foreach (preg_split('/\n(?=\S)/', $file) as $group) {

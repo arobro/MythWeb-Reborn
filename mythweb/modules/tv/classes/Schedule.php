@@ -187,7 +187,7 @@ class Schedule extends MythBase {
         if (is_object($data)) {
         // Not the right type of object?
             if (strcasecmp(get_class($data), 'schedule') !== 0)
-                trigger_error("Incorrect object of class ".get_class($data)." passed to new Schedule()", E_USER_ERROR);
+                fatal_error("Incorrect object of class ".get_class($data)." passed to new Schedule()");
         // Copy its variables into place
             $a = get_object_vars($data);
             if (is_array($a) && count($a) > 0) {
@@ -412,9 +412,9 @@ class Schedule extends MythBase {
             $this->recordid = $recordid;
     // Errors?
         if ($sh->affected_rows() < 1 || $recordid < 1)
-            trigger_error('Error creating recording schedule - no id was returned', E_USER_ERROR);
+            fatal_error('Error creating recording schedule - no id was returned');
         elseif ($this->recordid && $this->recordid != $recordid)
-            trigger_error('Error updating recording schedule - different id was returned', E_USER_ERROR);
+            fatal_error('Error updating recording schedule - different id was returned');
     // Finish
         $sh->finish();
     // Notify the backend of the changes

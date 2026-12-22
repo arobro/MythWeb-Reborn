@@ -86,7 +86,7 @@
     }
 
     if (!defined('modules_path'))
-        trigger_error("modules_path is undefined!\nFile is ".__file__, FATAL);
+        fatal_error("modules_path is undefined!\nFile is ".__file__);
 
 // Handy reference to the current module
     foreach ($Path as $path) {

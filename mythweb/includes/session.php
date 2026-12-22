@@ -23,7 +23,15 @@
         'samesite' => 'Strict',
     ]);
     ini_set('session.gc_maxlifetime', 60 * 60 * 24 * 30);   // 30 day timeout on sessions
-    session_set_save_handler('sess_do_nothing', 'sess_do_nothing', 'sess_read', 'sess_write', 'sess_destroy', 'sess_gc');
+    class MythWebSessionHandler implements SessionHandlerInterface {
+        public function open($path, $name): bool       { return true; }
+        public function close(): bool                  { return true; }
+        public function read($id): string|false        { return sess_read($id); }
+        public function write($id, $data): bool        { return (bool)sess_write($id, $data); }
+        public function destroy($id): bool             { return (bool)sess_destroy($id); }
+        public function gc($max_lifetime): int|false   { return sess_gc($max_lifetime) ? 0 : false; }
+    }
+    session_set_save_handler(new MythWebSessionHandler(), false);
     session_start();
     if (PHP_VERSION_ID < 70300) {
         setcookie(session_name(), session_id(), [

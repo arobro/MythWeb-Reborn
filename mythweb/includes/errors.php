@@ -51,6 +51,18 @@
 // Reconfigure the error handler to use our own routine
     set_error_handler('error_handler');
 
+/**
+ * Stop with a fatal error.  Same result as the old
+ * trigger_error($message, E_USER_ERROR), which PHP 8.4 deprecates.
+ *
+ * @param string $message The error message to show and report.
+ **/
+    function fatal_error($message) {
+        $caller = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 1)[0] ?? array();
+    // error_handler() exits on fatal errors, except for the ones it reports and carries on from
+        error_handler(E_USER_ERROR, $message, $caller['file'] ?? '', $caller['line'] ?? 0);
+    }
+
 // Active assert and make it quiet
     if (function_exists('assert_options') && version_compare(PHP_VERSION, '8.3.0', '<')) {
         @assert_options(ASSERT_ACTIVE,     1);
@@ -89,7 +101,6 @@
             E_USER_ERROR        => 'User Error',
             E_USER_WARNING      => 'User Warning',
             E_USER_NOTICE       => 'User Notice',
-            E_STRICT            => 'Run-time Notice',
             E_ASSERT_ERROR      => 'Assert',
             E_RECOVERABLE_ERROR => 'Catchable Fatal Error',
             E_ALL               => 'All',

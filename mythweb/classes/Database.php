@@ -75,7 +75,7 @@ class Database {
  * Legacy constructor to catch things that the abstract classification won't
  **/
     function __construct() {
-        trigger_error('The Database class should never be created as an object.  Use Database::connect() instead.', E_USER_ERROR);
+        fatal_error('The Database class should never be created as an object.  Use Database::connect() instead.');
     }
 
 /**
@@ -104,7 +104,7 @@ class Database {
         $engine = strtolower($engine);
     // Load the database engine
         if ($engine !== 'mysqlicompat')
-            trigger_error("Unsupported database engine '$engine'; only 'mysqlicompat' is available.", E_USER_ERROR);
+            fatal_error("Unsupported database engine '$engine'; only 'mysqlicompat' is available.");
         $dbh = new Database_mysqlicompat($db_name, $login, $password, $server, $port);
     // Set SQL mode
         $dbh->query('SET SESSION sql_mode = "";');

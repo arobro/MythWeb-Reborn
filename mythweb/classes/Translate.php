@@ -212,7 +212,7 @@ class Translate extends MythBase {
 
     // No language array defined?
         if (!is_array($this->translations) || !count($this->translations))
-            trigger_error('No language strings defined.', FATAL);
+            fatal_error('No language strings defined.');
 
     // Generate the date formats
         $session = array();

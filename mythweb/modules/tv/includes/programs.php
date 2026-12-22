@@ -95,7 +95,7 @@
             $these_channels = Channel::getChannelList();
     // convert $these_channels into a string so it'll go straight into the query
         if (!count($these_channels))
-            trigger_error("load_all_program_data() attempted with out any channels", E_USER_ERROR);
+            fatal_error("load_all_program_data() attempted with out any channels");
         $these_channels = implode(',', $these_channels);
     // Build the sql query, and execute it
     // The weird stuff with pr1 and pr2 is to eliminate the mutiple ratings

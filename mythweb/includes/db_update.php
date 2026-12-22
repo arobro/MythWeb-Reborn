@@ -19,9 +19,8 @@
 
 // The database is too new
     if ($db_vers > WebDBSchemaVer)
-        trigger_error("Current database version of $db_vers is newer than"
-                      ." the code base version ".WebDBSchemaVer,
-                      FATAL);
+        fatal_error("Current database version of $db_vers is newer than"
+                      ." the code base version ".WebDBSchemaVer);
 
 // Older database that needs to be upgraded
     if ($db_vers < WebDBSchemaVer) {

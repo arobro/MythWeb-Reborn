@@ -103,7 +103,7 @@ class Database_Query_mysqlicompat extends Database_Query {
 
         // Check if enough arguments were passed in
         if (count($args) !== $this->num_args_needed) {
-            trigger_error(static::class . ' called with ' . count($args) . " arguments, but requires {$this->num_args_needed}.", E_USER_ERROR);
+            fatal_error(static::class . ' called with ' . count($args) . " arguments, but requires {$this->num_args_needed}.");
         }
 
         // Finish any previous statements
@@ -111,7 +111,7 @@ class Database_Query_mysqlicompat extends Database_Query {
 
         if (!$this->dbh) {
             $this->db->error();
-            trigger_error($this->db->error, E_USER_ERROR);
+            fatal_error($this->db->error);
             return;
         }
 
@@ -181,7 +181,7 @@ class Database_Query_mysqlicompat extends Database_Query {
             $errno = $this->stmt ? mysqli_stmt_errno($this->stmt) : mysqli_errno($this->dbh);
             $error = $this->stmt ? mysqli_stmt_error($this->stmt) : mysqli_error($this->dbh);
             if ($this->db->fatal_errors) {
-                trigger_error("SQL Error: $error [#$errno]", E_USER_ERROR);
+                fatal_error("SQL Error: $error [#$errno]");
             }
             else {
                 $this->db->error();
