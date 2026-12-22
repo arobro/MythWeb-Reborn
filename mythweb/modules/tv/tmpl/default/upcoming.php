@@ -62,25 +62,25 @@
     <td class="x-title"><?php echo t('Display') ?>:</td>
     <td class="x-check">
         <label for="disp_scheduled">
-        <input type="checkbox" id="disp_scheduled" name="disp_scheduled" class="radio" onclick="$('change_display').submit()"<?php
+        <input type="checkbox" id="disp_scheduled" name="disp_scheduled" class="radio" onclick="document.getElementById('change_display').submit()"<?php
             if (!empty($_SESSION['scheduled_recordings']['disp_scheduled'])) echo ' CHECKED' ?>>
         <?php echo t('Scheduled') ?></label>
         </td>
     <td class="x-check">
         <label for="disp_duplicates">
-        <input type="checkbox" id="disp_duplicates" name="disp_duplicates" class="radio" onclick="$('change_display').submit()" <?php
+        <input type="checkbox" id="disp_duplicates" name="disp_duplicates" class="radio" onclick="document.getElementById('change_display').submit()" <?php
             if (!empty($_SESSION['scheduled_recordings']['disp_duplicates'])) echo ' CHECKED' ?>>
         <?php echo t('Duplicates/Ignored') ?></label>
         </td>
     <td class="x-check">
         <label for="disp_deactivated">
-        <input type="checkbox" id="disp_deactivated" name="disp_deactivated" class="radio" onclick="$('change_display').submit()" <?php
+        <input type="checkbox" id="disp_deactivated" name="disp_deactivated" class="radio" onclick="document.getElementById('change_display').submit()" <?php
             if (!empty($_SESSION['scheduled_recordings']['disp_deactivated'])) echo ' CHECKED' ?>>
         <?php echo t('Deactivated') ?></label>
         </td>
     <td class="x-check">
         <label for="disp_conflicts">
-        <input type="checkbox" id="disp_conflicts" name="disp_conflicts" class="radio" onclick="$('change_display').submit()" <?php
+        <input type="checkbox" id="disp_conflicts" name="disp_conflicts" class="radio" onclick="document.getElementById('change_display').submit()" <?php
             if (!empty($_SESSION['scheduled_recordings']['disp_conflicts'])) echo ' CHECKED' ?>>
         <?php echo t('Conflicts') ?></label>
         </td>
@@ -88,7 +88,7 @@
 <tr>
     <td colspan="5">
 <?php if (isset($Groups) && is_countable($Groups) && count($Groups) > 1) { ?>
-    <select name="disp_recgroup" onchange="$('change_display').submit()">
+    <select name="disp_recgroup" onchange="document.getElementById('change_display').submit()">
         <option id="All groups" value=""><?php echo t('All groups') ?></option><?php
         foreach($Groups as $recgroup => $count) {
             echo '<option id="Group '.htmlspecialchars($recgroup).'" value="'.htmlspecialchars($recgroup).'"';
@@ -103,7 +103,7 @@
 <?php
     }
 ?>
-    <select name="disp_title" onchange="$('change_display').submit()">
+    <select name="disp_title" onchange="document.getElementById('change_display').submit()">
         <option id="All titles" value="">All titles</option>
 <?php
     if (isset($Program_Titles) && is_array($Program_Titles)) {

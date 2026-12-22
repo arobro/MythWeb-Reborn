@@ -98,24 +98,28 @@ EOF;
 <!--
 
 // Swaps visibility of the standard/power options lists
+    function show_options(id, show) {
+        var e = document.getElementById(id);
+        e.style.display = show ? '' : 'none';
+        if (show)
+            e.classList.remove('hidden');
+    }
+
     function toggle_options() {
-        if ($('searchtype_power').checked) {
-            $('standard_options').hide();
-            $('power_options').show();
-        }
-        else {
-            $('power_options').hide();
-            $('standard_options').show();
-        }
+        var checked = function (id) { return document.getElementById(id).checked; };
+        var power   = checked('searchtype_power');
+        show_options('standard_options', !power);
+        show_options('power_options',    power);
     // Get the search type
-        if ($('searchtype_title').checked)
-            $('search_type').innerHTML = '<?php echo str_replace("'", "\\'", t('$1 Search', t('Title'))) ?>';
-        else if ($('searchtype_keyword').checked)
-            $('search_type').innerHTML = '<?php echo str_replace("'", "\\'", t('$1 Search', t('Keyword'))) ?>';
-        else if ($('searchtype_people').checked)
-            $('search_type').innerHTML = '<?php echo str_replace("'", "\\'", t('$1 Search', t('People'))) ?>';
-        else if ($('searchtype_power').checked)
-            $('search_type').innerHTML = '<?php echo str_replace("'", "\\'", t('$1 Search', t('Power'))) ?>';
+        var label = document.getElementById('search_type');
+        if (checked('searchtype_title'))
+            label.innerHTML = '<?php echo str_replace("'", "\\'", t('$1 Search', t('Title'))) ?>';
+        else if (checked('searchtype_keyword'))
+            label.innerHTML = '<?php echo str_replace("'", "\\'", t('$1 Search', t('Keyword'))) ?>';
+        else if (checked('searchtype_people'))
+            label.innerHTML = '<?php echo str_replace("'", "\\'", t('$1 Search', t('People'))) ?>';
+        else if (power)
+            label.innerHTML = '<?php echo str_replace("'", "\\'", t('$1 Search', t('Power'))) ?>';
     }
 // -->
 </script>

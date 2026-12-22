@@ -77,7 +77,7 @@
         echo <<<EOF
 <script type="text/javascript">
 <!--
-Event.observe(window, 'load', display_errors);
+window.addEventListener('load', display_errors);
 function display_errors() { alert("$js_errstr"); };
 // -->
 </script>

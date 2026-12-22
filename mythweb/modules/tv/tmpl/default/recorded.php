@@ -44,7 +44,7 @@
 <tr>
 <?php if (is_countable($Groups) && count($Groups) > 1) { ?>
     <td class="x-group"><?php echo t('Show group') ?>:</td>
-    <td><select name="recgroup" onchange="$('change_title').submit()">
+    <td><select name="recgroup" onchange="document.getElementById('change_title').submit()">
         <option value=""><?php echo t('All groups') ?></option><?php
         if (is_array($Groups)) {
             foreach($Groups as $recgroup => $count) {
@@ -62,7 +62,7 @@
     }
 ?>
     <td class="x-recordings"><?php echo t('Show recordings') ?>:</td>
-    <td><select name="title" onchange="$('change_title').submit()">
+    <td><select name="title" onchange="document.getElementById('change_title').submit()">
         <option id="All recordings" value=""><?php echo t('All recordings') ?></option>
 <?php
         if (is_array($Program_Titles)) {
@@ -338,28 +338,46 @@ EOM;
 // Set the autoexpire flag
     function set_autoexpire(id) {
         var file = files[id];
-        var r = new Ajax.Request('<?php echo root_url ?>tv/detail/' + file.chanid + '/' + file.starttime,
-                                 {
-                                    parameters: 'toggle_autoexpire='+(1 - file.autoexpire),
-                                  asynchronous: false
-                                 });
-        if (r.transport.responseText == 'success') {
-        // Update to the new value
-            file.autoexpire = 1 - file.autoexpire;
-        // Fix the images
-            $('autoexpire_'+id).src = '<?php echo skin_url, '/img/flags/' ?>'
-                                      + (file.autoexpire
-                                         ? ''
-                                         : 'no_')
-                                      + 'autoexpire.png';
-            if (file.autoexpire)
-                $('autoexpire_'+id).title = '<?php echo addslashes(t('Click to disable Auto Expire')) ?>';
-            else
-                $('autoexpire_'+id).title = '<?php echo addslashes(t('Click to enable Auto Expire')) ?>';
-        }
-        else if (r.transport.responseText) {
-            alert('Error: '+r.transport.responseText);
-        }
+        fetch('<?php echo root_url ?>tv/detail/' + file.chanid + '/' + file.starttime, {
+            method:  'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body:    'toggle_autoexpire=' + (1 - file.autoexpire)
+        })
+        .then(function (res) { return res.text(); })
+        .then(function (text) {
+            if (text == 'success') {
+            // Update to the new value
+                file.autoexpire = 1 - file.autoexpire;
+            // Fix the images
+                var img = document.getElementById('autoexpire_' + id);
+                img.src = '<?php echo skin_url, '/img/flags/' ?>'
+                          + (file.autoexpire
+                             ? ''
+                             : 'no_')
+                          + 'autoexpire.png';
+                if (file.autoexpire)
+                    img.title = '<?php echo addslashes(t('Click to disable Auto Expire')) ?>';
+                else
+                    img.title = '<?php echo addslashes(t('Click to enable Auto Expire')) ?>';
+            }
+            else if (text) {
+                alert('Error: ' + text);
+            }
+        })
+        .catch(function (err) { alert('Error: ' + err.message); });
+    }
+
+    function hide_element(id) {
+        var e = document.getElementById(id);
+        if (e)
+            e.style.display = 'none';
+        return e;
+    }
+
+    function set_text(id, text) {
+        var e = document.getElementById(id);
+        if (e)
+            e.textContent = text;
     }
 
     function confirm_delete(id, forget_old) {
@@ -377,33 +395,32 @@ EOM;
                                  );
             else {
                 ajax_add_request();
-                new Ajax.Request('<?php echo root_url; ?>tv/recorded',
-                                 {
-                                    method: 'post',
-                                    onSuccess: http_success,
-                                    onFailue: http_failure,
-                                    parameters: { ajax:       'yes',
-                                                  'delete':   'yes',
-                                                  chanid:     file.chanid,
-                                                  starttime:  file.starttime,
-                                                  forget_old: (forget_old ? 'yes' : ''),
-                                                  id:         id,
-                                                  file:       Object.toJSON(file)
-                                                }
-                                });
+                fetch('<?php echo root_url; ?>tv/recorded', {
+                    method:  'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body:    new URLSearchParams({ ajax:       'yes',
+                                                   'delete':   'yes',
+                                                   chanid:     file.chanid,
+                                                   starttime:  file.starttime,
+                                                   forget_old: (forget_old ? 'yes' : ''),
+                                                   id:         id
+                                                 }).toString()
+                })
+                .then(function (res) {
+                    if (!res.ok)
+                        throw new Error(res.status + ' ' + res.statusText);
+                    return res.json();
+                })
+                .then(function () { delete_success(id, file); })
+                .catch(function (err) { delete_failure(file, err.message); });
             }
-        // Debug statements - uncomment to verify that the right file is being deleted. Now with firebug goodness
-            //console.log('row number ' + id + ' belonged to section ' + section + ' which now has ' + rowcount[section] + ' elements');
-            //console.log('just deleted an episode of "' + title + '" which now has ' + episode_count + ' episodes left');
         }
     }
 
-    function http_success(result) {
-        var id   = result.responseJSON['id'];
-        var file = result.responseJSON['file'].evalJSON();
+    function delete_success(id, file) {
     // Hide the row from view
-        $('inforow_' + id).toggle();
-        $('statusrow_' + id).toggle();
+        hide_element('inforow_' + id);
+        hide_element('statusrow_' + id);
     // decrement the number of rows in a section
         var section   = rowsection[id];
         rowcount[section]--;
@@ -412,7 +429,7 @@ EOM;
         var episode_count = titles[file.title]
     // If we just hid the only row in a section, then hide the section break above it as well
         if (rowcount[section] == 0) {
-            $('breakrow_' + section).toggle();
+            hide_element('breakrow_' + section);
         }
 // UGLY! but works well enough...
     <?php if (is_countable($Groups) && count($Groups) > 1) { ?>
@@ -423,49 +440,46 @@ EOM;
             var group_count = groups[file.recgroup]
         // Change the groups dropdown menu on the fly
             if (group_count == 0) {
-                $('Group ' + file.recgroup).toggle();
+                hide_element('Group ' + file.recgroup);
             }
             else {
                 var group_text;
                 group_text = (group_count > 1) ? ' (' + group_count + ' episodes)' : '';
-                $('Group ' + file.recgroup).textContent = file.recgroup + group_text;
+                set_text('Group ' + file.recgroup, file.recgroup + group_text);
             }
         }
     <?php } ?>
     // Change the recordings dropdown menu on the fly
         if (episode_count == 0) {
-            $('Title ' + file.title).toggle();
+            hide_element('Title ' + file.title);
         }
         else {
             var count_text;
             count_text = (episode_count > 1) ? ' (' + episode_count + ' episodes)' : '';
-            $('Title ' + file.title).textContent = file.title + count_text;
+            set_text('Title ' + file.title, file.title + count_text);
         }
     // Decrement the total number of shows and update the page
         programs_shown--;
         programcount--;
-        $('programcount').innerHTML = programcount;
+        set_text('programcount', programcount);
     // Decrease the total amount of time by the amount of the show
         totaltime -= file.length;
-        $('totaltime').innerHTML = nice_length(totaltime, <?php
-                                                         echo "'", addslashes(t('$1 hr')),   "', ",
-                                                              "'", addslashes(t('$1 hrs')),  "', ",
-                                                              "'", addslashes(t('$1 min')),  "', ",
-                                                              "'", addslashes(t('$1 mins')), "'";
-                                                         ?>);
+        set_text('totaltime', nice_length(totaltime, <?php
+                                                   echo "'", addslashes(t('$1 hr')),   "', ",
+                                                        "'", addslashes(t('$1 hrs')),  "', ",
+                                                        "'", addslashes(t('$1 min')),  "', ",
+                                                        "'", addslashes(t('$1 mins')), "'";
+                                                   ?>));
     // Decrease the disk usage indicator by the amount of the show
         diskused -= file.size;
-        $('diskused').innerHTML = nice_filesize(diskused);
+        set_text('diskused', nice_filesize(diskused));
     // Adjust the freespace shown
-        $('diskfree').innerHTML = nice_filesize(<?php echo disk_size; ?> - diskused);
-        // Eventually, we should perform the removal-from-the-list here instead
-        // of in confirm_delete()
+        set_text('diskfree', nice_filesize(<?php echo disk_size; ?> - diskused));
         ajax_remove_request();
     }
 
-    function http_failure(err, errstr) {
-        var file = result.responseJSON['file'].evalJSON();
-        alert("Can't delete "+file.title+': '+file.subtitle+".\nHTTP Error:  " + errstr + ' (' + err + ')');
+    function delete_failure(file, errstr) {
+        alert("Can't delete " + file.title + ': ' + file.subtitle + ".\nHTTP Error:  " + errstr);
         ajax_remove_request();
     }
 

@@ -5,6 +5,18 @@
  *
 /**/
 
+// Look up an element by id, or pass an element straight through
+    function get_element(e) {
+        return (typeof e === 'string') ? document.getElementById(e) : e;
+    }
+
+// Show or hide an element
+    function toggle_element(e) {
+        e = get_element(e);
+        if (e)
+            e.style.display = (e.style.display === 'none') ? '' : 'none';
+    }
+
 // For some reason, calling "value" from within onclick doesn't work
 // Seems to be a name conflict somewhere, but I can't find it.
     function set_field(id, val) {
@@ -13,7 +25,7 @@
 
 // Pass in value to change, otherwise it returns the value of the "e" element
     function value(e, new_value) {
-        e = $(e);
+        e = get_element(e);
         if (!e)
             return '';
     // A <select>
@@ -32,10 +44,10 @@
     }
 
 // Overwrite the href attribute of all <a> tags with a js_href attribute
-    Event.observe(window, 'load', add_js_attributes);
+    window.addEventListener('load', add_js_attributes);
     function add_js_attributes() {
     // Get all links in this form
-        var links = $$('a');
+        var links = document.getElementsByTagName('a');
         for (var i=0; i<links.length; i++) {
         // js_href
             var js_href = links[i].getAttribute('js_href');
@@ -58,11 +70,11 @@
 
 // Functions to swap on/off states of images
     function on(which) {
-        var img = $(which);
+        var img = get_element(which);
         img.src=img_on[which].src;
     }
     function off(which) {
-        var img = $(which);
+        var img = get_element(which);
         img.src=img_off[which].src;
     }
 
@@ -72,7 +84,7 @@
         if (confirm_str && !confirm(confirm_str))
             return;
     // Find the form we want to submit
-        form = $(form ? form : 'form');
+        form = get_element(form ? form : 'form');
         if (!form)
             form = document.form ? document.form : document.forms[0];
     // Create a new variable?
@@ -89,7 +101,7 @@
 
 // Check/uncheck a checkbox
     function toggle_checkbox(id, check) {
-        var e = $(id);
+        var e = get_element(id);
         if (check)
             e.checked = true;
         else if (check != null)
@@ -101,10 +113,10 @@
 // Change the help text
     function help_text(text) {
     // Set the text
-        $('help_text').innerHTML = text;
+        get_element('help_text').innerHTML = text;
     // Toggle the regions
-        $('help_text_default').toggle();
-        $('help_text').toggle();
+        toggle_element('help_text_default');
+        toggle_element('help_text');
     }
 
 
@@ -157,13 +169,22 @@
 
     function ajax_add_request() {
         pending_ajax_requests += 1;
-        $('ajax_num_requests').innerHTML = pending_ajax_requests;
-        $('ajax_working').removeClassName('hidden');
+        set_ajax_count();
+        var working = get_element('ajax_working');
+        if (working)
+            working.classList.remove('hidden');
     }
 
     function ajax_remove_request() {
         pending_ajax_requests -= 1;
-        $('ajax_num_requests').innerHTML = pending_ajax_requests;
-        if (pending_ajax_requests == 0)
-            $('ajax_working').addClassName('hidden');
+        set_ajax_count();
+        var working = get_element('ajax_working');
+        if (working && pending_ajax_requests == 0)
+            working.classList.add('hidden');
+    }
+
+    function set_ajax_count() {
+        var count = get_element('ajax_num_requests');
+        if (count)
+            count.textContent = pending_ajax_requests;
     }

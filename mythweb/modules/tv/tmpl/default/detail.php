@@ -41,28 +41,33 @@
 
 // Set the autoexpire flag
     function set_autoexpire() {
-        var r = new Ajax.Request('<?php echo root_url ?>tv/detail/<?php echo $program->chanid, '/', $program->recstartts ?>',
-                                 {
-                                    parameters: 'toggle_autoexpire='+(1 - autoexpire),
-                                  asynchronous: false
-                                 });
-        if (r.transport.responseText == 'success') {
-        // Update to the new value
-            autoexpire = 1 - autoexpire;
-        // Fix the images
-            $('autoexpire').src = '<?php echo skin_url, '/img/flags/' ?>'
-                                  + (autoexpire
-                                     ? ''
-                                     : 'no_')
-                                  + 'autoexpire.png';
-            if (autoexpire)
-                $('autoexpire').title = '<?php echo addslashes(t('Click to disable Auto Expire')) ?>';
-            else
-                $('autoexpire').title = '<?php echo addslashes(t('Click to enable Auto Expire')) ?>';
-        }
-        else if (r.transport.responseText) {
-            alert('Error: '+r.transport.responseText);
-        }
+        fetch('<?php echo root_url ?>tv/detail/<?php echo $program->chanid, '/', $program->recstartts ?>', {
+            method:  'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body:    'toggle_autoexpire=' + (1 - autoexpire)
+        })
+        .then(function (res) { return res.text(); })
+        .then(function (text) {
+            if (text == 'success') {
+            // Update to the new value
+                autoexpire = 1 - autoexpire;
+            // Fix the images
+                var img = document.getElementById('autoexpire');
+                img.src = '<?php echo skin_url, '/img/flags/' ?>'
+                          + (autoexpire
+                             ? ''
+                             : 'no_')
+                          + 'autoexpire.png';
+                if (autoexpire)
+                    img.title = '<?php echo addslashes(t('Click to disable Auto Expire')) ?>';
+                else
+                    img.title = '<?php echo addslashes(t('Click to enable Auto Expire')) ?>';
+            }
+            else if (text) {
+                alert('Error: ' + text);
+            }
+        })
+        .catch(function (err) { alert('Error: ' + err.message); });
     }
 
     function confirm_delete(forget_old) {
@@ -98,48 +103,46 @@
     // Tries to find metadata for the current item
     // If found adds a "Home Page" link to the page
     function detailLookupMetadata() {
-        new Ajax.Request('<?php echo root_url ?>tv/lookup_metadata',
-                         {
-                            parameters: {
+        var params = new URLSearchParams({
                                               'title'        : <?php echo json_encode((string)$schedule->title, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
                                               'subtitle'     : <?php echo json_encode((string)$schedule->subtitle, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
                                               'inetref'      : <?php echo json_encode((string)($program ? $program->inetref : $schedule->inetref), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
                                               'season'       : <?php echo json_encode((string)($program ? $program->season : $schedule->season), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
                                               'episode'      : <?php echo json_encode((string)($program ? $program->episode : $schedule->episode), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
                                               'allowgeneric' : "true"
-                                        },
-                            asynchronous: true,
-                            method: 'get',
-                            onSuccess: detailOnMetadata,
-                            onFailure: detailOnMetadataFailure
-                         }
-                        );
-
+                                        });
+        fetch('<?php echo root_url ?>tv/lookup_metadata?' + params.toString())
+            .then(function (res) { return res.ok ? res.json() : null; })
+            .then(function (data) {
+                var list = data && data.VideoLookupList;
+                if (list && list.VideoLookups)
+                    updateHomePage(list.VideoLookups[0] || {});
+            })
+        // silently fail (no need to disrupt the page)
+            .catch(function () {});
     }
 
-    // if metadata is found inserts a home page then update the links
-    function detailOnMetadata(transport) {
-        var list = transport.responseJSON.VideoLookupList;
-
-        updateHomePage(list.VideoLookups[0] || {});
-
-    }
-
-    // silently fail (no need to disrupt the page)
-    function detailOnMetadataFailure(transport) {
+    function makeLink(attrs, text) {
+        var a = document.createElement('a');
+        for (var key in attrs)
+            a.setAttribute(key, attrs[key]);
+        a.textContent = text;
+        return a;
     }
 
     function updateHomePage(item) {
-         var homePage = $("home-page");
-         var homeButton = $("metadata-home-page-link");
-         var traktPage = $("trakt-page");
+         var homePage = document.getElementById("home-page");
+         var homeButton = document.getElementById("metadata-home-page-link");
+         var traktPage = document.getElementById("trakt-page");
+         var linksRow = document.querySelector(".x-links");
+         var linksCell = linksRow ? linksRow.children[1] : null;
 
          // if this item doesn't have a home page link then
          // remove the existing link or ignore
          if (!item.HomePage || !/^https?:\/\//i.test(item.HomePage)) {
-             homePage && Element.remove(homePage);
-             homeButton && Element.remove(homeButton);
-             traktPage && Element.remove(traktPage);
+             homePage && homePage.remove();
+             homeButton && homeButton.remove();
+             traktPage && traktPage.remove();
              return;
          }
          var idMatch = item.HomePage.match(/.*&id=(\d+)/);
@@ -149,36 +152,25 @@
          // update the link or create it if this item does have a trakt page
          if (traktPage) {
               traktPage.href = traktHREF;
-         } else {
-              $($$(".x-links")[0].children[1]).insert({top:
-                  new Element("a",
-                      {href: traktHREF,
-                       target: "mythtwebtrakt", id: "trakt-page"}).
-                      update(String(item.Title || '').escapeHTML() + " " + "<?php echo t("Trakt.tv Home Page") ?>")});
+         } else if (linksCell) {
+              linksCell.prepend(makeLink({href: traktHREF, target: "mythtwebtrakt", id: "trakt-page"},
+                                         String(item.Title || '') + " " + "<?php echo t("Trakt.tv Home Page") ?>"));
          }
 
          // update the link or create it if this item does have a home page
          if (homePage) {
               homePage.href = item.HomePage;
-         } else {
-              $($$(".x-links")[0].children[1]).insert({top:
-                  new Element("a",
-                      {href: item.HomePage,
-                       target: "_new", id: "home-page"}).
-                      update(String(item.Title || '').escapeHTML() + " " + "<?php echo t("Metadata Home Page") ?>")});
+         } else if (linksCell) {
+              linksCell.prepend(makeLink({href: item.HomePage, target: "_new", id: "home-page"},
+                                         String(item.Title || '') + " " + "<?php echo t("Metadata Home Page") ?>"));
          }
 
          if (homeButton) {
               homeButton.href = item.HomePage;
          }  else {
-              var mhp = $("metadata-home-page");
-              mhp && mhp.insert(
-                         new Element("a",
-                              {id: "metadata-home-page-link",
-                               href: item.HomePage,
-                               target: "_new"}).
-                              update("<?php echo t("Metadata Home Page")?>")
-                          );
+              var mhp = document.getElementById("metadata-home-page");
+              mhp && mhp.appendChild(makeLink({id: "metadata-home-page-link", href: item.HomePage, target: "_new"},
+                                              "<?php echo t("Metadata Home Page")?>"));
          }
 
 
@@ -468,15 +460,15 @@
                          echo '/'.urlencode($_GET['chanid'] ?? '').'/'.urlencode($_GET['starttime'] ?? '') ?>" method="post">
             <input type="hidden" name="change_display" value="1">
 
-                <label for="CurrentRecording"><input type="checkbox" id="CurrentRecording" name="CurrentRecording" onclick="$('change_display').submit()" <?php if (!empty($_SESSION['recording_details']['show_CurrentRecording'])) echo "CHECKED"; ?>> <?php echo t('Current Recording'); ?></label><br>
+                <label for="CurrentRecording"><input type="checkbox" id="CurrentRecording" name="CurrentRecording" onclick="document.getElementById('change_display').submit()" <?php if (!empty($_SESSION['recording_details']['show_CurrentRecording'])) echo "CHECKED"; ?>> <?php echo t('Current Recording'); ?></label><br>
 
-                <label for="EarlierShowing"><input type="checkbox" id="EarlierShowing" name="EarlierShowing" onclick="$('change_display').submit()" <?php if (!empty($_SESSION['recording_details']['show_EarlierShowing'])) echo "CHECKED"; ?>> <?php echo t('Earlier Showing'); ?></label><br>
+                <label for="EarlierShowing"><input type="checkbox" id="EarlierShowing" name="EarlierShowing" onclick="document.getElementById('change_display').submit()" <?php if (!empty($_SESSION['recording_details']['show_EarlierShowing'])) echo "CHECKED"; ?>> <?php echo t('Earlier Showing'); ?></label><br>
 
-                <label for="PreviousRecording"><input type="checkbox" id="PreviousRecording" name="PreviousRecording" onclick="$('change_display').submit()" <?php if (!empty($_SESSION['recording_details']['show_PreviousRecording'])) echo "CHECKED"; ?>> <?php echo t('Previous Recording'); ?></label><br>
+                <label for="PreviousRecording"><input type="checkbox" id="PreviousRecording" name="PreviousRecording" onclick="document.getElementById('change_display').submit()" <?php if (!empty($_SESSION['recording_details']['show_PreviousRecording'])) echo "CHECKED"; ?>> <?php echo t('Previous Recording'); ?></label><br>
 
-                <label for="WillRecord"><input type="checkbox" id="WillRecord" name="WillRecord" onclick="$('change_display').submit()" <?php if (!empty($_SESSION['recording_details']['show_WillRecord'])) echo "CHECKED"; ?>> <?php echo t('Will Record'); ?></label><br>
+                <label for="WillRecord"><input type="checkbox" id="WillRecord" name="WillRecord" onclick="document.getElementById('change_display').submit()" <?php if (!empty($_SESSION['recording_details']['show_WillRecord'])) echo "CHECKED"; ?>> <?php echo t('Will Record'); ?></label><br>
 
-                <label for="Conflict"><input type="checkbox" id="Conflict" name="Conflict" onclick="$('change_display').submit()" <?php if (!empty($_SESSION['recording_details']['show_Conflict'])) echo "CHECKED"; ?>> <?php echo t('Conflicts'); ?></label><br>
+                <label for="Conflict"><input type="checkbox" id="Conflict" name="Conflict" onclick="document.getElementById('change_display').submit()" <?php if (!empty($_SESSION['recording_details']['show_Conflict'])) echo "CHECKED"; ?>> <?php echo t('Conflicts'); ?></label><br>
                 </div>
         </form>
         </th>

@@ -3,25 +3,16 @@
 
 // Toggle showing of the advanced schedule options
     function toggle_advanced(show) {
-        if (show) {
-            $('schedule_advanced').style.display     = 'block';
-            $('schedule_advanced_off').style.display = 'none';
-            $('show_advanced').style.display         = 'none';
-            $('hide_advanced').style.display         = 'inline';
-        }
-        else {
-            $('schedule_advanced').style.display     = 'none';
-            $('schedule_advanced_off').style.display = 'block';
-            $('show_advanced').style.display         = 'inline';
-            $('hide_advanced').style.display         = 'none';
-        }
+        document.getElementById('schedule_advanced').style.display     = show ? 'block'  : 'none';
+        document.getElementById('schedule_advanced_off').style.display = show ? 'none'   : 'block';
+        document.getElementById('show_advanced').style.display         = show ? 'none'   : 'inline';
+        document.getElementById('hide_advanced').style.display         = show ? 'inline' : 'none';
     // Toggle the session setting, too.
-        new Ajax.Request('<?php echo root_url ?>tv/detail?=',
-                         {
-                            parameters: 'show_advanced_schedule='+(show ? 1 : '0'),
-                          asynchronous: true
-                         }
-                        );
+        fetch('<?php echo root_url ?>tv/detail?=', {
+            method:  'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body:    'show_advanced_schedule=' + (show ? 1 : '0')
+        }).catch(function () {});
     }
 
     // Tries to populate the inetref, season and episode fields
@@ -31,35 +22,35 @@
     function lookupMetadata(success, failure) {
         ajax_add_request();
 
-        new Ajax.Request('<?php echo root_url ?>tv/lookup_metadata',
-                         {
-                            parameters: {
-                                              'title'        : <?php echo json_encode((string)$schedule->title, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
-                                              'subtitle'     : <?php echo json_encode((string)$schedule->subtitle, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
-                                              'inetref'      : $("inetref").value,
-                                              'season'       : $("season").value,
-                                              'episode'      : $("episode").value,
-                                              'allowgeneric' : "true"
-                                        },
-                            asynchronous: true,
-                            method: 'get',
-                            onSuccess: success,
-                            onFailure: failure
-                         }
-                        );
+        var params = new URLSearchParams({
+            'title'        : <?php echo json_encode((string)$schedule->title, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
+            'subtitle'     : <?php echo json_encode((string)$schedule->subtitle, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
+            'inetref'      : document.getElementById("inetref").value,
+            'season'       : document.getElementById("season").value,
+            'episode'      : document.getElementById("episode").value,
+            'allowgeneric' : "true"
+        });
+        fetch('<?php echo root_url ?>tv/lookup_metadata?' + params.toString())
+            .then(function (res) {
+                if (!res.ok)
+                    throw new Error(res.status);
+                return res.json().catch(function () { return null; });
+            })
+            .then(success, failure);
     }
 
     // callback for when metadata is returned for this show
-    function onMetadata(transport) {
+    function onMetadata(data) {
         ajax_remove_request();
 
         // make sure we got valid date
-        if (!transport || !transport.responseJSON || !transport.responseJSON.VideoLookupList) {
+        if (!data || !data.VideoLookupList) {
            messageDialog("<?php echo t("Metadata Lookup Error")?>",
                          "<?php echo t("Server returned invalid data when attempting to retrieve metadata.")?>");
+           return;
         }
 
-        var list = transport.responseJSON.VideoLookupList;
+        var list = data.VideoLookupList;
 
         // display an error if there's no data
         if (list.Count == 0) {
@@ -94,17 +85,23 @@
         return null;
     }
 
+    // the details page adds "home page" links; other pages have no such links
+    function setHomePage(item) {
+        if (typeof updateHomePage === "function")
+            updateHomePage(item);
+    }
+
     // updates the inetref, season & episode values on the page
     // optionally creates or updates a "metdata home page" link
     // in the "More" section of the page
     function updateMetadata(item) {
-         $("inetref").value = item.Inetref;
-         $("season").value = item.Season;
-         $("episode").value = item.Episode;
+         document.getElementById("inetref").value = item.Inetref;
+         document.getElementById("season").value = item.Season;
+         document.getElementById("episode").value = item.Episode;
 
          // if the item has a real HomePage then update it
          if (!!item.HomePage) {
-             updateHomePage(item);
+             setHomePage(item);
 
          // otherwise do a lookup again
          } else {
@@ -113,27 +110,27 @@
 
     }
 
-    function onHomePage(transport) {
+    function onHomePage(data) {
         ajax_remove_request();
 
         var fakeItem = {HomePage: ""};
 
         // make sure we got valid data; if not ignore
-        if (!transport || !transport.responseJSON || !transport.responseJSON.VideoLookupList) {
-            updateHomePage(fakeItem);
+        if (!data || !data.VideoLookupList) {
+            setHomePage(fakeItem);
             return;
         }
 
-        var list = transport.responseJSON.VideoLookupList;
+        var list = data.VideoLookupList;
 
         // ignore if there's no data
         if (list.Count == 0) {
-            updateHomePage(fakeItem);
+            setHomePage(fakeItem);
             return;
 
         // populate the data immediately if there is one result
         } else  if (list.Count == 1) {
-           updateHomePage(list.VideoLookups[0]);
+           setHomePage(list.VideoLookups[0]);
 
         // if we can pick the right item from the list then use it
         // otherwise display a dialog for the user to choose which result
@@ -149,11 +146,20 @@
 
     }
 
+    function newElement(tag, className, text) {
+        var e = document.createElement(tag);
+        if (className)
+            e.className = className;
+        if (text != null)
+            e.textContent = text;
+        return e;
+    }
+
     // displays a dialog with an image and title of each possible show
     // if the user clicks on one of them then populates the metadata in the page
     function multipleResultDialog(list) {
-        var container = $('multiple-metadata-container');
-        container.update(generateResults(list));
+        var container = document.getElementById('multiple-metadata-container');
+        container.replaceChildren(generateResults(list));
 
         var dialog = document.getElementById('multiple-results-dialog');
         if (typeof dialog.showModal === "function") {
@@ -163,10 +169,10 @@
 
     // returns a div with a list of all of the items neatly formatted
     function generateResults(list) {
-        var div = new Element("div", {"class": "metadata-list"});
+        var div = newElement("div", "metadata-list");
 
         for (var i=0; i < list.VideoLookups.length; i++) {
-            div.insert(generateResultsItem(list.VideoLookups[i]));
+            div.appendChild(generateResultsItem(list.VideoLookups[i]));
         }
 
        return div;
@@ -175,33 +181,27 @@
     // returns a div for a single result
     // includes hover and click event handlers
     function generateResultsItem(item) {
-        var div = new Element("div", {"class": "metadata-item"});
-        Event.observe(div, "mouseover", function(e) { this.addClassName("hover");});
-        Event.observe(div, "mouseout", function(e) { this.removeClassName("hover");});
-        Event.observe(div, "click", function(e) {
+        var div = newElement("div", "metadata-item");
+        div.addEventListener("mouseover", function() { this.classList.add("hover"); });
+        div.addEventListener("mouseout", function() { this.classList.remove("hover"); });
+        div.addEventListener("click", function() {
             updateMetadata(item);
             var dialog = document.getElementById('multiple-results-dialog');
             if (dialog && typeof dialog.close === "function") {
                 dialog.close();
             }
         });
-        var img = generateItemImg(item);
-        div.insert(img);
-        var title = new Element("div", {"class": "title"});
+        div.appendChild(generateItemImg(item));
         var titleString = String(item.Title || '');
         if (item.Year && item.Year > 0) {
             var suffix = " (" + item.Year + ")";
             titleString = titleString.endsWith(suffix) ? titleString : titleString + suffix;
         }
+        div.appendChild(newElement("div", "title", titleString));
 
-        title.update(titleString.escapeHTML());
-        div.insert(title);
-
-        var desc = new Element("div", {"class": "description"});
         var descText = String(item.Description || '');
         var descString = descText.length > 450 ? descText.substring(0, 450) + "..." : descText;
-        desc.update(descString.escapeHTML());
-        div.insert(desc);
+        div.appendChild(newElement("div", "description", descString));
 
         return div;
     }
@@ -211,27 +211,29 @@
     function generateItemImg(item) {
         if (item.Artwork && item.Artwork.length) {
              var art = item.Artwork[0];
-             var thumbUrl = art.Thumbnail;
+             var thumbUrl = String(art.Thumbnail || '');
 
              // hack to allow proxying of ttvdb.com images since they don't allow hot linking
              if (<?php echo ($_SERVER['HTTPS'] ?? '') == 'on' ? "false" : "true"?> &&  thumbUrl.startsWith("http://www.thetvdb.com")) {
-                 thumbUrl = "<?php echo root_url ?>tv/ttvdb_proxy?url=" + thumbUrl.substring(22);
+                 thumbUrl = "<?php echo root_url ?>tv/ttvdb_proxy?url=" + encodeURIComponent(thumbUrl.substring(22));
              }
 
-             return new Element("img", {src: thumbUrl, "class": art.Type});
+             var img = newElement("img", art.Type);
+             img.src = thumbUrl;
+             return img;
         }
-        return new Element("div", {"class": "no-art"});
+        return newElement("div", "no-art");
     }
 
     // callback for failure contacting the server
-    function onMetadataFailure(response) {
+    function onMetadataFailure() {
         ajax_remove_request();
         messageDialog("<?php echo t("Metadata Lookup Error")?>", "<?php echo t("Error contacting server to retrieve metadata.")?>");
     }
 
     // displays a dialog with a message in it and an OK button
     function messageDialog(title, msg) {
-        $("metadata-message").update(msg);
+        document.getElementById("metadata-message").textContent = msg;
         var dialog = document.getElementById('message-dialog');
         if (typeof dialog.showModal === "function") {
             dialog.showModal();

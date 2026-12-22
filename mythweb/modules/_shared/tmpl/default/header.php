@@ -74,19 +74,9 @@ EOF;
         foreach ($headers as $header)
             if (strpos($header, 'text/css') !== false)
                 echo $header."\n";
-
-    if (setting('mythweb_use_cdn', null))
-    {
-	    print "<script src=\"https://ajax.googleapis.com/ajax/libs/prototype/1.7.3.0/prototype.js\"></script>";
-    }
-    else
-    {
-        print "<script type=\"text/javascript\" src=\"js/ajax/libs/prototype/1.7.3.0/prototype.js\"></script>";
-    }
 ?>
 
     <script type="text/javascript" src="js/utils.js"></script>
-    <script type="text/javascript" src="js/AC_OETags.js"></script>
     <script type="text/javascript" src="js/table_sort.js"></script>
     <script src="<?php echo root_url ?>js/tooltip.js"></script>
 

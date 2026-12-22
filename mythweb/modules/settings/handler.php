@@ -74,7 +74,7 @@
         global $Settings_Hosts;
         if (is_array($Settings_Hosts)) {
             $s = '<form id="host_form" name="host_form" action="'.form_action.'" method="post">'
-                .'<select name="settings_host" onchange="$(\'host_form\').submit()">';
+                .'<select name="settings_host" onchange="document.getElementById(\'host_form\').submit()">';
             foreach ($Settings_Hosts as $host => $name) {
                 $s .= '<option value="'.html_entities($host).'"';
                 if (isset($_SESSION['settings']['host']) && $host == $_SESSION['settings']['host'])

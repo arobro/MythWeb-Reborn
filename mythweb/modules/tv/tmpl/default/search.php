@@ -38,7 +38,7 @@
     }
 
     function set_search(type) {
-        $('type_' + type).checked = true;
+        document.getElementById('type_' + type).checked = true;
     }
 
 // -->

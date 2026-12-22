@@ -27,13 +27,15 @@
         if (visible_module == module)
             return;
     // Change the outline on the list item
-        $('module_'+ visible_module).removeClassName('selected');
-        $('module_'+ module).addClassName('selected');
+        document.getElementById('module_' + visible_module).classList.remove('selected');
+        document.getElementById('module_' + module).classList.add('selected');
     // Show and hide the appropriate info boxes
-        $('info_' + visible_module).hide();
-        $('info_' + visible_module).addClassName('hidden');
-        $('info_' + module).show();
-        $('info_' + module).removeClassName('hidden');
+        var old_info = document.getElementById('info_' + visible_module);
+        var new_info = document.getElementById('info_' + module);
+        old_info.style.display = 'none';
+        old_info.classList.add('hidden');
+        new_info.style.display = '';
+        new_info.classList.remove('hidden');
     // Keep track of what's visible now
         visible_module = module;
     }
