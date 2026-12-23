@@ -373,6 +373,10 @@ tr.new-date-group td {
         height: auto;
     }
 
+    #x-info .x-links td a {
+        padding: 7px 7px !important;
+    }
+
     #x-status td a,
     #x-downloads div.x-jobs a {
         float: none !important;
