@@ -13,7 +13,8 @@
         return;
 
     $Settings['security'] = array('name'    => t('Security'),
-                                  'choices' => array('accounts' => t('Account Permissions'),
+                                  'choices' => array('accounts'  => t('Account Permissions'),
+                                                     'checklist' => 'Security Checklist',
                                                     ),
                                   'default' => 'accounts',
                                  );
