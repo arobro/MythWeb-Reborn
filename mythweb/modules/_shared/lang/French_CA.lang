@@ -500,10 +500,6 @@
     Incorporer l'authentication HTTP de base dans les URLs de flux
 "Enable"
     Activer
-"Enable Flash Video player for recordings."
-    Utiliser le lecteur Flash Vidéo pour les enregistrements
-"Enable Video Playback"
-    Permettre la lecture vidéo
 "End"
     Fin
 "End Late"
@@ -543,8 +539,6 @@
 "Extra tables used:"
     Tables supplémentaires utilisées :
 "Fast forward"
-"ffmpeg with MP3 support not detected"
-    ffmpeg avec support MP3 non détecté
 "File Size"
     Taille du fichier
 "film"
@@ -575,8 +569,6 @@
     Première diffusion de chaque épisode
 "Flag Commercials"
     Baliser les publicités
-"FLV Width"
-    Largeur FLV
 "For daily recordings, 5 weekdays if a weekday, or 7 days per week if a weekend day."
     Pour les enregistrements journaliers, 5 jours par semaine hors week-end ou 7 jours.
 "For more information on the Power Search please go to:"
@@ -675,22 +667,6 @@
     Annuler les exceptions pour que cette diffusion soit programmée normalement.
 "info: dont record"
     Ne pas enregistrer cette diffusion.
-"info: flvplayer"
-    <p>
-    La lecture de vidéo Flash est actuellement une preuve de concept et doit être
-    considerée <b>EXTRÈMEMENT</b> expérimentale, elle a donc été désactivée par
-    défaut.
-    </p>
-    <p>
-    On s'attend actuellement à ce que ffmpeg soit installé et compilé avec le
-    support mp3 et que les enregistrements soit accessibles par l'utilisateur du
-    serveur web.  Elle ne fonctionnera probablement pas avec des fichiers Nupplevideo
-    et pourrait même ne pas fonctionner (ou même pire).
-    </p>
-    <p>
-    Activez cette fonctionnalité à vos propres risques et ne vous attendez pas à
-    une aide officielle jusqu'à ce qu'elle ait quittée la phase expérimentale.
-    </p>
 "info: hidden advanced schedule"
     Les options avancées de programmation sont actuellement cachées.
 "info: record this"

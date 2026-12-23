@@ -467,9 +467,6 @@
     Szerkeszés
 "Embed HTTP basic auth user name/password into stream urls"
 "Enable"
-"Enable Flash Video player for recordings."
-"Enable Video Playback"
-    Videolejátszás engedélyezése
 "End"
     Vége
 "End Late"
@@ -507,7 +504,6 @@
 "Extra tables used:"
     Használt további táblák:
 "Fast forward"
-"ffmpeg with MP3 support not detected"
 "File Size"
     Fájlméret
 "film"
@@ -536,7 +532,6 @@
 "First showing of each episode"
 "Flag Commercials"
     Reklámok jelölése
-"FLV Width"
 "For daily recordings, 5 weekdays if a weekday, or 7 days per week if a weekend day."
 "For more information on the Power Search please go to:"
 "Force HTTP for streams"
@@ -630,23 +625,6 @@
     Visszaállít bármely felülírási kérelmet, így azt a műsor rndesen fel lesz programozva.
 "info: dont record"
     Ne rögzítse ezt az egy műsort.
-"info: flvplayer"
-    <p>
-    A flash video lejátszás még csak kísérleti stádiumban van, 
-    és ez az amiért alapértelmezésben ki van kapcsolva.
-    </p>
-    <p>
-    Jelenlegi kisérletben az ffmpeg telepítve van és mp3 támogatással
-    van lefordítva. A felvételi fájlok elérhetőek a webszerveren
-    felhasználói ID-n keresztül. Előfordulhat, hogy a nem fog működni a
-    Nupplevideo fájlokkal és végén az egész működésképtelen lesz
-    (vagy talán még rosszabb).
-    </p>
-    <p>
-    Ezt a lehetőséget csak saját felelősségre engedélyehető, és
-    semmilyen továábi hivatalos támogatást nem  nyújtható hozzá,
-    amíg a kísérleti fázison túl nem jut.
-    </p>
 "info: hidden advanced schedule"
     A részletes felvételi beállítások jelenleg el vannak rejtve.
 "info: record this"

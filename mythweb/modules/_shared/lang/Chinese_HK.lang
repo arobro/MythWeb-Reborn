@@ -471,10 +471,6 @@
 "Embed HTTP basic auth user name/password into stream urls"
     將基本的 HTTP 用戶／密碼認證功能嵌入串流網址
 "Enable"
-"Enable Flash Video player for recordings."
-    啟用以 Flash 播放錄影影片。
-"Enable Video Playback"
-    啟用影片播放
 "End"
 "End Late"
     結束日期
@@ -512,8 +508,6 @@
 "Extra tables used:"
     使用的額外資料表:
 "Fast forward"
-"ffmpeg with MP3 support not detected"
-    偵測不到支援 MP3 的 ffmpeg
 "File Size"
     檔案大小
 "film"
@@ -544,8 +538,6 @@
     每集的首次播出
 "Flag Commercials"
     標記廣告
-"FLV Width"
-    FLV 寬度
 "For daily recordings, 5 weekdays if a weekday, or 7 days per week if a weekend day."
     對於每日錄影，若是平日的話則是星期一至五，若是週末的話則每週七天
 "For more information on the Power Search please go to:"
@@ -631,21 +623,6 @@
 "info: default recording"
     Reset any override requests so that this showing will schedule normally.
 "info: dont record"
-"info: flvplayer"
-    <p>
-    Flash 影片播放功能目前仍處於實驗階段，<b>極之</b>不穩定，
-    故此預設是關閉的。
-    </p>
-    <p>
-    此功能目前需要有 MP3 支援編譯進去的 ffmpeg，並且閣下網頁
-    伺服器的用戶識別號(userid)要能存取該等影片檔。此功能很可能
-    無法用於 Nupplevideo 檔。最後要說的是，此功能可能完全無法
-    運作，甚至可能有更糟糕的後果。
-    </p>
-    <p>
-    請自行決定是否啟用此功能；還有，在其離開實驗階段前別指望 MythTV 
-    開發團隊會提供很多支援。
-    </p>
 "info: hidden advanced schedule"
     The advanced scheduling options are currently hidden.
 "info: record this"

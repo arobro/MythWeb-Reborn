@@ -1,6 +1,6 @@
 <?php
 /**
- * Enable or Disable the included FLV player
+ * Set the size and bitrates for video playback
  *
  * @license     GPL
  *
@@ -12,42 +12,11 @@
 
 <form class="form" method="post" action="<?php echo form_action ?>">
 
-<div class="x-notice" style="width: 45em; text-align: left">
-<?php echo t('info: flvplayer') ?>
-</div>
-
-<table border="0" cellspacing="0" cellpadding="0">
+<table border="0" cellspacing="0" cellpadding="0" style="min-width: 45em">
 <tr>
-    <th><?php echo t('Enable Video Playback') ?>:</th>
-    <td><input class="radio" type="checkbox" name="flvplayer"
-         title="<?php echo t('Enable Flash Video player for recordings.') ?>"
-        <?php
-            $ffmpeg = '';
-            $path_env = getenv('PATH') ?: '';
-            foreach (preg_split('/:/', $path_env . ':/usr/local/bin:/usr/bin') as $path) {
-                if (file_exists($path . "/ffmpeg")) {
-                    $ffmpeg = $path . "/ffmpeg";
-                    break;
-                }
-                elseif (php_uname('s') == 'Darwin' && file_exists($path . "/ffmpeg.app")) {
-                    $ffmpeg = $path . "/ffmpeg.app";
-                    break;
-                }
-            }
-            $ffmpeg_output = !empty($ffmpeg) ? shell_exec("$ffmpeg -formats 2>&1") : '';
-            $has_mp3_support = !empty($ffmpeg_output) && preg_match('/E\s+mp3/', $ffmpeg_output);
-            if (!$has_mp3_support)
-                echo ' DISABLED';
-            if (setting('WebFLV_on'))
-                echo ' CHECKED';
-            echo '>';
-            if (!$has_mp3_support)
-                echo ' '.t('ffmpeg with MP3 support not detected');
-            ?></td>
-</tr><tr>
     <th valign="top"><?php echo t('Width') ?>:</th>
     <td><input type="text" name="width"
-         size="5" title="<?php echo t('FLV Width') ?>"
+         size="5" title="<?php echo t('Width') ?>"
          value="<?php echo intVal(_or(setting('WebFLV_w'), 320)) ?>" />
          <br>
          <?php echo t('(height is calculated automatically from the recording aspect ratio)') ?>

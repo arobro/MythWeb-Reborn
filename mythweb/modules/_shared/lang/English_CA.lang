@@ -267,8 +267,6 @@
 "Editing "
 "Embed HTTP basic auth user name/password into stream urls"
 "Enable"
-"Enable Flash Video player for recordings."
-"Enable Video Playback"
 "End"
 "End Late"
 "Enter"
@@ -289,7 +287,6 @@
 "Extended Check"
 "Extra tables used:"
 "Fast forward"
-"ffmpeg with MP3 support not detected"
 "File Size"
 "film"
 "Filters"
@@ -306,7 +303,6 @@
 "First showing"
 "First showing of each episode"
 "Flag Commercials"
-"FLV Width"
 "For daily recordings, 5 weekdays if a weekday, or 7 days per week if a weekend day."
 "For more information on the Power Search please go to:"
 "Force HTTP for streams"
@@ -366,22 +362,6 @@
 "info: default recording"
     Reset any override requests so that this showing will schedule normally.
 "info: dont record"
-"info: flvplayer"
-    <p>
-    Flash video playback is currently only a proof-of-concept and should be
-    considered <b>EXTREMELY</b> experimental, which is why it has been disabled by
-    default.
-    </p>
-    <p>
-    It currently expects that ffmpeg is installed and compiled with mp3
-    support, and that the recordings files are accessible to your webserver
-    userid.  It probably won't work with Nupplevideo files, and in the end,
-    it may just not work at all (or maybe even worse).
-    </p>
-    <p>
-    Enable this feature at your own risk, and don't expect too much
-    official help until it has left the experimental phase.
-    </p>
 "info: hidden advanced schedule"
     The advanced scheduling options are currently hidden.
 "info: record this"

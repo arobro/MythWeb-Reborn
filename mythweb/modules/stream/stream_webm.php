@@ -9,8 +9,7 @@
 
 // Round to the nearest even integer
 function round_even($in) {
-    $n = floor($in);
-    return ($n % 2 === 0) ? $n : ceil($in);
+    return 2 * (int)round($in / 2);
 }
 
 // Global PID variable for shutdown handlers
@@ -71,27 +70,10 @@ if (empty($ffmpeg)) {
     exit("ffmpeg executable not found on server.");
 }
 
-// 2. Load conversion settings using MythWeb's $db object
-$width    = 0;
-$vbitrate = 0;
-$abitrate = 0;
-
-if (isset($db)) {
-    // Width
-    $sh = $db->query('SELECT data FROM settings WHERE value = ? AND hostname IS NULL', 'WebFLV_w');
-    if ($row = $sh->fetch_row()) { $width = $row[0]; }
-    $sh->finish();
-
-    // Video Bitrate
-    $sh = $db->query('SELECT data FROM settings WHERE value = ? AND hostname IS NULL', 'WebFLV_vb');
-    if ($row = $sh->fetch_row()) { $vbitrate = $row[0]; }
-    $sh->finish();
-
-    // Audio Bitrate
-    $sh = $db->query('SELECT data FROM settings WHERE value = ? AND hostname IS NULL', 'WebFLV_ab');
-    if ($row = $sh->fetch_row()) { $abitrate = $row[0]; }
-    $sh->finish();
-}
+// 2. Load the settings from Settings > MythWeb > Video Playback
+$width    = round_even(max(160, _or((int)setting('WebFLV_w'), 320, true)));
+$vbitrate = _or((int)setting('WebFLV_vb'), 256, true);
+$abitrate = _or((int)setting('WebFLV_ab'), 64, true);
 
 // 3. Auto-detect height based on aspect ratio from recordedmarkup table
 $x = null;
@@ -157,12 +139,8 @@ if (isset($db) && !empty($chanid) && !empty($starttime)) {
     $x = 4; $y = 3;
 }
 
-// Calculate target resolution
-$height   = round_even($width * ($y / $x));
-$width    = ($width && $width > 1)       ? (int)$width    : 320;
-$height   = ($height && $height > 1)     ? (int)$height   : 240;
-$vbitrate = ($vbitrate && $vbitrate > 1) ? (int)$vbitrate : 256;
-$abitrate = ($abitrate && $abitrate > 1) ? (int)$abitrate : 64;
+// Keep the aspect ratio of the recording
+$height = max(2, round_even($width * ($y / $x)));
 
 // Start position in seconds, for skipping ahead
 $start = filter_var($_GET['t'] ?? 0, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 86400]]);
@@ -193,7 +171,7 @@ session_write_close();
 
 // The transcode is also saved to a cache file, because after seeking back the
 // browser asks for the rest of the stream from a byte position
-$cache = STREAM_RECORD_DIR . '/' . sha1(($_SERVER['REMOTE_ADDR'] ?? '') . "|$chanid|$starttime|$start");
+$cache = STREAM_RECORD_DIR . '/' . sha1(($_SERVER['REMOTE_ADDR'] ?? '') . "|$chanid|$starttime|$start|$width|$vbitrate|$abitrate");
 $range = preg_match('/^bytes=(\d+)-$/', $_SERVER['HTTP_RANGE'] ?? '', $m) ? (int)$m[1] : 0;
 
 if ($range > 0 && is_file("$cache.webm")) {

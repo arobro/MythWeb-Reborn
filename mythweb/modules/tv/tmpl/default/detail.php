@@ -648,7 +648,6 @@
         <div id="x-downloads">
 
             <div class="x-pixmap">
- <?php   if (setting('WebFLV_on')) { ?>
           <!--Embed HTML5 video-->
             <div id="x-video-box" class="x-stopped">
             <span class="x-video-frame">
@@ -833,10 +832,6 @@
                 show();
             })();
             </script>
-<?php   } else { ?>
-                <a href="<?php echo $program->url ?>" title="<?php echo t('Direct Download') ?>"
-                    ><img src="<?php echo $program->thumb_url($flv_w,0) ?>" style="max-width: 100%; height: auto;"></a>
-<?php   } ?>
             </div>
             <div class="x-links">
                 <a href="<?php echo video_url($program, 'asx') ?>" title="<?php echo t('ASX Stream') ?>"

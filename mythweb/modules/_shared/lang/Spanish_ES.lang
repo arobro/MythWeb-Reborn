@@ -479,10 +479,6 @@
 "Embed HTTP basic auth user name/password into stream urls"
     Insertar nombre/contraseña de la autenticación básica de usuarios HTTP en los URL de flujos
 "Enable"
-"Enable Flash Video player for recordings."
-    Activar el reproductor de vídeo Flash en las grabaciones
-"Enable Video Playback"
-    Activar la Reproducción de Vídeos
 "End"
     Finalizar
 "End Late"
@@ -522,8 +518,6 @@
 "Extra tables used:"
     Tablas adicionales usadas:
 "Fast forward"
-"ffmpeg with MP3 support not detected"
-    No se detectó ffmpeg que admita MP3
 "File Size"
     Tamaño de Archivo
 "film"
@@ -553,8 +547,6 @@
     Primera emisión de cada episodio
 "Flag Commercials"
     Marcar Anuncios
-"FLV Width"
-    Ancho de FLV
 "For daily recordings, 5 weekdays if a weekday, or 7 days per week if a weekend day."
     Para grabaciones diarias, 5 días si no es en fin de semana, o 7 días si es en fin de semana.
 "For more information on the Power Search please go to:"
@@ -648,22 +640,6 @@
     info: grabación predeterminada
 "info: dont record"
     info: no grabar
-"info: flvplayer"
-    <p>
-    La reproducción Flash es sólo una prueba de concepto y debe 
-    considerarse <b>EXTREMADAMENTE</b> experimental, por lo que está desactivada
-    por defecto.
-    </p>
-    <p>
-    Necesita que ffmpeg esté instalado y compilado para reproducir MP3,
-    y que los archivos de las grabaciones sean accesibles para el usuario que ejecuta su servidor web.
-    Probablemente no funcionará con archivos Nupplevideo o, incluso, podría no funcionar en absoluto
-    (o algo peor).
-    </p>
-    <p>
-    Active esta característica bajo su responsabilidad y no espere demasiada
-    ayuda oficial hasta que el reproductor abandone la fase experimental.
-    </p>
 "info: hidden advanced schedule"
     info: ocultar programación avanzada
 "info: record this"

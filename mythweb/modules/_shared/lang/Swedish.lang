@@ -496,10 +496,6 @@
     Integrera HTTP basic auth användarnamn/lösenord i ström-URL:er
 "Enable"
     Aktivera
-"Enable Flash Video player for recordings."
-    Aktivera Flash-videouppspelning av inspelningar
-"Enable Video Playback"
-    Aktivera videouppspelning
 "End"
     End
 "End Late"
@@ -539,8 +535,6 @@
 "Extra tables used:"
     Extra tabeller som används:
 "Fast forward"
-"ffmpeg with MP3 support not detected"
-    ffmpeg med MP3-stöd hittades inte
 "File Size"
     Filstorlek
 "film"
@@ -571,8 +565,6 @@
     Första visning av alla avsnitt
 "Flag Commercials"
     Flagga reklam
-"FLV Width"
-    FLV-bredd
 "For daily recordings, 5 weekdays if a weekday, or 7 days per week if a weekend day."
     För dagliga inspelningar, 5 veckodagar om en vardag, eller 7 dagar per vecka om en lördag/söndag.
 "For more information on the Power Search please go to:"
@@ -671,23 +663,6 @@
     standard inspelning
 "info: dont record"
     Spela inte in denna visning.
-"info: flvplayer"
-    <p>
-    Flash-videouppspelning är för närvarande att betrakta som en
-    <b>EXTREMT</b> experimentell funktion och är därför inaktiverad som
-    standard.
-    </p>
-    <p>
-    Den förutsätter att ffmpeg är installerat och kompilerat med stöd för
-    MP3, samt att inspelningarna är åtkomliga för din webbserver.  Det
-    fungerar troligen inte för Nupplevideo-filer, och i slutändan kanske inte
-    över huvud taget (eller möjligen ännu värre).
-    </p>
-    <p>
-    Aktivera denna funktion på egen risk, och förvänta dig inte alltför
-    mycket officiell hjälp tills funktionen har lämnat den experimentella
-    fasen.
-    </p>
 "info: hidden advanced schedule"
     De avancerade inspelningsalternativen är gömda.
 "info: record this"

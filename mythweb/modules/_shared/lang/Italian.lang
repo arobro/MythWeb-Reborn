@@ -498,10 +498,6 @@
     Incorpora autenticazione di base username/password dentro flusso url
 "Enable"
     Abilita
-"Enable Flash Video player for recordings."
-    Abilita Flash video player per registrazioni.
-"Enable Video Playback"
-    Abilita riproduzione video
 "End"
     Fine
 "End Late"
@@ -541,8 +537,6 @@
 "Extra tables used:"
     Tabelle aggiuntive usate:
 "Fast forward"
-"ffmpeg with MP3 support not detected"
-    ffmpeg con supporto MP3 non rilevato
 "File Size"
     Dimensione file
 "film"
@@ -573,8 +567,6 @@
     Prima visione di ogni episodio
 "Flag Commercials"
     Segna pubblicità
-"FLV Width"
-    Larghezza FLV
 "For daily recordings, 5 weekdays if a weekday, or 7 days per week if a weekend day."
     Per registrazioni giornaliere, 5 giorni feriali se è un giorno feriale, o 7 giorni per settimana se un giorno del fine settimana.
 "For more information on the Power Search please go to:"
@@ -673,21 +665,6 @@
     Azzera e sovrascrivi le richieste cosi che questo spettacolo sarà programmato normalmente.
 "info: dont record"
     info: non registrare
-"info: flvplayer"
-    <p>
-    Riproduttore Flash video è attualmente solo un installazione di prova e dovrebbe essere considerato
-    <b>ESTREMAMENTE</b> sperimentale, questo è il motivo perchè è stato disabilitato da predefinto.
-    </p>
-    <p>
-    Attualmente aspetta che ffmpeg sia installato e compilato con supporto mp3,
-    e che i file di registrazione siano accessibili dal webserver userid.
-    Probabilmente non funziona con file Nupplevideo, e in definitiva,
-    solo non può funzionare affatto(o forse anche peggio)
-    </p>
-    <p>
-    Attivare questa caratteristica a proprio rischio, e non aspettarsi molto aiuto 
-    ufficiale fino a quando ha lasciato la fase sperimentale.
-    </p>
 "info: hidden advanced schedule"
     Le opzioni avanzate di programmazione sono attualmente nascoste.
 "info: record this"

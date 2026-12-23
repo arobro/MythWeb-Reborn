@@ -476,10 +476,6 @@
     Upravování
 "Embed HTTP basic auth user name/password into stream urls"
 "Enable"
-"Enable Flash Video player for recordings."
-    Povolit Flash video player pro nahrávky.
-"Enable Video Playback"
-    Povolit video playback
 "End"
     Ukončit
 "End Late"
@@ -518,8 +514,6 @@
 "Extra tables used:"
     Použité další tabulky:
 "Fast forward"
-"ffmpeg with MP3 support not detected"
-    ffmpeg s podporou MP3 nenalezen
 "File Size"
     Velikost souboru
 "film"
@@ -550,8 +544,6 @@
     První zobrazení každé epizody
 "Flag Commercials"
     Označit reklamy
-"FLV Width"
-    FLV šířka
 "For daily recordings, 5 weekdays if a weekday, or 7 days per week if a weekend day."
 "For more information on the Power Search please go to:"
     Pro více informací o pokročilém vyhledávání jdi na:
@@ -636,21 +628,6 @@
 "info: activate recording"
 "info: default recording"
 "info: dont record"
-"info: flvplayer"
-    <p>
-    Integrace Flash video přehrávače je v tuto chvíli <b>VELMI</b> experimentální
-    a z tohoto důvodu je defaultně deaktivována.
-    </p>
-    <p>
-    - musí být instalován ffmpeg s podporou MP3
-    - nahrávky musí být přístupné uživateli Apache/Webserveru
-    - pravděpodobně nebude fungovat se soubory Nupplevidea
-    - a nakonec nemusí pracovat vůbec (nebo může být ještě hůře)
-    </p>
-    <p>
-    Povolte tuto možnost pouze na vlastní nebezpečí. Dokud se bude jednat o experimentální volbu, 
-    neočekávejte moc velkou pomoc.
-    </p>
 "info: hidden advanced schedule"
 "info: record this"
 "info:forget old"

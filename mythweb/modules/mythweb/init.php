@@ -13,7 +13,7 @@
     $Settings['mythweb'] = array('name'    => t('MythWeb'),
                                  'choices' => array('session'   => t('My Session'),
                                                     'defaults'  => t('MythWeb Defaults'),
-                                                    'flvplayer' => t('Video Playback'),
+                                                    'playback'  => t('Video Playback'),
                                                    ),
                                  'default' => 'session',
                                 );

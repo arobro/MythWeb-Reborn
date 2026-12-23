@@ -493,10 +493,6 @@
     Sisällä HTTP basic auth käyttäjätunnus/salasana virtojen urleihin
 "Enable"
     Mahdollista
-"Enable Flash Video player for recordings."
-    Salli Flash videotoisto
-"Enable Video Playback"
-    Salli videon toisto
 "End"
     Lopeta
 "End Late"
@@ -536,8 +532,6 @@
 "Extra tables used:"
     Käytetyt lisätaulut:
 "Fast forward"
-"ffmpeg with MP3 support not detected"
-    Ei löydetty ffmpeg MP3 tukea
 "File Size"
     Tiedostokoko
 "film"
@@ -568,8 +562,6 @@
     Ensimmäisen jakson ensimmäinen lähetys
 "Flag Commercials"
     Merkitse mainokset
-"FLV Width"
-    FLV Leveys
 "For daily recordings, 5 weekdays if a weekday, or 7 days per week if a weekend day."
     Päivittäisille tallennuksille, 5 viikonpäivää jos arkipäivä, tai 7 päivää viikossa jos viikonloppu.
 "For more information on the Power Search please go to:"
@@ -668,22 +660,6 @@
     Poista kaikki lisämääreet siten että tämä esitys tallennetaan normaalisti.
 "info: dont record"
     älä tallenna
-"info: flvplayer"
-    <p>
-    Flash videon toisto on tällä hetkellä konseptinkokeiluvaiheessa ja tulisi
-    pitää <b>ERITTÄIN-</b> kokeilullisena , jonka takia se on oletuksena pois
-    päältä.
-    </p>
-    <p>
-    Ohjelmisto olettaa tällä hetkellä ffmpeg :in olevan asennettu ja käännetty
-    mp3 -tuen kanssa, ja että web-palvelimen käyttäjätunnuksella on pääsy 
-    tallennetiedostoihin. Tämä luultavasti ei toimi Nupplevideo -tiedostojen kanssa.
-    Loppujan lopuksi, mahdollisesti se ei toimi lainkaan (tai jotain pahempaa).
-    </p>
-    <p>
-    Aseta tämä valinta omalla vastuullasi, äläkä odota kovin paljon
-    virallista apua ennen kuin ohjelmisto kehittyy pois kokeiluasteelta
-    </p>
 "info: hidden advanced schedule"
     Edistyneet valinnat ovat tällä hetkellä piilotettu
 "info: record this"

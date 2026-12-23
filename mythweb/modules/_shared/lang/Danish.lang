@@ -483,10 +483,6 @@
 "Embed HTTP basic auth user name/password into stream urls"
     Integrer HTTP basic auth brugernavn/kodeord ind i stream URLs
 "Enable"
-"Enable Flash Video player for recordings."
-    Aktiver Flash video afspiller for optagelser.
-"Enable Video Playback"
-    Aktiver video afspilning
 "End"
     End
 "End Late"
@@ -526,8 +522,6 @@
 "Extra tables used:"
     Ekstra tabeller i brug:
 "Fast forward"
-"ffmpeg with MP3 support not detected"
-    ffmpeg med MP3 understøttelse ikke fundet
 "File Size"
     filstørrelse
 "film"
@@ -557,8 +551,6 @@
     Første visning af alle episoder
 "Flag Commercials"
     Reklame mærkning
-"FLV Width"
-    FLV bredde
 "For daily recordings, 5 weekdays if a weekday, or 7 days per week if a weekend day."
     For daglige optagelser, 5 ugedage hvis en hverdag, eller 7 dage pr. uge hvis en weekenddag.
 "For more information on the Power Search please go to:"
@@ -654,20 +646,6 @@
     Nulstil alle overskrivende forespørgsler så denne visning vil blive optaget som normalt.
 "info: dont record"
     Optag ikke denne visning.
-"info: flvplayer"
-    <p>
-    Flash video afspilning er i øjeblikket kun proof-of-concept og skal betragtes som
-    <b>Ekstremt</b> eksperimentiel, hvilket er grund til at det deaktiveret som standard.
-    </p>
-    <p>
-    På nuværende tidspunkt forventes det at ffmpeg er installeret og er kompileret med MP3
-    support, og at webserveren har adgang til optagelses filerne.
-    Det vil sikkert ikke virke Nuv filer, og tilsidst, så virker det måske overhovedt ikke.
-    </p>
-    <p>
-    Aktivering af denne funktion er på egen risiko, og forvent ikke for meget
-    officiel hjælp indtil funktionen har forladt den eksperimentielle fase.
-    </p>
 "info: hidden advanced schedule"
     Advanceret planlægningsmuligheder er i øjeblikket skjult.
 "info: record this"

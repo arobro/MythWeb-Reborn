@@ -487,10 +487,6 @@
     Ενσωμάτωση βασικής πιστοποίησησης HTTP χρήστη/κωδικού στις διευθύνσεις ροών
 "Enable"
     Ενεργοποίηση
-"Enable Flash Video player for recordings."
-    Χρήση προβολέα ταινιών Flash για εγγραφές.
-"Enable Video Playback"
-    Ενεργοποίηση Προβολής Ταινιών
 "End"
     Λήξη
 "End Late"
@@ -530,8 +526,6 @@
 "Extra tables used:"
     Πρόσθετοι πίνακες που χρησιμοποιήθηκαν:
 "Fast forward"
-"ffmpeg with MP3 support not detected"
-    δε βρέθηκε έκδοση του ffmpeg με υποστήριξη MP3
 "File Size"
     Μέγεθος Αρχείου
 "film"
@@ -562,7 +556,6 @@
     Πρώτη προβολή κάθε επεισοδίου
 "Flag Commercials"
     Σημείωση Διαφημήσεων
-"FLV Width"
 "For daily recordings, 5 weekdays if a weekday, or 7 days per week if a weekend day."
     Για καθημερινές εγγραφές, 5 εργάσιμες αν πέσει Δευ-Παρ ή 7 ημέρες τη βδομάδα αν πέσει σε Σαββατοκύριακο.
 "For more information on the Power Search please go to:"
@@ -648,8 +641,6 @@
     πληροφορίες: προεπιλεγμένη εγγραφή
 "info: dont record"
     πληροφορία: να μην γραφτεί
-"info: flvplayer"
-    πληροφορία: flvplayer
 "info: hidden advanced schedule"
 "info: record this"
 "info:forget old"

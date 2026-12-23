@@ -346,8 +346,6 @@
 "Editing "
 "Embed HTTP basic auth user name/password into stream urls"
 "Enable"
-"Enable Flash Video player for recordings."
-"Enable Video Playback"
 "End"
     Koniec
 "End Late"
@@ -372,7 +370,6 @@
 "Extra tables used:"
     Użyte dodatkowe tabele:
 "Fast forward"
-"ffmpeg with MP3 support not detected"
 "File Size"
 "film"
 "Filters"
@@ -392,7 +389,6 @@
 "First showing"
 "First showing of each episode"
 "Flag Commercials"
-"FLV Width"
 "For daily recordings, 5 weekdays if a weekday, or 7 days per week if a weekend day."
 "For more information on the Power Search please go to:"
 "Force HTTP for streams"
@@ -457,7 +453,6 @@
 "info: activate recording"
 "info: default recording"
 "info: dont record"
-"info: flvplayer"
 "info: hidden advanced schedule"
 "info: record this"
 "info:forget old"

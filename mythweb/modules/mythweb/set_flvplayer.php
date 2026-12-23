@@ -1,6 +1,6 @@
 <?php
 /**
- * Display/save mythweb default settings
+ * Set the size and bitrates for video playback
  *
  * @license     GPL
  *
@@ -15,20 +15,9 @@
         $vbitrate = (int)($_POST['vbitrate'] ?? 0);
         $abitrate = (int)($_POST['abitrate'] ?? 0);
 
-    // Validation
-        if ($width < 1)
-            $width = 320;
-        elseif ($width < 160)
-            $width = 160;
-
-    // Turn on/off
-        setting('WebFLV_on', null, !empty($_POST['flvplayer']) ? 1 : 0);
-    // Dimensions...
-        setting('WebFLV_w',  null, $width);
-    // Bitrates
+        setting('WebFLV_w',  null, $width > 0 ? max(160, $width) : 320);
         setting('WebFLV_vb', null, $vbitrate > 0 ? $vbitrate : 256);
         setting('WebFLV_ab', null, $abitrate > 0 ? $abitrate : 64);
-
     }
 
 // These settings are limited to MythWeb itself

@@ -498,10 +498,6 @@
     Bette HTTP basic auth Benutzername/Passwort in Stream URLs ein
 "Enable"
     aktivieren
-"Enable Flash Video player for recordings."
-    Flash-Videoabpsieler für Aufnahmen aktivieren.
-"Enable Video Playback"
-    Videowiedergabe aktivieren
 "End"
     Ende
 "End Late"
@@ -541,8 +537,6 @@
 "Extra tables used:"
     Zusätzlich verwendete Tabellen:
 "Fast forward"
-"ffmpeg with MP3 support not detected"
-    ffmpeg mit MP3-Unterstützung nicht erkannt
 "File Size"
     Dateigröße
 "film"
@@ -573,8 +567,6 @@
     Erste Ausstrahlung jeder Folge
 "Flag Commercials"
     Werbung markieren
-"FLV Width"
-    FLV Breite
 "For daily recordings, 5 weekdays if a weekday, or 7 days per week if a weekend day."
     Für tägliche Aufnahmen, 5 Wochentage an einem Arbeitstag oder 7 Tage am Wochenende.
 "For more information on the Power Search please go to:"
@@ -672,22 +664,6 @@
     info: standardmäßige Aufnahme
 "info: dont record"
     info: nicht aufnehmen
-"info: flvplayer"
-    <p>
-    Die Flashvideointegration ist im Moment noch als <b>SEHR</b> experimentell
-    anzusehen, darum ist sie standardmäßig deaktiviert.
-    </p>
-    <p>
-    - ffmpeg mit MP3 Unterstützung muss installiert sein<br>
-    - Die Aufnahmen müssen für den Webserver/Apache-User zugänglich sein<br>
-    - funktioniert wahrscheinlich nicht mit Nupplevideodateien<br>
-    - funktioniert eventuell auch gar nicht<br>
-    - oder noch schlimmer :)
-    </p>
-    <p>
-    Benutzung auf eigene Gefahr!<br>
-    Erwarte (noch) nicht all zu viel Hilfe :)<br>
-    </p>
 "info: hidden advanced schedule"
     info: erweiterte Optionen versteckt
 "info: record this"
