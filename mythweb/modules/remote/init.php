@@ -9,6 +9,9 @@
  *
  **/
 
+    if (!user_allowed('allowRemote'))
+        return;
+
 // Add the module
     $Modules['remote'] = array('path'        => 'remote',
                                'sort'        => 6,

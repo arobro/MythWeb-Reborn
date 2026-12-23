@@ -191,8 +191,50 @@
     margin-bottom:          1em;
 }
 
-#help_wrapper {
-    display:            none;
+/* Only the account menu is shown, below the logo */
+#help_text_default,
+#help_text {
+    display:            none !important;
+}
+#extra_header #help_wrapper {
+    position:           absolute;
+    top:                66px;
+    left:               24px;
+    z-index:            1000;
+    width:              184px;
+    min-width:          0;
+    margin:             0;
+    text-align:         center;
+    background:         none;
+    border:             none;
+    color:              #666666;
+}
+#help_box #user_menu_open {
+    max-width:          100%;
+    margin:             0px auto;
+}
+#help_wrapper #user_menu {
+    right:              auto;
+    left:               0px;
+    text-align:         left;
+}
+
+/* Small screens: in the bar below the icons */
+@media screen and (max-width: 600px) {
+    #page_header #extra_header {
+        height:         34px;
+    }
+    #extra_header #help_wrapper {
+        top:            auto;
+        left:           auto;
+        width:          auto;
+        max-width:      calc(100% - 20px);
+        margin-top:     9px;
+        text-align:     left;
+    }
+    #help_box {
+        margin:         0px;
+    }
 }
 
 #search {

@@ -70,6 +70,14 @@
     Megszakít
 "Aborting"
     Megszakítás
+"Account"
+    Fiók
+"Account added."
+    Fiók hozzáadva.
+"Account deleted."
+    Fiók törölve.
+"Account Permissions"
+    Fiókjogosultságok
 "Action"
     Művelet
 "Activate"
@@ -87,6 +95,8 @@
 "Add this Playlist as a Subplaylist"
     Add hozzá ezt a lejátszsi listát, mint al-lejátszási listát
 "Add to Queue"
+"Admin"
+    Rendszergazda
 "Admin Key"
     Rendszergazda kulcs
 "Advanced"
@@ -263,6 +273,10 @@
     Csat. név
 "Chan. Number"
     Csat. szám
+"Change"
+    Módosítás
+"Change password"
+    Jelszó módosítása
 "Channel"
     Csatorna
 "channel"
@@ -309,6 +323,8 @@
     Reklámmentes
 "Comparisons"
     Összehasonlítások
+"Confirm password"
+    Jelszó megerősítése
 "Conflict"
     Ütközés
 "Conflicts"
@@ -389,6 +405,10 @@
     Töröl és újravesz: $1
 "Delete Forever"
     Véglegesen töröl
+"Delete Recordings"
+    Felvételek törlése
+"Delete the account "$1"?"
+    Törli a(z) „$1” fiókot?
 "Delete the playlist "$1"?"
 "DELETE this Saved Playlist"
     Törli ezt a mentett lejátszólistát
@@ -641,6 +661,8 @@
     Beszúrás
 "Internet Reference #"
 "Its table is added for you, but the search phrase has to link it to the program."
+"JavaScript is needed to set a password."
+    Jelszó beállításához JavaScript szükséges.
 "Jump"
     Ugrás
 "Jump back"
@@ -717,6 +739,8 @@
 "LOCKDOWN_NOTICE_2"
 "Logic"
     Logika
+"Logout"
+    Kijelentkezés
 "Logs"
     Naplók
 "Look up Metadata"
@@ -730,6 +754,8 @@
 "Max star rating for movies"
     Legnagyobb szereplői értékelés a filmekhez
 "Menu"
+"Message"
+    Üzenet
 "Metadata Home Page"
 "Metadata Lookup"
 "Metadata Lookup Error"
@@ -813,10 +839,14 @@
     Soha ne rögítse
 "New"
     Új
+"New account"
+    Új fiók
 "New episode"
 "New episodes only"
 "New Group"
     Új csoport
+"New password"
+    Új jelszó
 "New Playlist"
 "New Search"
     Új keresés
@@ -910,6 +940,10 @@
 "Parental Level"
 "Part $1 of $2"
     A $2 $1-ik része
+"Password"
+    Jelszó
+"Password changed."
+    Jelszó megváltoztatva.
 "Past Month"
     Múlt hónap
 "Past Week"
@@ -928,6 +962,8 @@
 "People Search:"
 "Percent of time spent recording"
     A felvételből eltelt idő százalékosan
+"Permissions saved."
+    A jogosultságok mentve.
 "Play"
     Lejátszás
 "Play All"
@@ -1263,6 +1299,8 @@
 "Searches will be performed against the title of all TV shows"
 "Seas/Ep"
 "Season"
+"Security"
+    Biztonság
 "Select some items above, or choose All songs."
 "Select the correct show"
 "Server returned invalid data when attempting to retrieve metadata."
@@ -1394,6 +1432,10 @@
     Lekérdezés tesztelése
 "Text"
     Szöveg
+"That username is already taken."
+    Ez a felhasználónév már foglalt.
+"The passwords do not match."
+    A jelszavak nem egyeznek.
 "The play queue is empty"
 "The query took longer than $1 seconds. Check that every table is linked to the program in your search phrase."
 "The requested recording schedule has been deleted."
@@ -1535,6 +1577,10 @@
 "useonairguide"
     használja a sugárzott műsorújságot
 "User Rating"
+"Username"
+    Felhasználónév
+"Usernames need at least 4 letters, numbers, dots, dashes or underscores."
+    A felhasználónév legalább 4 betűből, számból, pontból, kötőjelből vagy aláhúzásból álljon.
 "Value"
     Érték
 "Various Artists"
@@ -1614,6 +1660,8 @@
 "web_video_thumbnail_width"
 "Wednesday"
     Szerda
+"Welcome $1"
+    Üdvözöljük, $1
 "welcome: backend_log"
     Mutatja a szervernaplót.
 "welcome: music"
@@ -1650,7 +1698,11 @@
     Igen
 "Yesterday"
     Tegnap
+"you"
+    Ön
 "You are missing a php extension for mysql interaction. Please install php-mysqli or similar"
+"You do not have permission to do this."
+    Ehhez nincs jogosultsága.
 "You must be running at least php 5.3 to use this program."
 "Your query can not be understood at: $1"
 "Your query contains text that is not valid UTF-8."

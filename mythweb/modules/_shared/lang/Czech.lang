@@ -73,6 +73,14 @@
     Zrušeno
 "Aborting"
     Ruším
+"Account"
+    Účet
+"Account added."
+    Účet přidán.
+"Account deleted."
+    Účet smazán.
+"Account Permissions"
+    Oprávnění účtů
 "Action"
     Činnost
 "Activate"
@@ -90,6 +98,8 @@
 "Add this Playlist as a Subplaylist"
     Přidat playlist jako subplaylist
 "Add to Queue"
+"Admin"
+    Správce
 "Admin Key"
     Administrátorský klíč
 "Advanced"
@@ -268,6 +278,10 @@
     Název kanálu
 "Chan. Number"
     Číslo kanálu
+"Change"
+    Změnit
+"Change password"
+    Změnit heslo
 "Channel"
     Kanál
 "channel"
@@ -316,6 +330,8 @@
     bez reklam
 "Comparisons"
     Porovnání
+"Confirm password"
+    Potvrdit heslo
 "Conflict"
     Konflikt
 "Conflicts"
@@ -396,6 +412,10 @@
     Smazat a znovunahrát $1
 "Delete Forever"
     Smazat navždy
+"Delete Recordings"
+    Mazání nahrávek
+"Delete the account "$1"?"
+    Smazat účet „$1“?
 "Delete the playlist "$1"?"
 "DELETE this Saved Playlist"
     SMAZAT tento uložený playlist
@@ -641,6 +661,8 @@
     Vložit
 "Internet Reference #"
 "Its table is added for you, but the search phrase has to link it to the program."
+"JavaScript is needed to set a password."
+    K nastavení hesla je potřeba JavaScript.
 "Jump"
     Skočit
 "Jump back"
@@ -709,6 +731,8 @@
 "LOCKDOWN_NOTICE_2"
 "Logic"
     Logika
+"Logout"
+    Odhlásit se
 "Logs"
     Logy
 "Look up Metadata"
@@ -721,6 +745,8 @@
     shody
 "Max star rating for movies"
 "Menu"
+"Message"
+    Zpráva
 "Metadata Home Page"
 "Metadata Lookup"
 "Metadata Lookup Error"
@@ -797,12 +823,16 @@
     Nikdy nenahrávat
 "New"
     Nový
+"New account"
+    Nový účet
 "New episode"
     Nová epizoda
 "New episodes only"
     Pouze nové epizody
 "New Group"
     Nová skupina
+"New password"
+    Nové heslo
 "New Playlist"
 "New Search"
     Nové hledání
@@ -897,6 +927,10 @@
     Rodičovská úroveň
 "Part $1 of $2"
     Část $1 z $2
+"Password"
+    Heslo
+"Password changed."
+    Heslo změněno.
 "Past Month"
     Minulý měsíc
 "Past Week"
@@ -916,6 +950,8 @@
     Hledání lidí:
 "Percent of time spent recording"
     Procento času stráveno nahráváním
+"Permissions saved."
+    Oprávnění uložena.
 "Play"
     Přehrát
 "Play All"
@@ -1254,6 +1290,8 @@
 "Seas/Ep"
 "Season"
     Série
+"Security"
+    Zabezpečení
 "Select some items above, or choose All songs."
 "Select the correct show"
 "Server returned invalid data when attempting to retrieve metadata."
@@ -1365,6 +1403,10 @@
 "Test Query"
     Otestovat dotaz
 "Text"
+"That username is already taken."
+    Toto uživatelské jméno je již obsazené.
+"The passwords do not match."
+    Hesla se neshodují.
 "The play queue is empty"
 "The query took longer than $1 seconds. Check that every table is linked to the program in your search phrase."
 "The requested recording schedule has been deleted."
@@ -1500,6 +1542,10 @@
 "useonairguide"
 "User Rating"
     Hodnocení uživatele
+"Username"
+    Uživatelské jméno
+"Usernames need at least 4 letters, numbers, dots, dashes or underscores."
+    Uživatelské jméno musí mít alespoň 4 písmena, číslice, tečky, pomlčky nebo podtržítka.
 "Value"
     Hodnota
 "Various Artists"
@@ -1559,6 +1605,8 @@
 "web_video_thumbnail_width"
 "Wednesday"
     Středa
+"Welcome $1"
+    Vítejte $1
 "welcome: backend_log"
     Show the server logs.
 "welcome: music"
@@ -1591,8 +1639,12 @@
     Ano
 "Yesterday"
     Včera
+"you"
+    vy
 "You are missing a php extension for mysql interaction. Please install php-mysqli or similar"
     Chybí vám php přípona pro mysql interakci. Prosím nainstalujte php-mysqli.
+"You do not have permission to do this."
+    K této akci nemáte oprávnění.
 "You must be running at least php 5.3 to use this program."
     Musíte používat php 5.3 nebo vyšší, aby ste mohli použít tenhle pořad.
 "Your query can not be understood at: $1"

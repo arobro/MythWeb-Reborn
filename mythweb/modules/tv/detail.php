@@ -46,6 +46,7 @@
 
 // Auto-expire -- only available for javascript templates
     if (isset($_REQUEST['toggle_autoexpire']) && $_GET['chanid'] && $_GET['starttime']) {
+        require_permission('allowDelete');
         $sh = $db->query('UPDATE recorded
                              SET autoexpire = ?
                            WHERE chanid = ? AND starttime = FROM_UNIXTIME(?)',

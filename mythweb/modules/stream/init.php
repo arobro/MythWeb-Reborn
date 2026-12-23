@@ -10,13 +10,15 @@
  * @subpackage  Stream
  **/
 
-    $Settings['stream'] = [
-        'name'    => t('Streaming'),
-        'choices' => [
-            'protocol' => t('Protocol'),
-        ],
-        'default' => 'protocol',
-    ];
+    if (user_allowed('isAdmin')) {
+        $Settings['stream'] = [
+            'name'    => t('Streaming'),
+            'choices' => [
+                'protocol' => t('Protocol'),
+            ],
+            'default' => 'protocol',
+        ];
+    }
 
     $Modules['stream'] = [
         'path'   => 'stream',

@@ -146,6 +146,15 @@ EOF;
                 </div>
                 <div id="help_text" style="display:none;">
                 </div>
+                <button type="button" id="user_menu_open" aria-controls="user_menu" aria-expanded="false"><span><?php
+                    echo t('Welcome $1', html_entities(ucfirst(current_account()['username'])))
+                ?></span></button>
+            </div>
+            <div id="user_menu" hidden>
+<?php if (user_allowed('isAdmin')) { ?>
+                <span><?php echo t('Type'), ': ', t('Admin') ?></span>
+<?php } ?>
+                <a href="<?php echo root_url ?>?logout=1"><?php echo t('Logout') ?></a>
             </div>
         </div>
         <?php if (Modules::getModule('tv')) { ?>
@@ -275,6 +284,27 @@ EOF;
     });
     menu.addEventListener('click', function(e) {
         if (e.target.closest('a')) show(false);
+    });
+})();
+
+(function() {
+    var menu = document.getElementById('user_menu');
+    var open = document.getElementById('user_menu_open');
+
+    function show(on) {
+        menu.hidden = !on;
+        open.setAttribute('aria-expanded', on ? 'true' : 'false');
+    }
+
+    open.addEventListener('click', function() { show(menu.hidden); });
+    document.addEventListener('click', function(e) {
+        if (!open.contains(e.target) && !menu.contains(e.target)) show(false);
+    });
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && !menu.hidden) {
+            show(false);
+            open.focus();
+        }
     });
 })();
 </script>

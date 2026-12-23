@@ -9,7 +9,7 @@
  **/
 
 // What *should* the database version be?
-    define('WebDBSchemaVer', 5);
+    define('WebDBSchemaVer', 6);
 
 // What version does the database think it is?
     $db_vers = intval(setting('WebDBSchemaVer'));
@@ -59,6 +59,20 @@
                 setting('mythweb_use_cdn', null, true);
                 setting('WebDBSchemaVer',    null, ++$db_vers, false);
 				
+        // Account permissions.  Existing accounts stay unrestricted.
+            case 5:
+                if ($db->query_col('SHOW TABLES LIKE "mythweb_users"')
+                        && !$db->query_col('SHOW COLUMNS FROM mythweb_users LIKE "isAdmin"')) {
+                    $db->query('ALTER TABLE mythweb_users
+                                  ADD isAdmin     TINYINT(1) NOT NULL DEFAULT 1,
+                                  ADD allowRemote TINYINT(1) NOT NULL DEFAULT 1,
+                                  ADD allowMusic  TINYINT(1) NOT NULL DEFAULT 1,
+                                  ADD allowVideo  TINYINT(1) NOT NULL DEFAULT 1,
+                                  ADD allowDelete TINYINT(1) NOT NULL DEFAULT 1');
+                    $db->query('ALTER TABLE mythweb_users ALTER isAdmin SET DEFAULT 0');
+                }
+                setting('WebDBSchemaVer',    null, ++$db_vers, false);
+
         // All other numbers should run their changes sequentially
             #case N:
             #    # do something to upgrade the database here

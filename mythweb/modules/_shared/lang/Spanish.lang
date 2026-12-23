@@ -69,6 +69,14 @@
     Cancelado
 "Aborting"
     Cancelando
+"Account"
+    Cuenta
+"Account added."
+    Cuenta añadida.
+"Account deleted."
+    Cuenta eliminada.
+"Account Permissions"
+    Permisos de las cuentas
 "Action"
     Acción
 "Activate"
@@ -85,6 +93,8 @@
 "Add this Playlist as a Subplaylist"
     Agregar esta Lista de Reproducción como una Sublista
 "Add to Queue"
+"Admin"
+    Administrador
 "Admin Key"
 "Advanced"
     Avanzado
@@ -251,6 +261,10 @@
     Nombre Canal
 "Chan. Number"
     Número Canal
+"Change"
+    Cambiar
+"Change password"
+    Cambiar contraseña
 "Channel"
     Canal
 "channel"
@@ -296,6 +310,8 @@
     sin anuncios
 "Comparisons"
     Comparaciones
+"Confirm password"
+    Confirmar contraseña
 "Conflict"
     Conflicto
 "Conflicts"
@@ -366,6 +382,10 @@
     Borrar y regrabar $1
 "Delete Forever"
     Borrar para Siempre
+"Delete Recordings"
+    Borrar grabaciones
+"Delete the account "$1"?"
+    ¿Eliminar la cuenta «$1»?
 "Delete the playlist "$1"?"
 "DELETE this Saved Playlist"
     BORRAR esta Lista de Reproducción Guardada
@@ -571,6 +591,8 @@
 "Insert"
 "Internet Reference #"
 "Its table is added for you, but the search phrase has to link it to the program."
+"JavaScript is needed to set a password."
+    Se necesita JavaScript para establecer una contraseña.
 "Jump"
     Saltar
 "Jump back"
@@ -633,6 +655,8 @@
 "LOCKDOWN_NOTICE_2"
 "Logic"
     Lógica
+"Logout"
+    Cerrar sesión
 "Logs"
 "Look up Metadata"
 "Low Space"
@@ -644,6 +668,8 @@
 "Max star rating for movies"
     Máx. calificación para películas
 "Menu"
+"Message"
+    Mensaje
 "Metadata Home Page"
 "Metadata Lookup"
 "Metadata Lookup Error"
@@ -713,9 +739,13 @@
 "Never Record"
     Nunca grabar
 "New"
+"New account"
+    Cuenta nueva
 "New episode"
 "New episodes only"
 "New Group"
+"New password"
+    Contraseña nueva
 "New Playlist"
 "New Search"
 "New Titles, Premieres"
@@ -796,6 +826,10 @@
 "Parental Level"
 "Part $1 of $2"
     Parte $1 de $2
+"Password"
+    Contraseña
+"Password changed."
+    Contraseña cambiada.
 "Past Month"
     Mes Pasado
 "Past Week"
@@ -811,6 +845,8 @@
     Búsqueda gente
 "People Search:"
 "Percent of time spent recording"
+"Permissions saved."
+    Permisos guardados.
 "Play"
 "Play All"
 "Play Next"
@@ -1088,6 +1124,8 @@
 "Searches will be performed against the title of all TV shows"
 "Seas/Ep"
 "Season"
+"Security"
+    Seguridad
 "Select some items above, or choose All songs."
 "Select the correct show"
 "Server returned invalid data when attempting to retrieve metadata."
@@ -1185,6 +1223,10 @@
     Probar consulta
 "Text"
     Texto
+"That username is already taken."
+    Ese nombre de usuario ya está en uso.
+"The passwords do not match."
+    Las contraseñas no coinciden.
 "The play queue is empty"
 "The query took longer than $1 seconds. Check that every table is linked to the program in your search phrase."
 "The requested recording schedule has been deleted."
@@ -1301,6 +1343,10 @@
 "useonairguide"
     usar guía emitida
 "User Rating"
+"Username"
+    Nombre de usuario
+"Usernames need at least 4 letters, numbers, dots, dashes or underscores."
+    Los nombres de usuario necesitan al menos 4 letras, números, puntos, guiones o guiones bajos.
 "Value"
     Valor
 "Various Artists"
@@ -1353,6 +1399,8 @@
 "web_video_thumbnail_width"
 "Wednesday"
     Miércoles
+"Welcome $1"
+    Bienvenido $1
 "welcome: backend_log"
     bienvenido: log backend
 "welcome: music"
@@ -1382,7 +1430,11 @@
     Sí
 "Yesterday"
     Ayer
+"you"
+    usted
 "You are missing a php extension for mysql interaction. Please install php-mysqli or similar"
+"You do not have permission to do this."
+    No tiene permiso para hacer esto.
 "You must be running at least php 5.3 to use this program."
 "Your query can not be understood at: $1"
 "Your query contains text that is not valid UTF-8."

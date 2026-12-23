@@ -237,7 +237,7 @@
 			
 			<?php
         // Auto expire is interactive for recordings
-            if ($program->filename) {
+            if ($program->filename && user_allowed('allowDelete')) {
                 echo '<a onclick="set_autoexpire()">',
                      '<img id="autoexpire" src="', skin_url, '/img/flags/';
                 if ($program->auto_expire)
@@ -428,7 +428,7 @@
                         .'title="'.html_entities(t('info:never record')).'">'
                         .t('Never Record').'</a>';
                 }
-                if ($program->filename && $program->can_delete) {
+                if ($program->filename && $program->can_delete && user_allowed('allowDelete')) {
                     echo '<a onclick="javascript:confirm_delete(false)"',
                          ' title="',html_entities(t('Delete $1',
                                                     $program->title
@@ -893,8 +893,11 @@
 
         <?php
             flush();
-            require_once 'modules/remote/classes/RemoteFrontend.php';
-            $frontends = RemoteFrontend::findFrontends();
+            $frontends = null;
+            if (user_allowed('allowRemote')) {
+                require_once 'modules/remote/classes/RemoteFrontend.php';
+                $frontends = RemoteFrontend::findFrontends();
+            }
             if (is_array($frontends)) {
                 echo '<div class="x-frontends">'.t('Play Recording on Frontend').':<ul>';
                     foreach ($frontends as $frontend)

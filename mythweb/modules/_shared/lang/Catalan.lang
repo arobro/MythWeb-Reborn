@@ -58,6 +58,14 @@
 "A subquery after FROM needs a name, such as (SELECT ...) AS x"
 "Aborted"
 "Aborting"
+"Account"
+    Compte
+"Account added."
+    S'ha afegit el compte.
+"Account deleted."
+    S'ha suprimit el compte.
+"Account Permissions"
+    Permisos dels comptes
 "Action"
     Acció
 "Activate"
@@ -70,6 +78,8 @@
     afegir cadena
 "Add this Playlist as a Subplaylist"
 "Add to Queue"
+"Admin"
+    Administrador
 "Admin Key"
 "Advanced"
     Avançat
@@ -202,6 +212,10 @@
     Nom del canal
 "Chan. Number"
     Número del canal
+"Change"
+    Canvia
+"Change password"
+    Canvia la contrasenya
 "Channel"
     Canal
 "channel"
@@ -239,6 +253,8 @@
     sense anuncis
 "Comparisons"
     Comparacions
+"Confirm password"
+    Confirmeu la contrasenya
 "Conflict"
 "Conflicts"
     Conflictes
@@ -303,6 +319,10 @@
 "Delete and rerecord $1"
     Esborrar i reenregistrar $1
 "Delete Forever"
+"Delete Recordings"
+    Suprimeix enregistraments
+"Delete the account "$1"?"
+    Voleu suprimir el compte «$1»?
 "Delete the playlist "$1"?"
 "DELETE this Saved Playlist"
 "DeleteKey"
@@ -501,6 +521,8 @@
 "Insert"
 "Internet Reference #"
 "Its table is added for you, but the search phrase has to link it to the program."
+"JavaScript is needed to set a password."
+    Cal JavaScript per definir una contrasenya.
 "Jump"
     Saltar
 "Jump back"
@@ -563,6 +585,8 @@
 "LOCKDOWN_NOTICE_2"
 "Logic"
     Lògica
+"Logout"
+    Tanca la sessió
 "Logs"
     Informes
 "Look up Metadata"
@@ -575,6 +599,8 @@
 "Max star rating for movies"
     Màx. classificació per a pel·lícules
 "Menu"
+"Message"
+    Missatge
 "Metadata Home Page"
 "Metadata Lookup"
 "Metadata Lookup Error"
@@ -644,9 +670,13 @@
 "Never Record"
     Mai enregistrar
 "New"
+"New account"
+    Compte nou
 "New episode"
 "New episodes only"
 "New Group"
+"New password"
+    Contrasenya nova
 "New Playlist"
 "New Search"
 "New Titles, Premieres"
@@ -727,6 +757,10 @@
 "Parental Level"
 "Part $1 of $2"
     Part $1 de $2
+"Password"
+    Contrasenya
+"Password changed."
+    S'ha canviat la contrasenya.
 "Past Month"
     Mes passat
 "Past Week"
@@ -742,6 +776,8 @@
     Cercar persones
 "People Search:"
 "Percent of time spent recording"
+"Permissions saved."
+    S'han desat els permisos.
 "Play"
 "Play All"
 "Play Next"
@@ -1019,6 +1055,8 @@
 "Searches will be performed against the title of all TV shows"
 "Seas/Ep"
 "Season"
+"Security"
+    Seguretat
 "Select some items above, or choose All songs."
 "Select the correct show"
 "Server returned invalid data when attempting to retrieve metadata."
@@ -1115,6 +1153,10 @@
 "Test Query"
     Prova la consulta
 "Text"
+"That username is already taken."
+    Aquest nom d'usuari ja està agafat.
+"The passwords do not match."
+    Les contrasenyes no coincideixen.
 "The play queue is empty"
 "The query took longer than $1 seconds. Check that every table is linked to the program in your search phrase."
 "The requested recording schedule has been deleted."
@@ -1231,6 +1273,10 @@
 "useonairguide"
     usar guiaa emesa
 "User Rating"
+"Username"
+    Nom d'usuari
+"Usernames need at least 4 letters, numbers, dots, dashes or underscores."
+    Els noms d'usuari necessiten almenys 4 lletres, números, punts, guions o guions baixos.
 "Value"
     Valor
 "Various Artists"
@@ -1283,6 +1329,8 @@
 "web_video_thumbnail_width"
 "Wednesday"
     Dimecres
+"Welcome $1"
+    Benvingut $1
 "welcome: backend_log"
     benvingut: log backend
 "welcome: music"
@@ -1312,7 +1360,11 @@
     Si
 "Yesterday"
     Ahir
+"you"
+    vós
 "You are missing a php extension for mysql interaction. Please install php-mysqli or similar"
+"You do not have permission to do this."
+    No teniu permís per fer això.
 "You must be running at least php 5.3 to use this program."
 "Your query can not be understood at: $1"
 "Your query contains text that is not valid UTF-8."

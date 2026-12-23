@@ -23,4 +23,7 @@
     t('Comparisons');
     t('Dates');
     t('Types');
-    
+// Errors from add_account() and set_password() in includes/permissions.php
+    t('Usernames need at least 4 letters, numbers, dots, dashes or underscores.');
+    t('JavaScript is needed to set a password.');
+    t('That username is already taken.');

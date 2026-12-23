@@ -2,7 +2,7 @@
 
 class Cache_APC implements Cache_Engine {
 
-    public function get($key = null) {
+    public function &get($key = null) {
         if (is_array($key)) {
             $ret = array();
             foreach ($key as $k => $v) {
@@ -11,7 +11,8 @@ class Cache_APC implements Cache_Engine {
             return $ret;
         }
 
-        return apcu_fetch($key);
+        $ret = apcu_fetch($key);
+        return $ret;
     }
 
     public function set($key, $data, $lifeLength) {

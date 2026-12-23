@@ -57,6 +57,13 @@
 "A subquery after FROM needs a name, such as (SELECT ...) AS x"
 "Aborted"
 "Aborting"
+"Account"
+"Account added."
+    Account toegevoegd.
+"Account deleted."
+    Account verwijderd.
+"Account Permissions"
+    Accountrechten
 "Action"
     Actie
 "Activate"
@@ -69,6 +76,8 @@
 "add string"
 "Add this Playlist as a Subplaylist"
 "Add to Queue"
+"Admin"
+    Beheerder
 "Admin Key"
 "Advanced"
 "Advanced Options"
@@ -196,6 +205,10 @@
 "Chan. Callsign"
 "Chan. Name"
 "Chan. Number"
+"Change"
+    Wijzigen
+"Change password"
+    Wachtwoord wijzigen
 "Channel"
     Zender
 "channel"
@@ -233,6 +246,8 @@
     reclamevrij
 "Comparisons"
     Vergelijkingen
+"Confirm password"
+    Wachtwoord bevestigen
 "Conflict"
 "Conflicts"
     Conflicten
@@ -296,6 +311,10 @@
 "Delete and rerecord $1"
     Verwijderen en $1 opnieuw opnemen
 "Delete Forever"
+"Delete Recordings"
+    Opnamen verwijderen
+"Delete the account "$1"?"
+    Account "$1" verwijderen?
 "Delete the playlist "$1"?"
 "DELETE this Saved Playlist"
 "DeleteKey"
@@ -491,6 +510,8 @@
 "Insert"
 "Internet Reference #"
 "Its table is added for you, but the search phrase has to link it to the program."
+"JavaScript is needed to set a password."
+    JavaScript is nodig om een wachtwoord in te stellen.
 "Jump"
     Ga
 "Jump back"
@@ -551,6 +572,8 @@
 "LOCKDOWN_NOTICE_2"
 "Logic"
     Logica
+"Logout"
+    Uitloggen
 "Logs"
     Logboek
 "Look up Metadata"
@@ -561,6 +584,8 @@
 "matches"
 "Max star rating for movies"
 "Menu"
+"Message"
+    Bericht
 "Metadata Home Page"
 "Metadata Lookup"
 "Metadata Lookup Error"
@@ -628,11 +653,15 @@
     Nooit Opnemen
 "New"
     Nieuw
+"New account"
+    Nieuw account
 "New episode"
 "New episodes only"
     Alleen nieuwe afleveringen
 "New Group"
     Nieuwe groep
+"New password"
+    Nieuw wachtwoord
 "New Playlist"
 "New Search"
 "New Titles, Premieres"
@@ -709,6 +738,10 @@
 "Parental Level"
 "Part $1 of $2"
     Deel $1 van $2
+"Password"
+    Wachtwoord
+"Password changed."
+    Wachtwoord gewijzigd.
 "Past Month"
 "Past Week"
 "Past Year"
@@ -721,6 +754,8 @@
     Personen zoeken
 "People Search:"
 "Percent of time spent recording"
+"Permissions saved."
+    Rechten opgeslagen.
 "Play"
 "Play All"
 "Play Next"
@@ -993,6 +1028,8 @@
 "Searches will be performed against the title of all TV shows"
 "Seas/Ep"
 "Season"
+"Security"
+    Beveiliging
 "Select some items above, or choose All songs."
 "Select the correct show"
 "Server returned invalid data when attempting to retrieve metadata."
@@ -1086,6 +1123,10 @@
     Query testen
 "Text"
     Tekst
+"That username is already taken."
+    Die gebruikersnaam is al in gebruik.
+"The passwords do not match."
+    De wachtwoorden komen niet overeen.
 "The play queue is empty"
 "The query took longer than $1 seconds. Check that every table is linked to the program in your search phrase."
 "The requested recording schedule has been deleted."
@@ -1201,6 +1242,10 @@
 "useonairguide"
     gebruikepg
 "User Rating"
+"Username"
+    Gebruikersnaam
+"Usernames need at least 4 letters, numbers, dots, dashes or underscores."
+    Gebruikersnamen hebben minstens 4 letters, cijfers, punten, streepjes of underscores nodig.
 "Value"
 "Various Artists"
 "Video"
@@ -1251,6 +1296,8 @@
 "web_video_thumbnail_width"
 "Wednesday"
     Woensdag
+"Welcome $1"
+    Welkom $1
 "welcome: backend_log"
     Logboek laten zien
 "welcome: music"
@@ -1284,7 +1331,11 @@
     Ja
 "Yesterday"
     Gisteren
+"you"
+    u
 "You are missing a php extension for mysql interaction. Please install php-mysqli or similar"
+"You do not have permission to do this."
+    U hebt hiervoor geen toestemming.
 "You must be running at least php 5.3 to use this program."
 "Your query can not be understood at: $1"
 "Your query contains text that is not valid UTF-8."

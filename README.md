@@ -49,11 +49,17 @@ sudo a2enmod rewrite env
 sudo a2ensite mythweb.conf  
 sudo systemctl restart apache2  
 
-Open http://127.0.0.1/mythweb and setup password.
+### First use: create the admin account
+1. On the MythWeb server on localhost http://localhost/mythweb
+2. Enter a username and a password.
 
----
+This account is the admin. For security, it can only be created on the server itself, and only while no admin account exists.
 
-
+### Add more accounts
+1. Log in as an admin, from any computer.
+2. Go to **Settings → Security**.
+3. Under **New account**, enter a username, tick what permissions the account may use, and enter the password twice.
+4. Click **Add**.
 
 ## 📜 License
 

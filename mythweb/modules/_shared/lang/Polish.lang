@@ -51,6 +51,14 @@
 "A subquery after FROM needs a name, such as (SELECT ...) AS x"
 "Aborted"
 "Aborting"
+"Account"
+    Konto
+"Account added."
+    Konto dodane.
+"Account deleted."
+    Konto usunięte.
+"Account Permissions"
+    Uprawnienia kont
 "Action"
     Akcja
 "Activate"
@@ -62,6 +70,8 @@
 "add string"
 "Add this Playlist as a Subplaylist"
 "Add to Queue"
+"Admin"
+    Administrator
 "Admin Key"
 "Advanced"
     Zaawansowany
@@ -189,6 +199,10 @@
     Nazwa kanału
 "Chan. Number"
     Numer kanału
+"Change"
+    Zmień
+"Change password"
+    Zmień hasło
 "Channel"
     Kanał
 "channel"
@@ -225,6 +239,8 @@
     bez reklam
 "Comparisons"
     Porównania
+"Confirm password"
+    Potwierdź hasło
 "Conflict"
 "Conflicts"
     konflikty
@@ -287,6 +303,10 @@
 "Delete and rerecord $1"
     Usuń i nagraj ponownie $1
 "Delete Forever"
+"Delete Recordings"
+    Usuwanie nagrań
+"Delete the account "$1"?"
+    Usunąć konto „$1”?
 "Delete the playlist "$1"?"
 "DELETE this Saved Playlist"
 "DeleteKey"
@@ -447,6 +467,8 @@
 "Insert"
 "Internet Reference #"
 "Its table is added for you, but the search phrase has to link it to the program."
+"JavaScript is needed to set a password."
+    Do ustawienia hasła potrzebny jest JavaScript.
 "Jump"
     Skocz
 "Jump back"
@@ -501,6 +523,8 @@
 "LOCKDOWN_NOTICE_2"
 "Logic"
     Logika
+"Logout"
+    Wyloguj
 "Logs"
     Logi
 "Look up Metadata"
@@ -511,6 +535,8 @@
 "matches"
 "Max star rating for movies"
 "Menu"
+"Message"
+    Komunikat
 "Metadata Home Page"
 "Metadata Lookup"
 "Metadata Lookup Error"
@@ -570,9 +596,13 @@
 "Never Record"
     Nigdy Nie Nagrywaj
 "New"
+"New account"
+    Nowe konto
 "New episode"
 "New episodes only"
 "New Group"
+"New password"
+    Nowe hasło
 "New Playlist"
 "New Search"
 "New Titles, Premieres"
@@ -637,6 +667,10 @@
 "Page Up"
 "Parental Level"
 "Part $1 of $2"
+"Password"
+    Hasło
+"Password changed."
+    Hasło zmienione.
 "Past Month"
 "Past Week"
 "Past Year"
@@ -649,6 +683,8 @@
     Szukaj Ludzi
 "People Search:"
 "Percent of time spent recording"
+"Permissions saved."
+    Uprawnienia zapisane.
 "Play"
 "Play All"
 "Play Next"
@@ -907,6 +943,8 @@
 "Searches will be performed against the title of all TV shows"
 "Seas/Ep"
 "Season"
+"Security"
+    Bezpieczeństwo
 "Select some items above, or choose All songs."
 "Select the correct show"
 "Server returned invalid data when attempting to retrieve metadata."
@@ -991,6 +1029,10 @@
     Testuj zapytanie
 "Text"
     Tekst
+"That username is already taken."
+    Ta nazwa użytkownika jest już zajęta.
+"The passwords do not match."
+    Hasła nie są zgodne.
 "The play queue is empty"
 "The query took longer than $1 seconds. Check that every table is linked to the program in your search phrase."
 "The requested recording schedule has been deleted."
@@ -1101,6 +1143,10 @@
 "Use single quotes around text, not double quotes."
 "useonairguide"
 "User Rating"
+"Username"
+    Nazwa użytkownika
+"Usernames need at least 4 letters, numbers, dots, dashes or underscores."
+    Nazwa użytkownika musi mieć co najmniej 4 litery, cyfry, kropki, myślniki lub podkreślenia.
 "Value"
     Wartość
 "Various Artists"
@@ -1150,6 +1196,8 @@
 "web_video_thumbnail_width"
 "Wednesday"
     Środa
+"Welcome $1"
+    Witaj $1
 "welcome: backend_log"
     Pokaż Logi Serwera.
 "welcome: music"
@@ -1179,7 +1227,11 @@
     Tak
 "Yesterday"
     Wczoraj
+"you"
+    ty
 "You are missing a php extension for mysql interaction. Please install php-mysqli or similar"
+"You do not have permission to do this."
+    Nie masz uprawnień do wykonania tej czynności.
 "You must be running at least php 5.3 to use this program."
 "Your query can not be understood at: $1"
 "Your query contains text that is not valid UTF-8."

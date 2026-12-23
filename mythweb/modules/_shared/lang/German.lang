@@ -77,6 +77,14 @@
     Abgebrochen
 "Aborting"
     Abgebrochen
+"Account"
+    Konto
+"Account added."
+    Konto hinzugefügt.
+"Account deleted."
+    Konto gelöscht.
+"Account Permissions"
+    Kontoberechtigungen
 "Action"
     Aktion
 "Activate"
@@ -96,6 +104,8 @@
 "Add this Playlist as a Subplaylist"
     Diese Wiedergabeliste als Unterwiedergabeliste hinzufügen
 "Add to Queue"
+"Admin"
+    Administrator
 "Admin Key"
     Admin Schlüssel
 "Advanced"
@@ -279,6 +289,10 @@
     Sendername
 "Chan. Number"
     Senderplatz
+"Change"
+    Ändern
+"Change password"
+    Passwort ändern
 "Channel"
     Sender
 "channel"
@@ -331,6 +345,8 @@
     Werbefrei
 "Comparisons"
     Vergleiche
+"Confirm password"
+    Passwort bestätigen
 "Conflict"
     Überschneidung
 "Conflicts"
@@ -413,6 +429,10 @@
     Löschen und &quot;$1&quot; erneut aufnehmen
 "Delete Forever"
     Für immer löschen
+"Delete Recordings"
+    Aufnahmen löschen
+"Delete the account "$1"?"
+    Konto „$1“ löschen?
 "Delete the playlist "$1"?"
 "DELETE this Saved Playlist"
     Gespeicherte Wiedergabeliste löschen
@@ -684,6 +704,8 @@
 "Internet Reference #"
     Internet Referenznummer
 "Its table is added for you, but the search phrase has to link it to the program."
+"JavaScript is needed to set a password."
+    Zum Festlegen eines Passworts wird JavaScript benötigt.
 "Jump"
     Springen
 "Jump back"
@@ -763,6 +785,8 @@
 "LOCKDOWN_NOTICE_2"
 "Logic"
     Logik
+"Logout"
+    Abmelden
 "Logs"
     Logs
 "Look up Metadata"
@@ -778,6 +802,8 @@
 "Max star rating for movies"
     Höchstwertung für Filme
 "Menu"
+"Message"
+    Meldung
 "Metadata Home Page"
     Metadaten Homepage
 "Metadata Lookup"
@@ -866,12 +892,16 @@
     Niemals aufnehmen
 "New"
     Neu
+"New account"
+    Neues Konto
 "New episode"
     Neue Folge
 "New episodes only"
     nur neue Folgen
 "New Group"
     Neue Gruppe
+"New password"
+    Neues Passwort
 "New Playlist"
 "New Search"
     Neue Suche
@@ -979,6 +1009,10 @@
     Altersfreigabe
 "Part $1 of $2"
     Teil $1 von $2
+"Password"
+    Passwort
+"Password changed."
+    Passwort geändert.
 "Past Month"
     Letzten Monat
 "Past Week"
@@ -998,6 +1032,8 @@
     Suche nach Darsteller:
 "Percent of time spent recording"
     Prozentuale Aufnahmezeit
+"Permissions saved."
+    Berechtigungen gespeichert.
 "Play"
     Abspielen
 "Play All"
@@ -1368,6 +1404,8 @@
     "Sta/Fol"
 "Season"
     Staffel
+"Security"
+    Sicherheit
 "Select some items above, or choose All songs."
 "Select the correct show"
     Wählen Sie die richtige Sendung
@@ -1496,6 +1534,10 @@
 "Test Query"
     Abfrage testen
 "Text"
+"That username is already taken."
+    Dieser Benutzername ist bereits vergeben.
+"The passwords do not match."
+    Die Passwörter stimmen nicht überein.
 "The play queue is empty"
 "The query took longer than $1 seconds. Check that every table is linked to the program in your search phrase."
 "The requested recording schedule has been deleted."
@@ -1653,6 +1695,10 @@
     DVB-EPG Daten verwenden
 "User Rating"
     Bewertung
+"Username"
+    Benutzername
+"Usernames need at least 4 letters, numbers, dots, dashes or underscores."
+    Benutzernamen brauchen mindestens 4 Buchstaben, Ziffern, Punkte, Binde- oder Unterstriche.
 "Value"
     Wert
 "Various Artists"
@@ -1721,6 +1767,8 @@
 "web_video_thumbnail_width"
 "Wednesday"
     Mittwoch
+"Welcome $1"
+    Willkommen $1
 "welcome: backend_log"
     Backend Log
 "welcome: music"
@@ -1757,8 +1805,12 @@
     Ja
 "Yesterday"
     gestern
+"you"
+    Sie
 "You are missing a php extension for mysql interaction. Please install php-mysqli or similar"
     Die PHP-Erweiterung für MySQL ist nicht installiert. Bitte installieren sie php-mysqli or ähnliches
+"You do not have permission to do this."
+    Sie sind dazu nicht berechtigt.
 "You must be running at least php 5.3 to use this program."
     Es ist mindestens PHP 5.3 zur Ausführung dieses Programms nötig.
 "Your query can not be understood at: $1"

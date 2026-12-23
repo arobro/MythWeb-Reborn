@@ -25,6 +25,9 @@
                                                   ),
                                 'default' => 'session',
                                );
+    // These change the database for everyone
+        if (!user_allowed('isAdmin'))
+            unset($Settings['tv']['choices']['channels'], $Settings['tv']['choices']['playgroup']);
 
         $Modules['tv'] = array('path'        => 'tv',
                                'sort'        => 1,

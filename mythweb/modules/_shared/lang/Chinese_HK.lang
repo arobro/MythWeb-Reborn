@@ -69,6 +69,14 @@
     中止
 "Aborting"
     正在中止
+"Account"
+    帳戶
+"Account added."
+    帳戶已新增。
+"Account deleted."
+    帳戶已刪除。
+"Account Permissions"
+    帳戶權限
 "Action"
     動作
 "Activate"
@@ -85,6 +93,8 @@
 "Add this Playlist as a Subplaylist"
     將此播放清單添加為子播放清單
 "Add to Queue"
+"Admin"
+    管理員
 "Admin Key"
     管理按鍵
 "Advanced"
@@ -262,6 +272,10 @@
     頻道名稱
 "Chan. Number"
     頻道編號
+"Change"
+    更改
+"Change password"
+    更改密碼
 "Channel"
     頻道
 "channel"
@@ -312,6 +326,8 @@
     無廣告
 "Comparisons"
     比較
+"Confirm password"
+    確認密碼
 "Conflict"
 "Conflicts"
 "Context"
@@ -389,6 +405,10 @@
     刪除並重新錄影 $1
 "Delete Forever"
     永久刪除
+"Delete Recordings"
+    刪除錄影
+"Delete the account "$1"?"
+    要刪除帳戶「$1」嗎?
 "Delete the playlist "$1"?"
 "DELETE this Saved Playlist"
     刪此儲存的播放清單
@@ -646,6 +666,8 @@
 "Internet Reference #"
     互聯網參考 #
 "Its table is added for you, but the search phrase has to link it to the program."
+"JavaScript is needed to set a password."
+    設定密碼需要 JavaScript。
 "Jump"
     跳
 "Jump back"
@@ -724,6 +746,8 @@
     to unlock this install. To disable this feature, review the README file.
 "Logic"
     邏輯
+"Logout"
+    登出
 "Logs"
     日誌
 "Look up Metadata"
@@ -737,6 +761,8 @@
 "Max star rating for movies"
     此電影的最大星級
 "Menu"
+"Message"
+    訊息
 "Metadata Home Page"
 "Metadata Lookup"
 "Metadata Lookup Error"
@@ -816,12 +842,16 @@
     永不錄影
 "New"
     新
+"New account"
+    新帳戶
 "New episode"
     新集數
 "New episodes only"
     只新集數
 "New Group"
     新羣組
+"New password"
+    新密碼
 "New Playlist"
 "New Search"
     新搜尋
@@ -935,6 +965,10 @@
     家長分級
 "Part $1 of $2"
     第 $1/$2 部份
+"Password"
+    密碼
+"Password changed."
+    密碼已更改。
 "Past Month"
     上個月
 "Past Week"
@@ -954,6 +988,8 @@
     搜尋人物：
 "Percent of time spent recording"
     用於錄影的時間百份比
+"Permissions saved."
+    權限已儲存。
 "Play"
     播放
 "Play All"
@@ -1304,6 +1340,8 @@
     季度／集數
 "Season"
     季度
+"Security"
+    安全
 "Select some items above, or choose All songs."
 "Select the correct show"
     選擇正確節目
@@ -1429,6 +1467,10 @@
     測試查詢
 "Text"
     文字
+"That username is already taken."
+    此用戶名稱已被使用。
+"The passwords do not match."
+    兩次輸入的密碼不相符。
 "The play queue is empty"
 "The query took longer than $1 seconds. Check that every table is linked to the program in your search phrase."
 "The requested recording schedule has been deleted."
@@ -1572,6 +1614,10 @@
 "useonairguide"
 "User Rating"
     用戶評級
+"Username"
+    用戶名稱
+"Usernames need at least 4 letters, numbers, dots, dashes or underscores."
+    用戶名稱最少要有 4 個字母、數字、點、連字號或底線。
 "Value"
     值
 "Various Artists"
@@ -1640,6 +1686,8 @@
 "web_video_thumbnail_width"
 "Wednesday"
     星期三
+"Welcome $1"
+    歡迎 $1
 "welcome: backend_log"
     顯示伺服器日誌。
 "welcome: music"
@@ -1675,8 +1723,12 @@
     是
 "Yesterday"
     昨日
+"you"
+    你
 "You are missing a php extension for mysql interaction. Please install php-mysqli or similar"
     缺少與 mysql 進行互動的 php 擴充套件。請安裝 php-mysqli 或類似軟件。
+"You do not have permission to do this."
+    你沒有權限執行此操作。
 "You must be running at least php 5.3 to use this program."
     要執行此程式，須有 php 5.3 或以上版本。
 "Your query can not be understood at: $1"

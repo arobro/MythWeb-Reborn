@@ -7,6 +7,9 @@
  * @subpackage  Settings
  **/
 
+    if (!user_allowed('isAdmin'))
+        return;
+
     $Settings['database'] = array('name'    => t('Database'),
                                   'choices' => array('settings' => t('Database Health'),
                                                     ),

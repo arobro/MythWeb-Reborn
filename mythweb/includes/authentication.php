@@ -1,4 +1,6 @@
 <?php
+require_once 'includes/permissions.php';
+
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
@@ -66,7 +68,12 @@ if (is_object($db)) {
         $db->query("CREATE TABLE IF NOT EXISTS mythweb_users (
             username VARCHAR(128) NOT NULL PRIMARY KEY,
             stored_key VARCHAR(64) NOT NULL,
-			token VARCHAR(64) NOT NULL
+			token VARCHAR(64) NOT NULL,
+            isAdmin TINYINT(1) NOT NULL DEFAULT 0,
+            allowRemote TINYINT(1) NOT NULL DEFAULT 1,
+            allowMusic TINYINT(1) NOT NULL DEFAULT 1,
+            allowVideo TINYINT(1) NOT NULL DEFAULT 1,
+            allowDelete TINYINT(1) NOT NULL DEFAULT 1
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;");
 
         $db->query("CREATE TABLE IF NOT EXISTS mythweb_ip_limits (
@@ -110,12 +117,12 @@ function update_db_ip_rate_limit(string $ip, int $count, int $last_failed): void
     } catch (Exception $e) {}
 }
 
-$user_count = 0;
+$has_admin = false;
 if (is_object($db) && $db_error === null) {
     try {
-        $user_count = (int)$db->query_col('SELECT COUNT(*) FROM mythweb_users');
+        $has_admin = (int)$db->query_col('SELECT COUNT(*) FROM mythweb_users WHERE isAdmin = 1') > 0;
     } catch (Exception $e) {
-        $user_count = 0;
+        $has_admin = false;
     }
 }
 
@@ -130,50 +137,34 @@ if (empty($_SESSION['authenticated']) && $failed_attempts >= MAX_LOGIN_ATTEMPTS
     renderAuthPage("Too many failed attempts ({$failed_attempts}/" . MAX_LOGIN_ATTEMPTS . "). Account locked. Try again in {$remaining} minutes.");
 }
 
-// ACCOUNT CREATION
+// ACCOUNT CREATION - only from localhost, and only while there is no admin
 if (isset($_POST['create_user'])) {
+    if ($has_admin) {
+        renderAuthPage("New accounts can only be created by an admin, under Settings > Security.");
+    }
     if (!$is_whitelisted) {
-        renderAuthPage("Access Denied", ($user_count === 0), false, ($user_count > 0));
-        exit();
+        renderAuthPage("", true);
     }
 
     if (empty($_POST['csrf_token']) || !hash_equals($_SESSION['csrf_token'] ?? '', $_POST['csrf_token'])) {
-        renderAuthPage("Invalid security token.", ($user_count === 0), $is_whitelisted, ($user_count > 0));
-        exit();
+        renderAuthPage("Invalid security token.", true);
     }
 
-    $login = sanitize_username($_POST['access_login'] ?? '');
-    $client_stored_key = trim($_POST['access_password'] ?? '');
-
-	if (strlen($login) < 4) {
-		renderAuthPage("Username must be at least 4 characters long.", ($user_count === 0), $is_whitelisted, ($user_count > 0));
-		exit();
-	}
-	
-    if (empty($login) || !is_valid_hex($client_stored_key, 64)) {
-        renderAuthPage("Invalid registration keys provided.", ($user_count === 0), $is_whitelisted, ($user_count > 0));
-        exit();
-    }
-
-    if (is_object($db)) {
-        try {
-            $count = (int)$db->query_col("SELECT COUNT(*) FROM mythweb_users WHERE username = ?", [$login]);
-
-            if ($count > 0) {
-                $safe_display_login = htmlspecialchars($login, ENT_QUOTES, 'UTF-8');
-                renderAuthPage("Username '{$safe_display_login}' is already taken. Please choose another.", false, true, true);
-                exit();
-            }
-
-			$token = bin2hex(random_bytes(32));
-			$db->query(
-				"INSERT INTO mythweb_users (username, stored_key, token) VALUES (?, ?, ?)",
-				[$login, $client_stored_key, $token]
-			);
-        } catch (Exception $e) {
-            renderAuthPage("A database error occurred while creating the user account.", ($user_count === 0), $is_whitelisted, ($user_count > 0));
-            exit();
+    $login = $_POST['access_login'] ?? '';
+    try {
+        // One at a time, so that two requests can't both create an admin.  Released when the request ends.
+        $db->query_col('SELECT GET_LOCK("mythweb_first_admin", 10)');
+        if ($db->query_col('SELECT COUNT(*) FROM mythweb_users WHERE isAdmin = 1')) {
+            renderAuthPage("");
         }
+        $error = add_account($login, $_POST['access_password'] ?? '',
+                             ['isAdmin' => 1, 'allowRemote' => 1, 'allowMusic' => 1, 'allowVideo' => 1, 'allowDelete' => 1]);
+        if ($error !== null) {
+            renderAuthPage($error, true);
+        }
+        $token = $db->query_col('SELECT token FROM mythweb_users WHERE username = ?', sanitize_username($login));
+    } catch (Exception $e) {
+        renderAuthPage("A database error occurred while creating the user account.", true);
     }
 
     session_regenerate_id(true);
@@ -186,15 +177,8 @@ if (isset($_POST['create_user'])) {
     exit();
 }
 
-if ($user_count === 0) {
-    renderAuthPage($db_error ?? "", true, $is_whitelisted);
-}
-
-if (isset($_GET['account']) && $_GET['account'] === 'register') {
-    if (!$is_whitelisted) {
-        renderAuthPage("Access Denied");
-    }
-    renderAuthPage("", false, true, true);
+if (!$has_admin) {
+    renderAuthPage($db_error ?? "", true);
 }
 
 // LOGIN VERIFICATION
@@ -290,8 +274,7 @@ if (empty($_SESSION['authenticated']) || $_SESSION['authenticated'] !== true) {
     renderAuthPage("");
 }
 
-if (empty($_SESSION['user_token']) ||
-	!$db->query_col('SELECT COUNT(*) FROM mythweb_users WHERE token = ?', [$_SESSION['user_token']])) {
+if (!current_account()) {
 	$_SESSION = [];
 	renderAuthPage("");
 }
@@ -330,6 +313,16 @@ $csrf_get_actions = array(
 );
 $csrf_module = (isset($Path) && is_array($Path)) ? (string)($Path[0] ?? '') : '';
 
+// Feeds are read only
+if ($csrf_module === 'rss' || $csrf_module === 'ical') {
+    $feed_actions = array_flip($csrf_get_actions[$Path[1] ?? ''] ?? array());
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' || array_intersect_key($_GET, $feed_actions)) {
+        http_response_code(403);
+        header('Content-Type: text/plain; charset=UTF-8');
+        exit('Feeds are read only.');
+    }
+}
+
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     if (!csrf_request_valid())
         csrf_reject();
@@ -345,7 +338,7 @@ if (isset($_GET['TRIGGER_MYTHWEB_LOCKDOWN']) && !csrf_request_valid()) {
     unset($_GET['TRIGGER_MYTHWEB_LOCKDOWN'], $_REQUEST['TRIGGER_MYTHWEB_LOCKDOWN']);
 }
 
-function renderAuthPage(string $error_msg = '', bool $no_password_set = false, bool $can_create_user = false, bool $is_registration = false) {
+function renderAuthPage(string $error_msg = '', bool $create_admin = false) {
     global $is_whitelisted;
 
     if (!isset($_SESSION['login_nonces']) || !is_array($_SESSION['login_nonces'])) {
@@ -370,13 +363,10 @@ function renderAuthPage(string $error_msg = '', bool $no_password_set = false, b
     .card { background-color: #335555; border: 1px solid #9090b0; display: inline-block; padding: 20px; text-align: left; min-width: 340px; }
     .header { background-color: #265990; border: 1px solid #9090b0; padding: 10px; font-size: 24px; color: #ff5555; text-align: center; }
     .alert { background-color: #443300; border: 1px solid #ffdd55; color: #ffdd55; padding: 10px; margin-bottom: 15px; width: 340px; margin: 10px auto; }
-    .error { color: #ff8888; font-weight: bold; margin-bottom: 10px; word-break: break-all; }
+    .error { color: #ff8888; font-weight: bold; margin-bottom: 10px; overflow-wrap: anywhere; }
     input[type="text"], input[type="password"] { width: 100%; padding: 8px; margin: 6px 0 15px 0; box-sizing: border-box; }
     input[type="submit"] { width: 100%; background-color: #226633; border: 1px solid #77bb88; color: #fff; padding: 10px; cursor: pointer; font-weight: bold; }
     input[type="submit"]:hover { background-color: #2e8b46; }
-    .nav-link { margin-top: 15px; text-align: center; }
-    .nav-link a { color: #ffdd55; text-decoration: none; }
-    .nav-link a:hover { text-decoration: underline; }
 
     @media screen and (max-width: 480px) {
         body { margin-top: 20px; padding: 0 10px; }
@@ -392,35 +382,9 @@ function renderAuthPage(string $error_msg = '', bool $no_password_set = false, b
   </style>
 
 <script src="<?php echo root_url.'js/crypto-js.min.js' ?>" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="<?php echo root_url.'js/account_keys.js' ?>"></script>
 
 <script type="text/javascript">
-  function hexToWordArray(hex) {
-      return CryptoJS.enc.Hex.parse(hex);
-  }
-
-  function wordArrayToHex(wordArray) {
-      return wordArray.toString(CryptoJS.enc.Hex);
-  }
-
-  function deriveClientKeys(password, salt) {
-      const saltWA = /^[a-fA-F0-9]+$/.test(salt) ? hexToWordArray(salt) : CryptoJS.enc.Utf8.parse(salt);
-      
-      // Standard PBKDF2 with SHA-256, 10000 iterations, 32-byte key length using salt string or hex
-      const derivedBitsWA = CryptoJS.PBKDF2(password, saltWA, {
-          keySize: 256 / 32,
-          iterations: 10000,
-          hasher: CryptoJS.algo.SHA256
-      });
-
-      const clientKeyWA = CryptoJS.SHA256(derivedBitsWA);
-      const storedKeyWA = CryptoJS.SHA256(clientKeyWA);
-
-      return {
-          clientKeyWA: clientKeyWA,
-          storedKeyHex: wordArrayToHex(storedKeyWA)
-      };
-  }
-
   function generateLoginProof(clientKeyWA, storedKeyHex, nonceHex) {
       const nonceWA = hexToWordArray(nonceHex);
       const storedKeyWA = hexToWordArray(storedKeyHex);
@@ -484,19 +448,18 @@ function handleFormSubmit(e) {
         
     if (userInput) userInput.value = rawUser;
     const rawPass = passInput.value;
-    const staticSalt = "MythWebSault_";
 
     try {
         if (createFlag) {
             if (confirmPassInput) confirmPassInput.value = '';
 
-            const keys = deriveClientKeys(rawPass, staticSalt);
+            const keys = deriveClientKeys(rawPass, ACCOUNT_SALT);
             passInput.value = keys.storedKeyHex;
             form.submit();
             return false;
         }
 
-        const keys = deriveClientKeys(rawPass, staticSalt);
+        const keys = deriveClientKeys(rawPass, ACCOUNT_SALT);
         const serverNonce = nonceInput ? nonceInput.value.trim() : '';
 
         // Generate SCRAM proof: ClientKey XOR HMAC(data: Nonce, key: StoredKey)
@@ -514,21 +477,13 @@ function handleFormSubmit(e) {
 </head>
 <body>
   <div class="header">
-    <?php 
-      if ($no_password_set && $can_create_user) {
-          echo 'Create Admin';
-      } elseif ($is_registration) {
-          echo 'Create New Account';
-      } else {
-          echo 'Login';
-      }
-    ?>
+    <?php echo $create_admin ? 'Create Admin' : 'Login'; ?>
   </div>
   <br />
 
-  <?php if ($no_password_set): ?>
+  <?php if ($create_admin): ?>
     <div class="alert">
-      <strong>Notice:</strong> No account detected in database.
+      <strong>Notice:</strong> No admin account exists.
     </div>
   <?php endif; ?>
 
@@ -537,7 +492,7 @@ function handleFormSubmit(e) {
   <?php endif; ?>
 
   <div class="card">
-    <?php if (($no_password_set && $can_create_user) || $is_registration): ?>
+    <?php if ($create_admin && $is_whitelisted): ?>
 		<form method="post" id="authform" onsubmit="return handleFormSubmit(event);">
 		  <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8'); ?>" />
 		  <input type="hidden" id="create_user_flag" name="create_user" value="1" />
@@ -578,17 +533,11 @@ function handleFormSubmit(e) {
 		   autocomplete="new-password" 
 		 />
 					
-		  <input type="submit" style="background-color: #0000FF;" value="<?php echo $is_registration ? 'Register' : 'Create User'; ?>" />
+		  <input type="submit" style="background-color: #0000FF;" value="Create User" />
 		</form>
-			  
-      <?php if ($is_registration): ?>
-        <div class="nav-link">
-          <a href="?account=">Already have an account?</a>
-        </div>
-      <?php endif; ?>
 
-    <?php elseif ($no_password_set && !$can_create_user): ?>
-      <p style="color: #ffdd55;">Please login with http://127.0.0.1/ to setup.</p>
+    <?php elseif ($create_admin): ?>
+      <p style="color: #ffdd55;">New accounts can only be created on localhost.</p>
 
     <?php else: ?>
       <form method="post" id="authform" onsubmit="return handleFormSubmit(event);">
@@ -603,14 +552,6 @@ function handleFormSubmit(e) {
 
         <input type="submit" value="Login" />
       </form>
-
-      <div class="nav-link">
-        <?php
-        if ($is_whitelisted) {
-            echo '<a href="?account=register">Create an account</a>';
-        }
-        ?>
-      </div>
     <?php endif; ?>
   </div>
 

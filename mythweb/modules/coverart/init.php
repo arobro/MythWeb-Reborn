@@ -9,6 +9,9 @@
  *
  **/
 
+    if (!user_allowed('allowVideo'))
+        return;
+
     $Modules['coverart'] = [
         'path'   => 'coverart',
         'hidden' => true,

@@ -75,6 +75,14 @@
     Εγκαταλήφθηκε
 "Aborting"
     Εγκαταλείπω
+"Account"
+    Λογαριασμός
+"Account added."
+    Ο λογαριασμός προστέθηκε.
+"Account deleted."
+    Ο λογαριασμός διαγράφηκε.
+"Account Permissions"
+    Δικαιώματα λογαριασμών
 "Action"
     Ενέργεια
 "Activate"
@@ -92,6 +100,8 @@
 "Add this Playlist as a Subplaylist"
     Ενσωμάτωση αυτής της λίστας σε άλλη
 "Add to Queue"
+"Admin"
+    Διαχειριστής
 "Admin Key"
     Κλειδί διαχειριστή
 "Advanced"
@@ -274,6 +284,10 @@
     Ονομασία καναλιού
 "Chan. Number"
     Αριθ. Καναλιού
+"Change"
+    Αλλαγή
+"Change password"
+    Αλλαγή κωδικού
 "Channel"
     Κανάλι
 "channel"
@@ -326,6 +340,8 @@
     χωρίς διαφημίσεις
 "Comparisons"
     Συγκρίσεις
+"Confirm password"
+    Επιβεβαίωση κωδικού
 "Conflict"
     Σύγκρουση
 "Conflicts"
@@ -407,6 +423,10 @@
     Διαγραφή και επανεγγραφή $1
 "Delete Forever"
     Οριστική Διαγραφή
+"Delete Recordings"
+    Διαγραφή εγγραφών
+"Delete the account "$1"?"
+    Διαγραφή του λογαριασμού «$1»;
 "Delete the playlist "$1"?"
 "DELETE this Saved Playlist"
 "DeleteKey"
@@ -640,6 +660,8 @@
 "Internet Reference #"
     Αναγνωριστικό Internet #
 "Its table is added for you, but the search phrase has to link it to the program."
+"JavaScript is needed to set a password."
+    Απαιτείται JavaScript για τον ορισμό κωδικού.
 "Jump"
 "Jump back"
 "Jump forward"
@@ -711,6 +733,8 @@
 "LOCKDOWN_NOTICE_2"
 "Logic"
     Λογική
+"Logout"
+    Αποσύνδεση
 "Logs"
     Καταγραφές
 "Look up Metadata"
@@ -725,6 +749,8 @@
 "Max star rating for movies"
     Μέγιστη βαθμολογία αστεριών για ταινίες
 "Menu"
+"Message"
+    Μήνυμα
 "Metadata Home Page"
     Ιστοσελίδα Πληροφοριών
 "Metadata Lookup"
@@ -810,12 +836,16 @@
     Να μη γραφτεί ποτέ
 "New"
     Νέο
+"New account"
+    Νέος λογαριασμός
 "New episode"
     Νέο επεισόδιο
 "New episodes only"
     Μόνο νέα επεισόδια
 "New Group"
     Νέα Ομάδα
+"New password"
+    Νέος κωδικός
 "New Playlist"
 "New Search"
     Νέα Αναζήτηση
@@ -922,6 +952,10 @@
     Γονικό Επίπεδο
 "Part $1 of $2"
     Τμήμα $1 από $2
+"Password"
+    Κωδικός πρόσβασης
+"Password changed."
+    Ο κωδικός άλλαξε.
 "Past Month"
     Τον Περασμένο Μήνα
 "Past Week"
@@ -941,6 +975,8 @@
     Αναζήτηση Ανθρώπων:
 "Percent of time spent recording"
     Ποσοστό του χρόνου αφιερωμένο σε εγγραφές
+"Permissions saved."
+    Τα δικαιώματα αποθηκεύτηκαν.
 "Play"
     Προβολή
 "Play All"
@@ -1261,6 +1297,8 @@
     Κύκλος/Επ
 "Season"
     Κύκλος
+"Security"
+    Ασφάλεια
 "Select some items above, or choose All songs."
 "Select the correct show"
     Επιλέξτε τη σωστή εκπομπή
@@ -1388,6 +1426,10 @@
     Δοκιμή ερωτήματος
 "Text"
     Κείμενο
+"That username is already taken."
+    Αυτό το όνομα χρήστη χρησιμοποιείται ήδη.
+"The passwords do not match."
+    Οι κωδικοί δεν ταιριάζουν.
 "The play queue is empty"
 "The query took longer than $1 seconds. Check that every table is linked to the program in your search phrase."
 "The requested recording schedule has been deleted."
@@ -1538,6 +1580,10 @@
     χρήση EIT
 "User Rating"
     Αξιολόγηση Χρήστη
+"Username"
+    Όνομα χρήστη
+"Usernames need at least 4 letters, numbers, dots, dashes or underscores."
+    Τα ονόματα χρήστη χρειάζονται τουλάχιστον 4 γράμματα, αριθμούς, τελείες, παύλες ή κάτω παύλες.
 "Value"
     Τιμή
 "Various Artists"
@@ -1606,6 +1652,8 @@
 "web_video_thumbnail_width"
 "Wednesday"
     Τετάρτη
+"Welcome $1"
+    Καλώς ήρθατε $1
 "welcome: backend_log"
     καλωσήρθατε: καταγραφές διακομιστή
 "welcome: music"
@@ -1641,8 +1689,12 @@
     Ναι
 "Yesterday"
     Χθες
+"you"
+    εσείς
 "You are missing a php extension for mysql interaction. Please install php-mysqli or similar"
     Σας λείπει μια επέκταση της php που χρειάζεται για αλληλεπίδραση με την mysql. Παρακαλώ εγκαταστήστε το php-mysqli ή κάτι παρόμοιο
+"You do not have permission to do this."
+    Δεν έχετε δικαίωμα να το κάνετε αυτό.
 "You must be running at least php 5.3 to use this program."
     Πρέπει να τρέχετε τουλάχιστον την έκδοση 5.3 για να χρησιμοποιήσετε αυτό το πρόγραμμα.
 "Your query can not be understood at: $1"

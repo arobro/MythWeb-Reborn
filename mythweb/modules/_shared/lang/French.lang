@@ -79,6 +79,14 @@
     Interrompu
 "Aborting"
     En interruption
+"Account"
+    Compte
+"Account added."
+    Compte ajouté.
+"Account deleted."
+    Compte supprimé.
+"Account Permissions"
+    Autorisations des comptes
 "Action"
     Action
 "Activate"
@@ -98,6 +106,8 @@
 "Add this Playlist as a Subplaylist"
     Ajouter cette liste de lecture comme sous-liste
 "Add to Queue"
+"Admin"
+    Administrateur
 "Admin Key"
     Code contrôle parental
 "Advanced"
@@ -282,6 +292,10 @@
     Nom de chaîne
 "Chan. Number"
     N° de chaîne
+"Change"
+    Modifier
+"Change password"
+    Changer le mot de passe
 "Channel"
     Chaîne
 "channel"
@@ -334,6 +348,8 @@
     sans publicité
 "Comparisons"
     Comparaisons
+"Confirm password"
+    Confirmer le mot de passe
 "Conflict"
     Conflit
 "Conflicts"
@@ -415,6 +431,10 @@
     Supprimer et réenregistrer $1
 "Delete Forever"
     Supprimer définitivement
+"Delete Recordings"
+    Supprimer des enregistrements
+"Delete the account "$1"?"
+    Supprimer le compte « $1 » ?
 "Delete the playlist "$1"?"
 "DELETE this Saved Playlist"
     SUPPRIMER cette liste de lecture sauvegardée
@@ -692,6 +712,8 @@
 "Internet Reference #"
     N° référence Internet
 "Its table is added for you, but the search phrase has to link it to the program."
+"JavaScript is needed to set a password."
+    JavaScript est nécessaire pour définir un mot de passe.
 "Jump"
     Aller
 "Jump back"
@@ -773,6 +795,8 @@
     (lire les fichiers INSTALL et README) et supprimer pour activer cette installation. Pour désactiver cette fonctionnalité, lisez le fichier README.
 "Logic"
     Logique
+"Logout"
+    Déconnexion
 "Logs"
     Journaux
 "Look up Metadata"
@@ -788,6 +812,7 @@
 "Max star rating for movies"
     Nombre maximal d'étoiles pour les films
 "Menu"
+"Message"
 "Metadata Home Page"
     Page d'accueil des métadonnées
 "Metadata Lookup"
@@ -879,12 +904,16 @@
     Ne jamais enregistrer
 "New"
     Nouveau
+"New account"
+    Nouveau compte
 "New episode"
     Nouvel épisode
 "New episodes only"
     Seulement les nouveaux épisodes
 "New Group"
     Nouveau groupe
+"New password"
+    Nouveau mot de passe
 "New Playlist"
 "New Search"
     Nouvelle recherche
@@ -995,6 +1024,10 @@
     Niveau parental
 "Part $1 of $2"
     Partie $1 de $2
+"Password"
+    Mot de passe
+"Password changed."
+    Mot de passe modifié.
 "Past Month"
     Mois dernier
 "Past Week"
@@ -1014,6 +1047,8 @@
     Recherche de personnes :
 "Percent of time spent recording"
     Pourcentage de temps passé à enregistrer
+"Permissions saved."
+    Autorisations enregistrées.
 "Play"
     Lecture
 "Play All"
@@ -1384,6 +1419,8 @@
     Sais/Ép
 "Season"
     Saison
+"Security"
+    Sécurité
 "Select some items above, or choose All songs."
 "Select the correct show"
     Sélectionner le bon programme
@@ -1519,6 +1556,10 @@
     Tester la requête
 "Text"
     Texte
+"That username is already taken."
+    Ce nom d'utilisateur est déjà pris.
+"The passwords do not match."
+    Les mots de passe ne correspondent pas.
 "The play queue is empty"
 "The query took longer than $1 seconds. Check that every table is linked to the program in your search phrase."
 "The requested recording schedule has been deleted."
@@ -1675,6 +1716,10 @@
     utiliser le guide des programmes électronique
 "User Rating"
     Évaluation des utilisateurs
+"Username"
+    Nom d'utilisateur
+"Usernames need at least 4 letters, numbers, dots, dashes or underscores."
+    Les noms d'utilisateur doivent comporter au moins 4 lettres, chiffres, points, tirets ou tirets bas.
 "Value"
     Valeur
 "Various Artists"
@@ -1762,6 +1807,8 @@
     Largeur des miniatures d'affiche vidéo web
 "Wednesday"
     Mercredi
+"Welcome $1"
+    Bienvenue $1
 "welcome: backend_log"
     Afficher les journaux d'événements.
 "welcome: music"
@@ -1798,8 +1845,12 @@
     Oui
 "Yesterday"
     Hier
+"you"
+    vous
 "You are missing a php extension for mysql interaction. Please install php-mysqli or similar"
     Il vous manque une extension PHP pour utiliser mysql. Veuillez installer php-mysqli ou un module similaire.
+"You do not have permission to do this."
+    Vous n'avez pas l'autorisation de faire cela.
 "You must be running at least php 5.3 to use this program."
     Vous devez utiliser au minimum la version 5.3 de PHP pour utiliser de programme.
 "Your query can not be understood at: $1"

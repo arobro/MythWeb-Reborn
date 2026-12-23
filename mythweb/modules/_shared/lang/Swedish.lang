@@ -77,6 +77,14 @@
     Avbruten
 "Aborting"
     Avbryter
+"Account"
+    Konto
+"Account added."
+    Kontot har lagts till.
+"Account deleted."
+    Kontot har tagits bort.
+"Account Permissions"
+    Kontobehörigheter
 "Action"
     Handling
 "Activate"
@@ -96,6 +104,8 @@
 "Add this Playlist as a Subplaylist"
     Lägg till denna spellista som en underspellista
 "Add to Queue"
+"Admin"
+    Administratör
 "Admin Key"
     Administrations nyckel
 "Advanced"
@@ -277,6 +287,10 @@
     Kanalnamn
 "Chan. Number"
     Kanalnummer
+"Change"
+    Ändra
+"Change password"
+    Ändra lösenord
 "Channel"
     Kanal
 "channel"
@@ -329,6 +343,8 @@
     reklamfri
 "Comparisons"
     Jämförelser
+"Confirm password"
+    Bekräfta lösenord
 "Conflict"
     Konflikt
 "Conflicts"
@@ -411,6 +427,10 @@
     Radera och återinspela $1
 "Delete Forever"
     Radera För alltid
+"Delete Recordings"
+    Ta bort inspelningar
+"Delete the account "$1"?"
+    Ta bort kontot "$1"?
 "Delete the playlist "$1"?"
 "DELETE this Saved Playlist"
     RADERA denna sparade spellista
@@ -688,6 +708,8 @@
 "Internet Reference #"
     Internetreferens-#
 "Its table is added for you, but the search phrase has to link it to the program."
+"JavaScript is needed to set a password."
+    JavaScript krävs för att ange ett lösenord.
 "Jump"
     Gå
 "Jump back"
@@ -769,6 +791,8 @@
     LÅSNER_FÖRVARNING_2
 "Logic"
     Logik
+"Logout"
+    Logga ut
 "Logs"
     Logg
 "Look up Metadata"
@@ -784,6 +808,8 @@
 "Max star rating for movies"
     Max stjärnbetyg för filmer
 "Menu"
+"Message"
+    Meddelande
 "Metadata Home Page"
 "Metadata Lookup"
 "Metadata Lookup Error"
@@ -871,12 +897,16 @@
     Spela aldrig in
 "New"
     Ny
+"New account"
+    Nytt konto
 "New episode"
     Nytt avsnitt
 "New episodes only"
     Endast nya avsnitt
 "New Group"
     Ny grupp
+"New password"
+    Nytt lösenord
 "New Playlist"
 "New Search"
     Ny sökning
@@ -983,6 +1013,10 @@
     Föräldranivå
 "Part $1 of $2"
     Del $1 av $2
+"Password"
+    Lösenord
+"Password changed."
+    Lösenordet har ändrats.
 "Past Month"
     Senaste månaden
 "Past Week"
@@ -1002,6 +1036,8 @@
     Sök person:
 "Percent of time spent recording"
     Procent av tid i inspelningsläge
+"Permissions saved."
+    Behörigheterna har sparats.
 "Play"
     Spela
 "Play All"
@@ -1372,6 +1408,8 @@
     Säs/avs
 "Season"
     Säsong
+"Security"
+    Säkerhet
 "Select some items above, or choose All songs."
 "Select the correct show"
     Välj rätt show
@@ -1505,6 +1543,10 @@
 "Test Query"
     Testa fråga
 "Text"
+"That username is already taken."
+    Användarnamnet är redan upptaget.
+"The passwords do not match."
+    Lösenorden stämmer inte överens.
 "The play queue is empty"
 "The query took longer than $1 seconds. Check that every table is linked to the program in your search phrase."
 "The requested recording schedule has been deleted."
@@ -1660,6 +1702,10 @@
     Användar guide information från tv sändnigen.
 "User Rating"
     Användarbetyg
+"Username"
+    Användarnamn
+"Usernames need at least 4 letters, numbers, dots, dashes or underscores."
+    Användarnamn måste ha minst 4 bokstäver, siffror, punkter, bindestreck eller understreck.
 "Value"
     Värde
 "Various Artists"
@@ -1747,6 +1793,8 @@
     webb_video_miniatyrbild_bredd
 "Wednesday"
     Onsdag
+"Welcome $1"
+    Välkommen $1
 "welcome: backend_log"
     Visa serverloggarna.
 "welcome: music"
@@ -1783,8 +1831,12 @@
     Ja
 "Yesterday"
     Igår
+"you"
+    du
 "You are missing a php extension for mysql interaction. Please install php-mysqli or similar"
     Du saknar ett php-tillägg för mysql-interaktion. Vänligen installera php-mysqli eller liknande
+"You do not have permission to do this."
+    Du har inte behörighet att göra detta.
 "You must be running at least php 5.3 to use this program."
     Du måste köra minst version 5.3 av php för att använda detta program.
 "Your query can not be understood at: $1"

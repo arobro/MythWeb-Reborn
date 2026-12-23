@@ -75,6 +75,13 @@
     Interrotto
 "Aborting"
     Interrompendo
+"Account"
+"Account added."
+    Account aggiunto.
+"Account deleted."
+    Account eliminato.
+"Account Permissions"
+    Permessi degli account
 "Action"
     Azione
 "Activate"
@@ -92,6 +99,8 @@
 "Add this Playlist as a Subplaylist"
     Aggiungi questa Playlist alla sotto-Playlist
 "Add to Queue"
+"Admin"
+    Amministratore
 "Admin Key"
     Chiave amministratore
 "Advanced"
@@ -281,6 +290,10 @@
     Nome Can.
 "Chan. Number"
     Numero Can.
+"Change"
+    Cambia
+"Change password"
+    Cambia password
 "channel"
     canale
 "Channel"
@@ -333,6 +346,8 @@
     pubbli.lib.
 "Comparisons"
     Confronti
+"Confirm password"
+    Conferma password
 "Conflict"
     Conflitto
 "Conflicts"
@@ -414,6 +429,10 @@
     Elimina e ri-registra $1
 "Delete Forever"
     Elimina per sempre
+"Delete Recordings"
+    Elimina registrazioni
+"Delete the account "$1"?"
+    Eliminare l’account «$1»?
 "Delete the playlist "$1"?"
 "DELETE this Saved Playlist"
     ELIMINA questa Playlist salvata
@@ -690,6 +709,8 @@
 "Internet Reference #"
     Internet di riferimento
 "Its table is added for you, but the search phrase has to link it to the program."
+"JavaScript is needed to set a password."
+    Per impostare una password è necessario JavaScript.
 "Jump"
     Salta
 "Jump back"
@@ -771,6 +792,8 @@
     per sbloccare questa installazione. Per disabilitare questa funzione, rivedere il file README.
 "Logic"
     Logica
+"Logout"
+    Esci
 "Logs"
     Log
 "Look up Metadata"
@@ -786,6 +809,8 @@
 "Max star rating for movies"
     Massima stella di valutazione per i film
 "Menu"
+"Message"
+    Messaggio
 "Metadata Home Page"
     Pagina principale metadati
 "Metadata Lookup"
@@ -874,12 +899,16 @@
     Non registrare
 "New"
     Nuovo
+"New account"
+    Nuovo account
 "New episode"
     Nuovo episodii
 "New episodes only"
     Solo nuovi episodi
 "New Group"
     Nuovo gruppo
+"New password"
+    Nuova password
 "New Playlist"
 "New Search"
     Nuova ricerca
@@ -988,6 +1017,9 @@
     Livello controllo genitori
 "Part $1 of $2"
     Parte $1 di $2
+"Password"
+"Password changed."
+    Password modificata.
 "Past Month"
     Mese passato
 "Past Week"
@@ -1007,6 +1039,8 @@
     Ricerca persone:
 "Percent of time spent recording"
     Percentuale di tempo speso per registrazione
+"Permissions saved."
+    Permessi salvati.
 "Play"
     Riproduzione
 "Play All"
@@ -1373,6 +1407,8 @@
     Sta/Ep
 "Season"
     Stagione
+"Security"
+    Sicurezza
 "Select some items above, or choose All songs."
 "Select the correct show"
     Selezionare lo spettacolo corrente
@@ -1504,6 +1540,10 @@
     Prova query
 "Text"
     Testo
+"That username is already taken."
+    Questo nome utente è già in uso.
+"The passwords do not match."
+    Le password non corrispondono.
 "The play queue is empty"
 "The query took longer than $1 seconds. Check that every table is linked to the program in your search phrase."
 "The requested recording schedule has been deleted."
@@ -1658,6 +1698,10 @@
     usaguidaonair
 "User Rating"
     Valutazione utente
+"Username"
+    Nome utente
+"Usernames need at least 4 letters, numbers, dots, dashes or underscores."
+    I nomi utente richiedono almeno 4 lettere, numeri, punti, trattini o trattini bassi.
 "Value"
     Valore
 "Various Artists"
@@ -1726,6 +1770,8 @@
 "web_video_thumbnail_width"
 "Wednesday"
     Mercoledì
+"Welcome $1"
+    Benvenuto $1
 "welcome: backend_log"
     Mostrare i registri del server
 "welcome: music"
@@ -1763,8 +1809,12 @@
     Si
 "Yesterday"
     Ieri
+"you"
+    tu
 "You are missing a php extension for mysql interaction. Please install php-mysqli or similar"
     Manca l'estensione php per interazione con mysql. Installare pacchetto php-mysql o simile
+"You do not have permission to do this."
+    Non si dispone dei permessi per questa operazione.
 "You must be running at least php 5.3 to use this program."
     Si deve eseguire l'ultimo php 5.3 per usare questo programma.
 "Your query can not be understood at: $1"

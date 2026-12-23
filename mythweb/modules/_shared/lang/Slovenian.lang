@@ -64,6 +64,14 @@
     Preklicano
 "Aborting"
     Preklicujem
+"Account"
+    Račun
+"Account added."
+    Račun je dodan.
+"Account deleted."
+    Račun je izbrisan.
+"Account Permissions"
+    Dovoljenja računov
 "Action"
     Akcija
 "Activate"
@@ -81,6 +89,8 @@
 "Add this Playlist as a Subplaylist"
     Dodaj ta seznam kot podseznam
 "Add to Queue"
+"Admin"
+    Skrbnik
 "Admin Key"
     Admin ključ
 "Advanced"
@@ -251,6 +261,10 @@
     Ime kanala
 "Chan. Number"
     Številka kanala
+"Change"
+    Spremeni
+"Change password"
+    Spremeni geslo
 "Channel"
     Kanal
 "channel"
@@ -297,6 +311,8 @@
     brez reklam
 "Comparisons"
     Primerjave
+"Confirm password"
+    Potrdite geslo
 "Conflict"
     Konflikt
 "Conflicts"
@@ -374,6 +390,10 @@
     Odstrani + ponovno posnami $1
 "Delete Forever"
     Dokončno odstrani
+"Delete Recordings"
+    Brisanje posnetkov
+"Delete the account "$1"?"
+    Izbrišem račun »$1«?
 "Delete the playlist "$1"?"
 "DELETE this Saved Playlist"
     ODSTRANI ta seznam predvajanja
@@ -612,6 +632,8 @@
     Vstavi
 "Internet Reference #"
 "Its table is added for you, but the search phrase has to link it to the program."
+"JavaScript is needed to set a password."
+    Za nastavitev gesla je potreben JavaScript.
 "Jump"
     Skoči
 "Jump back"
@@ -686,6 +708,8 @@
 "LOCKDOWN_NOTICE_2"
 "Logic"
     Logika
+"Logout"
+    Odjava
 "Logs"
     Dnevniki
 "Look up Metadata"
@@ -699,6 +723,8 @@
 "Max star rating for movies"
     Največja ocena za filme
 "Menu"
+"Message"
+    Sporočilo
 "Metadata Home Page"
 "Metadata Lookup"
 "Metadata Lookup Error"
@@ -781,10 +807,14 @@
     Nikoli ne snemaj
 "New"
     Novo
+"New account"
+    Nov račun
 "New episode"
 "New episodes only"
 "New Group"
     Nova skupina
+"New password"
+    Novo geslo
 "New Playlist"
 "New Search"
     Novo iskanje
@@ -875,6 +905,10 @@
 "Parental Level"
 "Part $1 of $2"
     Del $1 od $2
+"Password"
+    Geslo
+"Password changed."
+    Geslo je spremenjeno.
 "Past Month"
     Prejšnji mesec
 "Past Week"
@@ -893,6 +927,8 @@
 "People Search:"
 "Percent of time spent recording"
     Čas, v procentih, uporabljen za snemanje
+"Permissions saved."
+    Dovoljenja so shranjena.
 "Play"
     Predvajaj
 "Play All"
@@ -1221,6 +1257,8 @@
 "Searches will be performed against the title of all TV shows"
 "Seas/Ep"
 "Season"
+"Security"
+    Varnost
 "Select some items above, or choose All songs."
 "Select the correct show"
 "Server returned invalid data when attempting to retrieve metadata."
@@ -1340,6 +1378,10 @@
     Preizkusi poizvedbo
 "Text"
     Besedilo
+"That username is already taken."
+    To uporabniško ime je že zasedeno.
+"The passwords do not match."
+    Gesli se ne ujemata.
 "The play queue is empty"
 "The query took longer than $1 seconds. Check that every table is linked to the program in your search phrase."
 "The requested recording schedule has been deleted."
@@ -1477,6 +1519,10 @@
 "useonairguide"
     uporabi vodiča po zraku
 "User Rating"
+"Username"
+    Uporabniško ime
+"Usernames need at least 4 letters, numbers, dots, dashes or underscores."
+    Uporabniško ime mora imeti vsaj 4 črke, številke, pike, vezaje ali podčrtaje.
 "Value"
     Vrednost
 "Various Artists"
@@ -1561,6 +1607,8 @@
     Širina slike
 "Wednesday"
     Sreda
+"Welcome $1"
+    Dobrodošli $1
 "welcome: backend_log"
     Backend dnevniki
 "welcome: music"
@@ -1594,7 +1642,11 @@
     Da
 "Yesterday"
     Včeraj
+"you"
+    vi
 "You are missing a php extension for mysql interaction. Please install php-mysqli or similar"
+"You do not have permission to do this."
+    Za to nimate dovoljenja.
 "You must be running at least php 5.3 to use this program."
 "Your query can not be understood at: $1"
 "Your query contains text that is not valid UTF-8."

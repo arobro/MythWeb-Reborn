@@ -10,6 +10,9 @@
  * @subpackage  Settings
  **/
 
+    if (!user_allowed('isAdmin'))
+        return;
+
     $Settings['mythtv'] = [
         'name'    => t('MythTV'),
         'choices' => [

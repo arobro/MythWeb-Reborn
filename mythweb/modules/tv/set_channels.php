@@ -9,6 +9,8 @@
  *
  **/
 
+    require_permission('isAdmin');
+
 // Save?
     if (!empty($_POST['save'])) {
     // Parse the post variables and save each group of channel info

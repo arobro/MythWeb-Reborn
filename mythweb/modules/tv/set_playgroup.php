@@ -9,6 +9,8 @@
  *
  **/
 
+    require_permission('isAdmin');
+
 // We're now outside of the tv module directory, so we need to re-add it as a
 // search path.
     ini_set('include_path', ini_get('include_path').PATH_SEPARATOR.'modules/tv');

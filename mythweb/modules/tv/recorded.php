@@ -14,6 +14,7 @@
 
 // Delete or undelete a program?
     if (!empty($_REQUEST['delete']) || !empty($_REQUEST['undelete'])) {
+        require_permission('allowDelete');
         if (!empty($_REQUEST['delete']))
           $backendstr = 'DELETE_RECORDING';
         else

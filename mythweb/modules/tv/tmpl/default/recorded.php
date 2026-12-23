@@ -201,7 +201,7 @@ EOM;
                  t('Still Recording: Edit'),
                  "</a>\n        ";
         }
-        if ($show->can_delete) {
+        if ($show->can_delete && user_allowed('allowDelete')) {
         ?><a onclick="javascript:confirm_delete(<?php echo $row+$offset ?>, false)"
             title="<?php echo html_entities(t('Delete $1', preg_replace('/: $/', '', $show->title.': '.$show->subtitle))) ?>"
             ><?php if (get_backend_setting('AutoExpireInsteadOfDelete') > 0 &&
@@ -226,13 +226,14 @@ EOM;
     <td colspan="6" valign="top"><?php echo html_entities($show->description) ?></td>
     <td colspan="<?php echo 2 + $recgroup_cols ?>" class="x-progflags"><?php
         // Auto expire is interactive
-            echo '<a onclick="set_autoexpire(', $row, ')" class="_autoexpire">',
+            $can_expire = user_allowed('allowDelete');
+            echo $can_expire ? '<a onclick="set_autoexpire('.$row.')" class="_autoexpire">' : '',
                  '<img id="autoexpire_', $row, '" src="', skin_url, '/img/flags/';
             if ($show->auto_expire)
-                echo 'autoexpire.png" title="', t('Click to disable Auto Expire'), '"';
+                echo 'autoexpire.png" title="', $can_expire ? t('Click to disable Auto Expire') : t('Auto Expire'), '"';
             else
-                echo 'no_autoexpire.png" title="', t('Click to enable Auto Expire'), '"';
-            echo ' alt=""></a>';
+                echo 'no_autoexpire.png" title="', $can_expire ? t('Click to enable Auto Expire') : '', '"';
+            echo ' alt="">', $can_expire ? '</a>' : '';
         // The rest of the flags are just for display
             if ($show->closecaptioned)
                 echo '<img src="'.skin_url.'/img/flags/cc.png"          title="'.t('Closed Captioning').'"   alt="">';

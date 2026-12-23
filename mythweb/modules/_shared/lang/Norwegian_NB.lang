@@ -73,6 +73,14 @@
     Avbrutt
 "Aborting"
     Avbryter
+"Account"
+    Konto
+"Account added."
+    Kontoen er lagt til.
+"Account deleted."
+    Kontoen er slettet.
+"Account Permissions"
+    Kontotillatelser
 "Action"
     Handling
 "Activate"
@@ -90,6 +98,8 @@
 "Add this Playlist as a Subplaylist"
     Legg til denne spillelisten som en underspilleliste
 "Add to Queue"
+"Admin"
+    Administrator
 "Admin Key"
     Administratorkode
 "Advanced"
@@ -270,6 +280,10 @@
     Kanalnavn
 "Chan. Number"
     Kanalnummer
+"Change"
+    Endre
+"Change password"
+    Endre passord
 "Channel"
     Kanal
 "channel"
@@ -322,6 +336,8 @@
     Reklamefri
 "Comparisons"
     Sammenligninger
+"Confirm password"
+    Bekreft passord
 "Conflict"
     Konflikt
 "Conflicts"
@@ -403,6 +419,10 @@
     Slett og ta $1 opp på nytt
 "Delete Forever"
     Slett for alltid
+"Delete Recordings"
+    Slett opptak
+"Delete the account "$1"?"
+    Slette kontoen "$1"?
 "Delete the playlist "$1"?"
 "DELETE this Saved Playlist"
     SLETT denne lagrede spillelisten
@@ -671,6 +691,8 @@
 "Internet Reference #"
     Internett referansenummer
 "Its table is added for you, but the search phrase has to link it to the program."
+"JavaScript is needed to set a password."
+    JavaScript er nødvendig for å angi et passord.
 "Jump"
     Gå
 "Jump back"
@@ -749,6 +771,8 @@
 "LOCKDOWN_NOTICE_2"
 "Logic"
     Logikk
+"Logout"
+    Logg ut
 "Logs"
     Logger
 "Look up Metadata"
@@ -764,6 +788,8 @@
 "Max star rating for movies"
     Maksimalt antall stjerner for film
 "Menu"
+"Message"
+    Melding
 "Metadata Home Page"
     Metadata hjemmeside
 "Metadata Lookup"
@@ -854,12 +880,16 @@
     Ta aldri opp
 "New"
     Ny
+"New account"
+    Ny konto
 "New episode"
     Ny episode
 "New episodes only"
     Kun nye episoder
 "New Group"
     Ny gruppe
+"New password"
+    Nytt passord
 "New Playlist"
 "New Search"
     Nytt søk
@@ -966,6 +996,10 @@
     Voksennivå
 "Part $1 of $2"
     Del $1 av $2
+"Password"
+    Passord
+"Password changed."
+    Passordet er endret.
 "Past Month"
     Siste måned
 "Past Week"
@@ -985,6 +1019,8 @@
     Personsøk:
 "Percent of time spent recording"
     Prosent av tiden brukt til å ta opp
+"Permissions saved."
+    Tillatelsene er lagret.
 "Play"
     Spill
 "Play All"
@@ -1348,6 +1384,8 @@
     Ses./Ep.
 "Season"
     Sesong
+"Security"
+    Sikkerhet
 "Select some items above, or choose All songs."
 "Select the correct show"
     Velg riktig sending
@@ -1480,6 +1518,10 @@
     Test spørring
 "Text"
     Tekst
+"That username is already taken."
+    Brukernavnet er allerede tatt.
+"The passwords do not match."
+    Passordene er ikke like.
 "The play queue is empty"
 "The query took longer than $1 seconds. Check that every table is linked to the program in your search phrase."
 "The requested recording schedule has been deleted."
@@ -1630,6 +1672,10 @@
     bruk onairguide
 "User Rating"
     Brukerbedømmelse
+"Username"
+    Brukernavn
+"Usernames need at least 4 letters, numbers, dots, dashes or underscores."
+    Brukernavn må ha minst 4 bokstaver, tall, punktum, bindestreker eller understreker.
 "Value"
     Verdi
 "Various Artists"
@@ -1702,6 +1748,8 @@
     Bredde for miniatyrbilder
 "Wednesday"
     Onsdag
+"Welcome $1"
+    Velkommen $1
 "welcome: backend_log"
     Vis logger for backenden
 "welcome: music"
@@ -1738,8 +1786,12 @@
     Ja
 "Yesterday"
     Igår
+"you"
+    deg
 "You are missing a php extension for mysql interaction. Please install php-mysqli or similar"
     Du mangler en PHP-utvidelse for MySQL. Vennligst installer php-mysqli eller lignende
+"You do not have permission to do this."
+    Du har ikke tillatelse til dette.
 "You must be running at least php 5.3 to use this program."
     Du må bruke minst PHP 5.3 for å benytte dette programmet.
 "Your query can not be understood at: $1"
