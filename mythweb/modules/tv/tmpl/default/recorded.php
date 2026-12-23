@@ -14,6 +14,7 @@
 
 // Custom headers
     $headers[] = '<link rel="stylesheet" type="text/css" href="'.skin_url.'/tv_recorded.css">';
+    $headers[] = '<link rel="stylesheet" type="text/css" href="'.root_url.'skins/recorded_common.css">';
 
 // Rss links
     $headers[] = '<link rel="alternate" type="application/rss+xml" href="'.str_replace(root_url, root_url.'rss/', $_SERVER['REQUEST_URI'] ?? '').'">';
@@ -190,7 +191,7 @@ EOM;
     <td class="x-channum" rowspan="2"><?php echo html_entities($show->channel->channum.' - '.$show->channel->name) ?></td><?php
         }
     if ($recgroup_cols)
-        echo '    <td class="-recgroup">', html_entities($show->recgroup), "</td>\n";
+        echo '    <td class="x-recgroup">', html_entities($show->recgroup), "</td>\n";
 ?>
     <td class="x-length"><?php echo nice_length($show->length) ?></td>
     <td class="x-filesize"><?php echo nice_filesize($show->filesize) ?></td>
@@ -366,6 +367,68 @@ EOM;
         })
         .catch(function (err) { alert('Error: ' + err.message); });
     }
+
+// Ways to make the table narrower, in order
+    var fit_steps  = ['programid', 'filesize', 'length', 'recgroup', 'originalairdate', 'download',
+                      'wrap', 'seasep', 'subtitle', 'channel', 'pixmap'];
+    var fit_widths = [];
+    var fit_level  = -1;
+
+    function set_fit_level(level) {
+        if (level === fit_level)
+            return;
+        fit_level = level;
+        var table = document.getElementById('recorded_list');
+        fit_steps.forEach(function (step, i) {
+            table.classList.toggle('fit-' + step, i < level);
+        });
+    // Match the column spans to the visible columns
+        var shown = function (selector) {
+            return Array.prototype.filter.call(table.querySelectorAll(selector), function (cell) {
+                return getComputedStyle(cell).display !== 'none';
+            }).length;
+        };
+        var headings = shown('tr.menu th');
+        var flags    = shown('tr.menu th.x-recgroup, tr.menu th.x-length, tr.menu th.x-filesize');
+        var channel  = shown('tr.menu th.x-channum');
+        table.querySelectorAll('tr.statusrow').forEach(function (row) {
+            row.cells[0].colSpan       = headings - flags - channel;
+            row.cells[1].colSpan       = flags || 1;
+            row.cells[1].style.display = flags ? '' : 'none';
+        });
+        table.querySelectorAll('td.list_separator').forEach(function (cell) {
+            cell.colSpan = headings + 2;
+        });
+    }
+
+    function fit_columns() {
+        var table  = document.getElementById('recorded_list');
+        var style  = getComputedStyle(table);
+        var margin = parseFloat(style.marginLeft) + parseFloat(style.marginRight);
+        var space  = Infinity;
+    // The second pass allows for a scrollbar that the first one caused
+        for (var pass = 0; pass < 2; pass++) {
+            space = Math.min(space, table.parentNode.clientWidth - margin);
+            for (var level = 0; level < fit_steps.length; level++) {
+                if (!fit_widths[level]) {
+                    set_fit_level(level);
+                    table.style.setProperty('width', '1px', 'important');
+                    fit_widths[level] = table.offsetWidth;
+                    table.style.width = '';
+                }
+                if (fit_widths[level] <= space)
+                    break;
+            }
+            set_fit_level(level);
+        }
+    }
+    fit_columns();
+    window.addEventListener('resize', fit_columns);
+// Measure again once the images have loaded
+    window.addEventListener('load', function () {
+        fit_widths = [];
+        fit_columns();
+    });
 
     function hide_element(id) {
         var e = document.getElementById(id);

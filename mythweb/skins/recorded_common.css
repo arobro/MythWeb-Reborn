@@ -1,0 +1,115 @@
+/*
+ * MythWeb Recorded Programs - Columns are dropped one by one to fit the screen.
+ * The fit-* classes are set by fit_columns() in recorded.php
+*/
+
+#recorded_list th.x-title {
+    min-width: 100px;
+}
+
+#recorded_list th.x-subtitle {
+    min-width: 90px;
+}
+
+#recorded_list td.x-progflags {
+    white-space: nowrap;
+}
+
+#recorded_list.fit-programid       .x-programid,
+#recorded_list.fit-filesize        .x-filesize,
+#recorded_list.fit-length          .x-length,
+#recorded_list.fit-recgroup        .x-recgroup,
+#recorded_list.fit-originalairdate .x-originalairdate,
+#recorded_list.fit-seasep          .x-seasep,
+#recorded_list.fit-subtitle        .x-subtitle,
+#recorded_list.fit-channel         .x-channum,
+#recorded_list.fit-channel         .x-chanicon {
+    display: none;
+}
+
+/* Play and download icons go under the thumbnail */
+#recorded_list.fit-download td.x-pixmap {
+    width: 100px;
+    text-align: center;
+}
+
+#recorded_list.fit-download td.x-pixmap > div {
+    display: none;
+}
+
+#recorded_list.fit-download td.x-pixmap a.x-pixmap {
+    display: block;
+    float: none;
+    height: auto;
+}
+
+#recorded_list.fit-download td.x-pixmap a.x-pixmap img {
+    display: block;
+}
+
+#recorded_list.fit-download td.x-pixmap a.x-download {
+    display: inline-block;
+    margin-left: 0 !important;
+    height: auto;
+}
+
+#recorded_list.fit-pixmap td.x-pixmap {
+    width: 40px;
+}
+
+#recorded_list.fit-pixmap td.x-pixmap a.x-pixmap {
+    display: none;
+}
+
+#recorded_list.fit-wrap td.x-airdate,
+#recorded_list.fit-wrap td.x-commands {
+    white-space: normal;
+}
+
+#title_choices select {
+    max-width: calc((100vw - 400px) / 2);
+}
+
+/* Filters: one per row, with the label beside its dropdown */
+@media screen and (max-width: 750px) {
+    #title_choices,
+    #title_choices tbody {
+        display: block;
+        box-sizing: border-box;
+        width: 100%;
+    }
+
+    #title_choices tr {
+        display: grid;
+        grid-template-columns: auto minmax(0, max-content);
+        justify-content: center;
+        align-items: center;
+    }
+
+    #title_choices td {
+        padding: 0.4em;
+        border: none !important;
+    }
+
+    #title_choices td.x-group,
+    #title_choices td.x-recordings {
+        text-align: right;
+    }
+
+    #title_choices select {
+        max-width: 100%;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    #recorded_list td.x-commands a {
+        padding: 0.5em;
+        margin: 0.25em 0;
+    }
+
+    #recorded_pager {
+        float: none;
+        margin: 1em 0;
+        text-align: center;
+    }
+}
