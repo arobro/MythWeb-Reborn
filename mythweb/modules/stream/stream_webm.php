@@ -71,9 +71,9 @@ if (empty($ffmpeg)) {
 }
 
 // 2. Load the settings from Settings > MythWeb > Video Playback
-$width    = round_even(max(160, _or((int)setting('WebFLV_w'), 320, true)));
-$vbitrate = _or((int)setting('WebFLV_vb'), 256, true);
-$abitrate = _or((int)setting('WebFLV_ab'), 64, true);
+$width    = round_even(min(1920, max(160, _or((int)setting('WebFLV_w'), 320, true))));
+$vbitrate = min(2560, max(128, _or((int)setting('WebFLV_vb'), 256, true)));
+$abitrate = min(192, max(32, _or((int)setting('WebFLV_ab'), 64, true)));
 
 // 3. Auto-detect height based on aspect ratio from recordedmarkup table
 $x = null;
