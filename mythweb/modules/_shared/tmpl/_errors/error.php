@@ -9,6 +9,13 @@
  *
  **/
 
+// Too early for the normal page
+    if (!defined('tmpl') || !function_exists('get_template_file')) {
+        $status = 500;
+        require 'modules/_shared/tmpl/_errors/page.php';
+        return;
+    }
+
 // Set the desired page title
     $page_title = 'MythWeb - Error';
 

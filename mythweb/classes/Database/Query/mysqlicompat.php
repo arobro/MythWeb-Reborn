@@ -169,11 +169,6 @@ class Database_Query_mysqlicompat extends Database_Query {
                     $this->warnings[] = ['#' => $row[1], 'MSG' => $row[2]];
                 }
                 mysqli_free_result($wsh);
-                global $_DEBUG;
-                $_DEBUG['Database Warnings'][] = [
-                    'Query'    => $this->last_query,
-                    'Warnings' => $this->warnings
-                ];
             }
         }
 

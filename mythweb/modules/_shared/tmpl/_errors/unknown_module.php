@@ -9,6 +9,8 @@
  *
  **/
 
+    http_response_code(404);
+
 // Set the desired page title
     $page_title = 'MythWeb - Error';
 

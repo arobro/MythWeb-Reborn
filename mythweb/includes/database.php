@@ -69,16 +69,12 @@
         $db->register_global_name('db');
     }
 
-// Access denied -- probably means that there is no database
-    if ($db->errno == 1045) {
-        tailored_error('db_access_denied');
-    }
-
 // We don't need these security risks hanging around taking up memory.
     unset($_SERVER['db_name'],
           $_SERVER['db_login'],
           $_SERVER['db_password'],
-          $_SERVER['db_server']);
+          $_SERVER['db_server'],
+          $_SESSION['upnp_db']);
 
 //
 //  If there was a database connection error, this will send an email to
@@ -86,6 +82,10 @@
 //    informing them of the trouble.
 //
     if ($db->error) {
+        error_log('MythWeb:  '.$db->error);
+    // Access denied -- probably means that there is no database
+        if ($db->errno == 1045)
+            tailored_error('db_access_denied');
     // Notify the admin that the database is offline!
         if (strstr(error_email, '@'))
             mail(error_email, 'Database Connection Error' ,

@@ -684,8 +684,6 @@
 "Loading library..."
 "Local Server Statistics"
     Statistike domačega strežnika
-"LOCKDOWN_NOTICE"
-"LOCKDOWN_NOTICE_2"
 "Logic"
     Logika
 "Logout"
@@ -769,7 +767,6 @@
     MythWeb privzete nastavitve
 "MythWeb Global Defaults"
     MythWeb splošne privzete vrednosti
-"MythWeb Locked"
 "MythWeb Session"
     MythWeb seja
 "MythWeb Skin"

@@ -334,10 +334,6 @@ elseif (isset($csrf_get_actions[$csrf_module])) {
     }
 }
 
-if (isset($_GET['TRIGGER_MYTHWEB_LOCKDOWN']) && !csrf_request_valid()) {
-    unset($_GET['TRIGGER_MYTHWEB_LOCKDOWN'], $_REQUEST['TRIGGER_MYTHWEB_LOCKDOWN']);
-}
-
 function renderAuthPage(string $error_msg = '', bool $create_admin = false) {
     global $is_whitelisted;
 

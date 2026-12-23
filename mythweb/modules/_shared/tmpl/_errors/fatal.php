@@ -1,43 +1,15 @@
 <?php
 /**
- *
+ * Shown when MythWeb has to stop. The details are only in the log.
  *
  * @license     GPL
  *
  * @package     MythWeb
- * @subpackage
  *
  **/
-// Set the desired page title
-    $page_title = 'MythWeb - Error - '.htmlentities($errstr, ENT_COMPAT, 'UTF-8');
-// Custom headers
-    $headers[] = '<link rel="stylesheet" type="text/css" href="skins/errors.css">';
-?>
 
-<div id="message">
-
-<h2>Fatal Error</h2>
-
-<p class="err">
-    <?php echo nl2br(htmlentities($errstr, ENT_COMPAT, 'UTF-8')) ?>
-</p>
-
-<div id="backtrace">
-
-    <p>
-        If you choose to <b><u><a href="http://svn.mythtv.org/trac/newticket" target="_blank"> submit a bug report </a></u></b>
-        please make sure to include a brief description of what you were doing,
-        along with the following backtrace as an attachment <i>(please don\'t just paste the whole thing into the ticket)</i>
-    </p>
-
-    <textarea cols=100 rows=100><?php echo htmlentities($err) ?></textarea>
-
-</div>
-
-
-</div>
-
-<?php
-
-// Print the page footer
-	require get_template_file('_shared', 'footer.php');
+    $status = 500;
+    $header = 'Fatal Error';
+    $text   = "Something went wrong.\n\n"
+             ."The details are in the web server's error log. On Ubuntu and Debian that is /var/log/apache2/error.log";
+    require 'modules/_shared/tmpl/_errors/page.php';

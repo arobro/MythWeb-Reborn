@@ -561,8 +561,6 @@
 "LOADING"
 "Loading library..."
 "Local Server Statistics"
-"LOCKDOWN_NOTICE"
-"LOCKDOWN_NOTICE_2"
 "Logic"
     Lògica
 "Logout"
@@ -635,7 +633,6 @@
 "MythWeb Defaults"
 "MythWeb Global Defaults"
     MythWeb globals per defecte
-"MythWeb Locked"
 "MythWeb Session"
 "MythWeb Skin"
     Pell MythWeb

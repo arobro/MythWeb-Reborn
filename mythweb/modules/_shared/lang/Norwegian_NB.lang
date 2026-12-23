@@ -745,8 +745,6 @@
 "Loading library..."
 "Local Server Statistics"
     Statistikk for lokal tjener
-"LOCKDOWN_NOTICE"
-"LOCKDOWN_NOTICE_2"
 "Logic"
     Logikk
 "Logout"
@@ -838,8 +836,6 @@
     MythWeb standarder
 "MythWeb Global Defaults"
     MythWeb Globale standarder
-"MythWeb Locked"
-    MythWeb låst
 "MythWeb Session"
     MythWeb sesjon
 "MythWeb Skin"

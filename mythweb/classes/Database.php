@@ -106,6 +106,9 @@ class Database {
         if ($engine !== 'mysqlicompat')
             fatal_error("Unsupported database engine '$engine'; only 'mysqlicompat' is available.");
         $dbh = new Database_mysqlicompat($db_name, $login, $password, $server, $port);
+    // No connection, the caller reports it
+        if (!$dbh->dbh)
+            return $dbh;
     // Set SQL mode
         $dbh->query('SET SESSION sql_mode = "";');
     // Set database connection to utf8mb4
@@ -225,7 +228,7 @@ class Database {
             $this->errno = $this->_errno();
             $this->error = ($error ? "$error\n\n" : '')."$this->err [#$this->errno]";
             if ($backtrace)
-                $this->error .= "\n\nBacktrace\n".print_r(debug_backtrace(), true);
+                $this->error .= "\n\n".build_backtrace();
         }
     }
 

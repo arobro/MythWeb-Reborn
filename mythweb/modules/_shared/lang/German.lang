@@ -757,8 +757,6 @@
 "Loading library..."
 "Local Server Statistics"
     lokale Serverstatistik
-"LOCKDOWN_NOTICE"
-"LOCKDOWN_NOTICE_2"
 "Logic"
     Logik
 "Logout"
@@ -848,8 +846,6 @@
     MythWeb Standardeinstellungen
 "MythWeb Global Defaults"
     MythWeb globale Standardeinstellungen
-"MythWeb Locked"
-    MythWeb Gesperrt
 "MythWeb Session"
     MythWeb Sitzung
 "MythWeb Skin"

@@ -763,10 +763,6 @@
 "Loading library..."
 "Local Server Statistics"
     Server locale di statistiche
-"LOCKDOWN_NOTICE"
-    MythWeb ha rilevato un accesso bot all'installazione. É stato bloccato il servizio per prevenire bot dall'eliminazione delle registrazioni o permettere ad altre persone di accedere a MythWeb senza il permesso. Rendere sicura l'installazione (leggere i file INSTALL  README) e rimuovere
-"LOCKDOWN_NOTICE_2"
-    per sbloccare questa installazione. Per disabilitare questa funzione, rivedere il file README.
 "Logic"
     Logica
 "Logout"
@@ -856,8 +852,6 @@
     MythWeb Predefiniti
 "MythWeb Global Defaults"
     Mythweb predefiniti globali
-"MythWeb Locked"
-    Mythweb bloccato
 "MythWeb Session"
     MythWeb sessione
 "MythWeb Skin"

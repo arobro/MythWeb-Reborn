@@ -547,8 +547,6 @@
 "LOADING"
 "Loading library..."
 "Local Server Statistics"
-"LOCKDOWN_NOTICE"
-"LOCKDOWN_NOTICE_2"
 "Logic"
     論理
 "Logout"
@@ -618,7 +616,6 @@
 "MythWeb Defaults"
 "MythWeb Global Defaults"
     MythWeb全体設定
-"MythWeb Locked"
 "MythWeb Session"
 "MythWeb Skin"
     MythWebスキン

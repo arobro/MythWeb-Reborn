@@ -720,8 +720,6 @@
 "Loading library..."
 "Local Server Statistics"
     Στατιστικά Τοπικού Διακομιστή
-"LOCKDOWN_NOTICE"
-"LOCKDOWN_NOTICE_2"
 "Logic"
     Λογική
 "Logout"
@@ -807,8 +805,6 @@
 "MythWeb Defaults"
     Προεπιλογές MythWeb
 "MythWeb Global Defaults"
-"MythWeb Locked"
-    Το MythWeb είναι Κλειδωμένο
 "MythWeb Session"
     Συνεδρία MythWeb
 "MythWeb Skin"

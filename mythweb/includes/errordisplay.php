@@ -69,16 +69,15 @@
         if (is_array($Warnings) && count($Warnings) > 0)
             $js_errstr .= "Warning:\n".implode("\n", $Warnings);
         $errstr = str_replace("\n", "<br />\n", htmlentities($js_errstr));
-    // Clean up the javascript error string
-        $js_errstr = str_replace ("\n"     , "\\n",
-                     str_replace ('"'      , '\\"',
-                     preg_replace('/<.*?>/', ''   , $js_errstr)));
+    // Quote it for javascript, so that nothing in the message can run
+        $js_errstr = json_encode(preg_replace('/<.*?>/', '', $js_errstr),
+                                 JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE);
     // Print
         echo <<<EOF
 <script type="text/javascript">
 <!--
 window.addEventListener('load', display_errors);
-function display_errors() { alert("$js_errstr"); };
+function display_errors() { alert($js_errstr); };
 // -->
 </script>
 <noscript>
@@ -183,6 +182,7 @@ EOF;
  * @param string $error The error template page to load
  **/
     function tailored_error($error) {
+        global $Path;
         require_once "modules/_shared/tmpl/_errors/$error.php";
         exit;
     }

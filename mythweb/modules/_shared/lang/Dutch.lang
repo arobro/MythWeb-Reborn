@@ -548,8 +548,6 @@
 "LOADING"
 "Loading library..."
 "Local Server Statistics"
-"LOCKDOWN_NOTICE"
-"LOCKDOWN_NOTICE_2"
 "Logic"
     Logica
 "Logout"
@@ -618,7 +616,6 @@
 "MythWeb"
 "MythWeb Defaults"
 "MythWeb Global Defaults"
-"MythWeb Locked"
 "MythWeb Session"
 "MythWeb Skin"
 "MythWeb Template"

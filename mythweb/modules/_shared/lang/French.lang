@@ -765,10 +765,6 @@
 "Loading library..."
 "Local Server Statistics"
     Statistiques du serveur local
-"LOCKDOWN_NOTICE"
-    MythWeb a détecté qu'un robot accède à cette installation. Nous avons désactivé cette installation pour empêcher que des robots effacent tous vos enregistrements ou permettent à d'autres personnes d'accéder à votre installation de mythweb sans votre permission. Veuillez sécurisez votre installation
-"LOCKDOWN_NOTICE_2"
-    (lire les fichiers INSTALL et README) et supprimer pour activer cette installation. Pour désactiver cette fonctionnalité, lisez le fichier README.
 "Logic"
     Logique
 "Logout"
@@ -860,8 +856,6 @@
     Paramètres par défaut de MythWeb
 "MythWeb Global Defaults"
     Paramètres globaux par défaut de MythWeb
-"MythWeb Locked"
-    MythWeb verrouillé
 "MythWeb Session"
     Session MythWeb
 "MythWeb Skin"

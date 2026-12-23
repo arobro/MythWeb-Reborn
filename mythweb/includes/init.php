@@ -54,9 +54,6 @@
 // Load the translation routines so the modules can translate their descriptions
     require_once 'includes/translate.php';
 
-// Protect the users!
-    require_once 'includes/lockdown.php';
-
 // Include a few useful functions
     require_once 'includes/css.php';
     require_once 'includes/mouseovers.php';

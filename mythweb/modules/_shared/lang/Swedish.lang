@@ -760,10 +760,6 @@
 "Loading library..."
 "Local Server Statistics"
     Lokal serverstatistik
-"LOCKDOWN_NOTICE"
-    LÅSNER_FÖRVARNING
-"LOCKDOWN_NOTICE_2"
-    LÅSNER_FÖRVARNING_2
 "Logic"
     Logik
 "Logout"
@@ -852,8 +848,6 @@
     MythWeb-förval
 "MythWeb Global Defaults"
     MythWeb globala förval
-"MythWeb Locked"
-    MythWeb låst
 "MythWeb Session"
     MythWeb-session
 "MythWeb Skin"

@@ -420,10 +420,6 @@
 "LOADING"
 "Loading library..."
 "Local Server Statistics"
-"LOCKDOWN_NOTICE"
-    MythWeb has detected a bot accessing your installation. We have locked down the service to prevent bots from deleting all your recordings or allowing other people to access MythWeb without your permission. Please secure your server (read the INSTALL and README files) and remove
-"LOCKDOWN_NOTICE_2"
-    to unlock this install. To disable this feature, review the README file.
 "Logic"
 "Logout"
 "Logs"
@@ -475,7 +471,6 @@
 "MythWeb"
 "MythWeb Defaults"
 "MythWeb Global Defaults"
-"MythWeb Locked"
 "MythWeb Session"
 "MythWeb Skin"
 "MythWeb Template"

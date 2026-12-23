@@ -52,7 +52,7 @@
     ############################################################################
     # Some special instructions for the MythWeb controller files
     #
-        <FilesMatch "^(mythweb|localHandler)\..*$">
+        <FilesMatch "^(mythweb|token|localHandler)\..*$">
 
         #
         # Use the following environment settings to tell MythWeb where you want it to
@@ -135,8 +135,8 @@
         # Note: php_flag does not work in older versions of php
 #            php_flag output_handler                 "NULL"
 
-            php_value display_startup_errors        On
-            php_value display_errors                On
+            php_value display_startup_errors        Off
+            php_value display_errors                Off
 
         </Files>
 

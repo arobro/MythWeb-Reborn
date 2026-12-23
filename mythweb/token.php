@@ -13,6 +13,12 @@ if (str_contains($_SERVER['REQUEST_URI'], '.')) {
 	die("Only stream raw allowed");
 }
 
+// Path to the MythTV bindings
+ini_set('include_path', '/usr/local/share/mythtv/bindings/php/'.PATH_SEPARATOR.'/usr/share/mythtv/bindings/php/'.PATH_SEPARATOR.ini_get('include_path'));
+
+// Lazy load the classes...
+require_once 'includes/class_autoload.php';
+
 // Load the generic utilities so we have access to stuff like DEBUG()
 require_once 'includes/utils.php';
 
@@ -55,7 +61,7 @@ function isValidUserToken(?string $token): bool {
 $userToken = $_GET['token'] ?? null;
 
 // Only continue if the server token exists and matches the provided token
-if (empty($userToken) || !isValidUserToken($userToken)) {
+if (!is_string($userToken) || !isValidUserToken($userToken)) {
     http_response_code(403);
     die("Access denied: Invalid or missing stream token.");
 }

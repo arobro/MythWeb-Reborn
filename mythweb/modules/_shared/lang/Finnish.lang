@@ -757,8 +757,6 @@
 "Loading library..."
 "Local Server Statistics"
     Paikallinen serveristatistiikka
-"LOCKDOWN_NOTICE"
-"LOCKDOWN_NOTICE_2"
 "Logic"
     Logiikka
 "Logout"
@@ -849,8 +847,6 @@
     MythWeb oletukset
 "MythWeb Global Defaults"
     MythWeb yleiset oletukset
-"MythWeb Locked"
-    MythWeb lukittu
 "MythWeb Session"
     MythWeb istunto
 "MythWeb Skin"

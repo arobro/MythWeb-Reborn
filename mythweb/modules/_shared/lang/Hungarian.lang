@@ -713,8 +713,6 @@
 "Loading library..."
 "Local Server Statistics"
     Helyi szerver statisztikák
-"LOCKDOWN_NOTICE"
-"LOCKDOWN_NOTICE_2"
 "Logic"
     Logika
 "Logout"
@@ -799,7 +797,6 @@
     A Mythweb alapértelmezései
 "MythWeb Global Defaults"
     A Mythweb globális alapértelmezései
-"MythWeb Locked"
 "MythWeb Session"
     Mythweb szakasz
 "MythWeb Skin"

@@ -12,9 +12,9 @@
 
 // Make sure we're running a new enough version of php
     if (floatval(substr(phpversion(), 0, 3)) < PHP_MIN_VERSION)
-        fatal_error('You must be running at least php '.PHP_MIN_VERSION.' to use this program.');
+        custom_error('You must be running at least php '.PHP_MIN_VERSION.' to use this program.');
 
     if (   !extension_loaded('mysql')
         && !extension_loaded('mysqli')
         && !extension_loaded('mysqlnd'))
-        fatal_error('You are missing a php extension for mysql interaction. Please install php-mysqli or similar');
+        custom_error('You are missing a php extension for mysql interaction. Please install php-mysqli or similar');
