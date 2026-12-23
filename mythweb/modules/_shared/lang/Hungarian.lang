@@ -2,6 +2,8 @@
 "#"
 "# Tracks"
     # Sáv
+"$1 - usually linked with $2"
+    $1 - általában így kapcsolódik: $2
 "$1 B"
     $1 B
 "$1 day"
@@ -63,6 +65,7 @@
 "(height is calculated automatically from the recording aspect ratio)"
 "1 - Lowest"
 "4 - Highest"
+"A subquery after FROM needs a name, such as (SELECT ...) AS x"
 "Aborted"
     Megszakít
 "Aborting"
@@ -84,9 +87,6 @@
 "Add this Playlist as a Subplaylist"
     Add hozzá ezt a lejátszsi listát, mint al-lejátszási listát
 "Add to Queue"
-"Additional Tables"
-    További táblák
-"Additional tables:"
 "Admin Key"
     Rendszergazda kulcs
 "Advanced"
@@ -133,6 +133,12 @@
 "All songs"
 "ALLOCINETYPE"
     Allo Cin&eacute;
+"Allowed"
+    Engedélyezett
+"Allowed Functions"
+    Engedélyezett függvények
+"Allowed Tables"
+    Engedélyezett táblák
 "Allows you to match any string of any length (including zero length)"
 "Allows you to match on a single character"
 "Allows you to search through other database tables when using a power search"
@@ -184,7 +190,6 @@
     Auto-átkodolás
 "AVC/H.264"
     AVC/H.264
-"Avoid poor signal quality"
 "Back"
     Vissza
 "Back Tab"
@@ -199,8 +204,10 @@
     Háttér napló
 "Backend Status"
     Háttérszerver állapot
+"Backslashes, semicolons and line breaks are not allowed inside quotes."
 "Backspace"
     Visszatörlés
+"Backticks are not allowed. Write the name without them."
 "Begin a New Search"
     Új keresés indítása
 "brightness"
@@ -289,14 +296,19 @@
 "Closed Captioning"
     Zárt feliratozás
 "color"
+"Columns"
+    Oszlopok
 "Commands"
     Parancsok
 "Commands:"
+"Comments are not allowed in a query."
 "Commercial free"
 "Commercials Flagged"
     Reklámok bejelölve
 "commfree"
     Reklámmentes
+"Comparisons"
+    Összehasonlítások
 "Conflict"
     Ütközés
 "Conflicts"
@@ -338,6 +350,7 @@
     Egyéni keresés
 "Customize Screens"
     Képernyő testre szabása
+"Damaged"
 "Data"
     Adat
 "Database"
@@ -346,8 +359,12 @@
     Adatbázis épsége
 "Date"
     Dátum
+"Date and time"
+    Dátum és idő
 "Date Formats"
     Dáum formátum
+"Dates"
+    Dátumok
 "Deactivated"
     Inaktíválva
 "Deaf Signed"
@@ -441,6 +458,8 @@
     Bevitel
 "Enter a new name for your playlist"
     Írd be a lejátszólista nevét
+"Enter a search phrase to test."
+    Adjon meg egy tesztelendő keresési kifejezést.
 "Enter your search terms"
     Írd be a keresett kulcsszót
 "enter your search terms"
@@ -465,6 +484,8 @@
     Külső támogató
 "Extended Check"
     Részletes vizsgálat
+"Extra tables used:"
+    Használt további táblák:
 "Fast forward"
 "ffmpeg with MP3 support not detected"
 "File Size"
@@ -558,6 +579,8 @@
     Magasság
 "Hide"
     Elrejt
+"Hide list"
+    Lista elrejtése
 "High definition"
 "Home"
     Otthon
@@ -617,6 +640,7 @@
 "Insert"
     Beszúrás
 "Internet Reference #"
+"Its table is added for you, but the search phrase has to link it to the program."
 "Jump"
     Ugrás
 "Jump back"
@@ -629,6 +653,7 @@
     Ugrás ide
 "JumpPoints Editor"
     Ugráspont szerkesztő
+"Keep the existing joins of this schedule:"
 "Key Bindings"
     Gomb Hozzárendelések
 "Key bindings"
@@ -690,6 +715,8 @@
     Helyi szerver statisztikák
 "LOCKDOWN_NOTICE"
 "LOCKDOWN_NOTICE_2"
+"Logic"
+    Logika
 "Logs"
     Naplók
 "Look up Metadata"
@@ -712,10 +739,7 @@
 "Missing Cover"
     Nincs borító
 "Modify priority by star rating (0.0 to 1.0 for movies only)"
-"Modify priority for a station on an input"
 "Modify priority for all inputs on a card"
-"Modify priority for an input (Input priority)"
-"Modify priority for every card on a host"
 "Modify unidentified episodes"
 "Monday"
     Hétfő
@@ -804,6 +828,8 @@
     Nincs további vetítés.
 "NO DATA"
     NINCS ADAT
+"No episodes"
+    Nincsenek epizódok
 "No Frontends allow remote control."
     A lejátszók nem engedik a távoli vezérlést.
 "No frontends were listed by the backend API at $1."
@@ -842,6 +868,8 @@
 "Number of songs"
 "Number of timeslots"
     Időkeretek száma
+"Numbers"
+    Számok
 "Off"
     Ki
 "Offline"
@@ -850,6 +878,8 @@
 "Only channels marked as commercial free"
 "Only channels that carry a specific station"
 "Only display favorite channels"
+"only inside a subquery"
+    csak allekérdezésben
 "Only match commercial-free channels"
     Csak a reklámmentes adók között
 "Only match HD programs"
@@ -958,8 +988,6 @@
 "Power Search"
     Erős keresés
 "Power Search:"
-"Prefer a host for a storage group"
-"Prefer a host for live sports with overtime"
 "Prefer Channum"
     Kedvelt csatornaszám
 "Prefer movies when shown at night"
@@ -975,10 +1003,11 @@
 "Previous recordings"
     Korábbi felvételek
 "Prime time"
+"Priority channel"
+    Elsőbbségi csatorna
 "Priority for a category"
 "Priority for a category type"
 "Priority for all matching titles"
-"Priority for any show with End Late time"
 "Priority for HD shows under two hours"
 "Priority for movies by the year of release"
 "Priority when shown once"
@@ -999,6 +1028,8 @@
     program tipus
 "Protocol"
     Protokol
+"Put text in single quotes."
+    A szöveget tegye egyszeres idézőjelek közé.
 "Queue a job"
     Feladat ütemezése
 "Queued"
@@ -1022,6 +1053,7 @@
 "Recently completed jobs"
     Nemrég befejezett munkák
 "Recently Played"
+"Recently Played Albums"
 "Recently Played Songs"
     Nemrég lejátszott dalok
 "recgroup"
@@ -1165,6 +1197,8 @@
     Sorok az időkeret információk megjelenítéséhez
 "Running"
     Fut
+"Running query..."
+    Lekérdezés futtatása...
 "Saturday"
     Szombat
 "Save"
@@ -1258,6 +1292,8 @@
     Mutat
 "Show group"
     Műsor csoport
+"Show list"
+    Lista megjelenítése
 "Show pixmaps"
     Pixmap mutatása
 "Show recordings"
@@ -1273,6 +1309,8 @@
     Mutatja a(z) $1 csoport összes műsorát
 "Showing all programs."
     Az összes műsort mutatja
+"Showing the first $1 upcoming matches; there are more."
+    Az első $1 közelgő találat látható; van még több is.
 "Showings between"
     Műsorok ezek között
 "Shows"
@@ -1349,23 +1387,45 @@
     Térbeli hangzás
 "Tab"
     Tab
+"Table"
+    Tábla
 "Television"
+"Test Query"
+    Lekérdezés tesztelése
+"Text"
+    Szöveg
 "The play queue is empty"
+"The query took longer than $1 seconds. Check that every table is linked to the program in your search phrase."
 "The requested recording schedule has been deleted."
     A kért felvételi bejegyzés törölve lett.
+"The test could not be run:"
+    A teszt nem futtatható:
 "themoviedb"
 "There are no items in this Playlist!"
     Nincs bejegyzés ebben a lejátszási listában
+"There is an error in your query:"
+    Hiba van a lekérdezésben:
 "There was a problem saving your playlist"
     Hibát találtam, a lejátszólistát mentem
 "TheTVDB"
 "This channel"
+"This column does not exist: $1"
+"This command is not allowed: $1"
 "This day and time"
 "This episode"
+"This function is not allowed: $1"
+    Ez a függvény nem engedélyezett: $1
+"This is not an allowed command or column: $1"
 "This playlist is already loaded!"
     Ez a lejétszólista már be van töltve!
 "This playlist is empty"
 "This series"
+"This short name is not allowed: $1"
+"This symbol is not allowed: $1"
+"This table can only be used inside a subquery: $1"
+"This table is not allowed: $1"
+    Ez a tábla nem engedélyezett: $1
+"This table name is used twice: $1"
 "This time"
 "This will overwrite your current, unsaved playlist. Are you sure you want to continue?"
     Ez felül fogja írni a jelenleg még nem mentett lejátszólistát. Szeretnéd folytatni?
@@ -1396,6 +1456,8 @@
     Túl sok
 "Top $1"
     $1 Teteje
+"Top Played Albums"
+"Top Played Artist"
 "Top Played Songs"
     Legtöbbször lejátszott dalok
 "Top Rated Songs"
@@ -1410,8 +1472,11 @@
     Összes idő
 "Total Time:  %s"
     Összes idő: %s
+"Totals"
+    Összesítések
 "Track #%s from the album '%s'"
     '%s' albumról a #%s sáv
+"Trakt.tv Home Page"
 "Transcode"
     Átkódolás
 "Transcoded"
@@ -1433,6 +1498,8 @@
     tipus
 "Type"
     Típus
+"Types"
+    Típusok
 "Uncategorized"
 "Undelete"
     Visszaállit
@@ -1450,16 +1517,21 @@
     Ismeretlen progra,
 "Unknown Recording Schedule."
     Ismeretlen felvételi bejegyzés.
+"Unknown search type specified."
 "Up"
     Fel
+"Upcoming matches: $1"
+    Közelgő találatok: $1
 "Upcoming Recordings"
     Felvételre jelölt műsorok
 "Update"
     Frissítés
 "Update Recording Settings"
     Felvételi beállítások frissítése
+"Use a column as $1 in the search phrase, such as $2."
 "Use callsign"
     Hívójel használata
+"Use single quotes around text, not double quotes."
 "useonairguide"
     használja a sugárzott műsorújságot
 "User Rating"
@@ -1580,3 +1652,13 @@
     Tegnap
 "You are missing a php extension for mysql interaction. Please install php-mysqli or similar"
 "You must be running at least php 5.3 to use this program."
+"Your query can not be understood at: $1"
+"Your query contains text that is not valid UTF-8."
+"Your query could not be checked."
+"Your query has a quote that is never closed."
+"Your query has too many brackets inside each other."
+"Your query is empty."
+"Your query is not finished."
+"Your query is too long."
+"Your query uses * without a table."
+"Your query uses too many tables."

@@ -19,3 +19,4 @@ t('This time');
 t('This day and time');
 t('This channel');
 t('No episodes');
+t('Priority channel');

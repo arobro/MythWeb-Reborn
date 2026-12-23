@@ -2,6 +2,8 @@
 "#"
 "# Tracks"
     # Raidat
+"$1 - usually linked with $2"
+    $1 - liitetään yleensä ehdolla $2
 "$1 B"
     $1 B
 "$1 day"
@@ -68,6 +70,7 @@
     1 - Alin
 "4 - Highest"
     4 - Korkein
+"A subquery after FROM needs a name, such as (SELECT ...) AS x"
 "Aborted"
     Keskeytetty
 "Aborting"
@@ -89,10 +92,6 @@
 "Add this Playlist as a Subplaylist"
     Lisää tämä Soittolista alisoittolistaksi
 "Add to Queue"
-"Additional Tables"
-    Täydentävät taulukot
-"Additional tables:"
-    Täydentävät taulukot:
 "Admin Key"
     Ylläpitäjän avain
 "Advanced"
@@ -139,6 +138,12 @@
 "All songs"
 "ALLOCINETYPE"
     ALLOCINETYPE
+"Allowed"
+    Sallittu
+"Allowed Functions"
+    Sallitut funktiot
+"Allowed Tables"
+    Sallitut taulut
 "Allows you to match any string of any length (including zero length)"
     Sallii haun osuvan millaiseen ja minkä mittaiseen lauseeseen vain (ml. tyhjä)
 "Allows you to match on a single character"
@@ -196,8 +201,6 @@
     Automaattinen jälkikäsittely
 "AVC/H.264"
     AVC/H.264
-"Avoid poor signal quality"
-    Vältä huonoa signaalia
 "Back"
     Takaisin
 "Back Tab"
@@ -212,8 +215,10 @@
     Palvelimen Lokitiedostot
 "Backend Status"
     Palvelimen tila
+"Backslashes, semicolons and line breaks are not allowed inside quotes."
 "Backspace"
     Askelpalautin
+"Backticks are not allowed. Write the name without them."
 "Begin a New Search"
     Aloita uusi haku
 "brightness"
@@ -307,16 +312,21 @@
     Tekstitykset
 "color"
     väri
+"Columns"
+    Sarakkeet
 "Commands"
     Komennot
 "Commands:"
     Komennot:
+"Comments are not allowed in a query."
 "Commercial free"
     Mainosvapaa
 "Commercials Flagged"
     Merkityt mainokset
 "commfree"
     Mainosvapaa
+"Comparisons"
+    Vertailut
 "Conflict"
     Ristiriita
 "Conflicts"
@@ -359,6 +369,7 @@
     Mukautettu haku
 "Customize Screens"
     Mukauta näyttöjä
+"Damaged"
 "Data"
     Tieto
 "Database"
@@ -367,8 +378,12 @@
     Tietokannan kunto
 "Date"
     Aika
+"Date and time"
+    Päivä ja aika
 "Date Formats"
     Päivämäärien muodot
+"Dates"
+    Päivämäärät
 "Deactivated"
     Pois päältä
 "Deaf Signed"
@@ -470,6 +485,8 @@
     Syötä
 "Enter a new name for your playlist"
     Syötä uusi nimi soittolistallesi
+"Enter a search phrase to test."
+    Anna testattava hakulause.
 "Enter your search terms"
     Syötä hakutermit
 "enter your search terms"
@@ -496,6 +513,8 @@
     Tuottaja
 "Extended Check"
     Pidennetty tarkistus
+"Extra tables used:"
+    Käytetyt lisätaulut:
 "Fast forward"
 "ffmpeg with MP3 support not detected"
     Ei löydetty ffmpeg MP3 tukea
@@ -596,6 +615,8 @@
     Korkeus
 "Hide"
     Piilota
+"Hide list"
+    Piilota luettelo
 "High definition"
     Teräväpiirto
 "Home"
@@ -662,6 +683,7 @@
 "Insert"
     Syötä
 "Internet Reference #"
+"Its table is added for you, but the search phrase has to link it to the program."
 "Jump"
     Hyppy
 "Jump back"
@@ -674,6 +696,7 @@
     Hyppää
 "JumpPoints Editor"
     Hyppäämisasetukset
+"Keep the existing joins of this schedule:"
 "Key Bindings"
     Näppäinkomennot
 "Key bindings"
@@ -738,6 +761,8 @@
     Paikallinen serveristatistiikka
 "LOCKDOWN_NOTICE"
 "LOCKDOWN_NOTICE_2"
+"Logic"
+    Logiikka
 "Logs"
     Lokitiedostot
 "Look up Metadata"
@@ -765,12 +790,6 @@
     Puuttuva kansi
 "Modify priority by star rating (0.0 to 1.0 for movies only)"
     Muokkaa prioriteettiä tähtien määrällä (0.0 - 1.0 vain elokuville)
-"Modify priority for a station on an input"
-    Muokkaa kanavan prioriteettiä per sisääntulo (kortti)
-"Modify priority for an input (Input priority)"
-    Muokkaa kortin prioriteettiä (Sisääntulo prioriteetti)
-"Modify priority for every card on a host"
-    Muokkaa palvelimen kaikkien korttien prioriteettia
 "Modify unidentified episodes"
     Muokkaa tunnistamattomia jaksoja
 "Monday"
@@ -866,6 +885,8 @@
     Ei muita esityskertoja.
 "NO DATA"
     EI DATAA
+"No episodes"
+    Ei jaksoja
 "No Frontends allow remote control."
     Yksikään käyttöliittymä ei salli etäkäyttöä
 "No frontends were listed by the backend API at $1."
@@ -909,6 +930,8 @@
 "Number of songs"
 "Number of timeslots"
     Aikalokeroiden lukumäärä
+"Numbers"
+    Luvut
 "Off"
     Pois päältä
 "Offline"
@@ -922,6 +945,8 @@
     Vain tietyn aseman kanavat
 "Only display favorite channels"
     Näytä vain suosikkikanavat
+"only inside a subquery"
+    vain alikyselyssä
 "Only match commercial-free channels"
     Vain mainoksettomat kanavat
 "Only match HD programs"
@@ -1043,10 +1068,6 @@
     Tehokas Haku
 "Power Search:"
     Tehokas Haku:
-"Prefer a host for a storage group"
-    Suosi palvelinta tallennusryhmän mukaan
-"Prefer a host for live sports with overtime"
-    Suosi palvelinta live urheilulle joka on jatkoajalla
 "Prefer Channum"
     Suosi kanavanumeroa
 "Prefer movies when shown at night"
@@ -1064,14 +1085,14 @@
     Aiemmat tallennukset
 "Prime time"
     Parhaaseen aikaan
+"Priority channel"
+    Ensisijainen kanava
 "Priority for a category"
     Prioriteetti luokalle
 "Priority for a category type"
     Prioriteetti kategorialle
 "Priority for all matching titles"
     Prioriteetti kaikille osuville nimikkeille
-"Priority for any show with End Late time"
-    Prioriteetti kaikille myöhäiseen aikaan loppuville ohjelmille
 "Priority for HD shows under two hours"
     Prioriteetti alle kaksituntisille HD ohjelmille
 "Priority for movies by the year of release"
@@ -1096,6 +1117,8 @@
     Ohjelman tyyppi
 "Protocol"
     Protokolla
+"Put text in single quotes."
+    Kirjoita teksti yksinkertaisiin lainausmerkkeihin.
 "Queue a job"
     Aseta työ jonoon
 "Queued"
@@ -1120,6 +1143,7 @@
 "Recently completed jobs"
     Juuri valmistuneet työt
 "Recently Played"
+"Recently Played Albums"
 "Recently Played Songs"
     Äskettäin soitetut kappaleet
 "recgroup"
@@ -1267,6 +1291,8 @@
     Näytettävien rivien lkumuäärä aikalokerotietojen välissä
 "Running"
     Käynnissä
+"Running query..."
+    Suoritetaan kyselyä...
 "Saturday"
     Lauantai
 "Save"
@@ -1358,6 +1384,8 @@
     Näytä
 "Show group"
     Näytä ryhmä
+"Show list"
+    Näytä luettelo
 "Show pixmaps"
     Näytä bittikartat
 "Show recordings"
@@ -1372,6 +1400,8 @@
     Näytetään kaikki ohjelmat ryhmästä $1.
 "Showing all programs."
     Näytetään kaikki ohjelmat.
+"Showing the first $1 upcoming matches; there are more."
+    Näytetään ensimmäiset $1 tulevaa osumaa; osumia on enemmän.
 "Showings between"
     Ohjelmat välillä
 "Shows"
@@ -1448,23 +1478,45 @@
     Surround ääni
 "Tab"
     Välilehti
+"Table"
+    Taulu
 "Television"
+"Test Query"
+    Testaa kysely
+"Text"
+    Teksti
 "The play queue is empty"
+"The query took longer than $1 seconds. Check that every table is linked to the program in your search phrase."
 "The requested recording schedule has been deleted."
     Ajoitettu tallennus on poistettu
+"The test could not be run:"
+    Testiä ei voitu suorittaa:
 "themoviedb"
 "There are no items in this Playlist!"
     Tässä soittolistassa ei ole kohteita!
+"There is an error in your query:"
+    Kyselyssä on virhe:
 "There was a problem saving your playlist"
     Soittolistasi tallennuksessa ilmeni ongelma
 "TheTVDB"
 "This channel"
+"This column does not exist: $1"
+"This command is not allowed: $1"
 "This day and time"
 "This episode"
+"This function is not allowed: $1"
+    Tämä funktio ei ole sallittu: $1
+"This is not an allowed command or column: $1"
 "This playlist is already loaded!"
     Tämä Soittolista on jo ladattu!
 "This playlist is empty"
 "This series"
+"This short name is not allowed: $1"
+"This symbol is not allowed: $1"
+"This table can only be used inside a subquery: $1"
+"This table is not allowed: $1"
+    Tämä taulu ei ole sallittu: $1
+"This table name is used twice: $1"
 "This time"
 "This will overwrite your current, unsaved playlist. Are you sure you want to continue?"
     Tämä tallentaa nykyisen, tallentamattoman Soittolistasi. Haluatko varmasti jatkaa?
@@ -1495,6 +1547,8 @@
     Liian monta
 "Top $1"
     Top $1
+"Top Played Albums"
+"Top Played Artist"
 "Top Played Songs"
     Eniten soitetut kappaleet
 "Top Rated Songs"
@@ -1509,6 +1563,8 @@
     Kokonaisaika
 "Total Time:  %s"
     Kokonaisaika:  %s
+"Totals"
+    Summat
 "Track #%s from the album '%s'"
     Kappale #%s albumilta '%s'
 "Trakt.tv Home Page"
@@ -1533,6 +1589,8 @@
     Tallennustapa
 "type"
     tyyppi
+"Types"
+    Tyypit
 "Uncategorized"
 "Undelete"
     Poista poisto
@@ -1548,16 +1606,21 @@
     Tuntematon ohjelma.
 "Unknown Recording Schedule."
     Tuntematon ajoitus.
+"Unknown search type specified."
 "Up"
     Ylös
+"Upcoming matches: $1"
+    Tulevia osumia: $1
 "Upcoming Recordings"
     Tulevat ohjelmat
 "Update"
     Päivitä
 "Update Recording Settings"
     Päivitä tallennusasetukset
+"Use a column as $1 in the search phrase, such as $2."
 "Use callsign"
     Käytä lempinimeä
+"Use single quotes around text, not double quotes."
 "useonairguide"
     Käytä Ohjelmavirran opasta
 "User Rating"
@@ -1668,3 +1731,13 @@
     Sinulta puuttuu php lisäke mysql toimintoihin. Ele hyvä ja asenna php-mysql tai vastaava
 "You must be running at least php 5.3 to use this program."
     Sinulla täytyy olla käytössä vähintään php 5.3 käyttääksesi tätä ohjelmaa.
+"Your query can not be understood at: $1"
+"Your query contains text that is not valid UTF-8."
+"Your query could not be checked."
+"Your query has a quote that is never closed."
+"Your query has too many brackets inside each other."
+"Your query is empty."
+"Your query is not finished."
+"Your query is too long."
+"Your query uses * without a table."
+"Your query uses too many tables."

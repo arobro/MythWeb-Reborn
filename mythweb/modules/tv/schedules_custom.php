@@ -14,6 +14,9 @@
     if (isset($Path[3]))
         $_GET['recordid'] = $Path[3];
 
+// Load the power search functions
+    require_once 'includes/custom_sql.php';
+
 // Load an existing schedule?
     if (!empty($_GET['recordid'])) {
         $schedule = Schedule::find($_GET['recordid']);
@@ -25,26 +28,15 @@
     else
         $schedule = new Schedule(NULL);
 
-/**
- * True if the SQL names a database other than the current one, as in otherdb.table
- **/
-    function custom_sql_uses_other_database($sql) {
-        global $db;
-        $current = strtolower((string)$db->query_col('SELECT DATABASE()'));
-        $others  = array();
-        $sh = $db->query('SHOW DATABASES');
-        while ($name = $sh->fetch_col()) {
-            if (strtolower($name) !== $current)
-                $others[strtolower($name)] = true;
-        }
-        $sh->finish();
-        preg_match_all('/(?:`([^`]+)`|"([^"]+)"|\b(\w+))\s*\./', $sql, $matches, PREG_SET_ORDER);
-        foreach ($matches as $match) {
-            $prefix = strtolower($match[3] ?? '') ?: (strtolower($match[2] ?? '') ?: strtolower($match[1] ?? ''));
-            if (isset($others[trim($prefix)]))
-                return true;
-        }
-        return false;
+// Hand-written joins from an existing schedule
+    $custom_joins = $schedule->search == searchtype_power ? custom_sql_joins($schedule->subtitle) : '';
+    $keep_joins   = true;
+
+// Test a power search
+    if (isset($_POST['test_query'])) {
+        header('Content-Type: text/html; charset=utf-8');
+        custom_sql_print_test($schedule);
+        exit;
     }
 
 // Load the utility/display functions for scheduling
@@ -52,7 +44,11 @@
 
 // The user tried to update the recording settings - update the database and the variable in memory
     if (isset($_POST['save'])) {
-    // Which type of recording is this?  Make sure an illegal one isn't specified
+    // Match the search type exactly, because MySQL would store "1abc" as a power search
+        $search_types = array(searchtype_power, searchtype_title, searchtype_keyword, searchtype_people);
+        $posted_type  = $_POST['searchtype'] ?? '';
+        $_POST['searchtype'] = is_string($posted_type) && in_array($posted_type, array_map('strval', $search_types), true)
+                             ? (int)$posted_type : 0;
         $schedule->search_type = '';
         switch ($_POST['searchtype']) {
             case searchtype_power:   $schedule->search_type = 'Power';   break;
@@ -61,7 +57,7 @@
             case searchtype_people:  $schedule->search_type = 'People';  break;
         // Everything else generates an error message
             default:
-                trigger_error('Unknown search type specified:  '.$_POST['searchtype']);
+                add_error(t('Unknown search type specified.'));
         }
     // Which type of recording is this?  Make sure an illegal one isn't specified
         switch ($_POST['record']) {
@@ -90,6 +86,8 @@
         }
     // Adding a new schedule
         else {
+        // Read the power search before $schedule changes
+            list($custom_where, $custom_tables, $custom_problem) = custom_sql_from_post($schedule);
         // Set things as the user requested
             $schedule->profile       = $_POST['profile'] ?? '';
             $schedule->recgroup      = $_POST['recgroup'] ?? '';
@@ -136,37 +134,23 @@
                 $schedule->findtime = date('H:i:s', $schedule->starttime);
         // Build the special description
             if ($schedule->search == searchtype_power) {
-            // Remove any trailing semi colons, and any secondary hackish queries
-                $schedule->description = preg_replace('/\s*;\s*(EXPLAIN|DESCRIBE|SHOW|SELECT|DELETE|UPDATE|INSERT|REPLACE).*$/i', '',
-                                         preg_replace('/;$/', '',
-                                                      $_POST['search_sql'] ?? ''
-                                                     ));
             // The subtitle is actually used to store additional SQL tables
-                if (preg_match('/\w/', $_POST['additional_tables'] ?? ''))
-                    $schedule->subtitle = preg_replace('/^\W*/', ', ',
-                                          preg_replace('/\W+$/', '',
-                                                       $_POST['additional_tables'] ?? ''
-                                                      ));
-            // Quick fix for LEFT JOINs to be syntaxly correct
-                $schedule->subtitle = str_replace(', LEFT JOIN', ' LEFT JOIN', $schedule->subtitle ?? '');
-            // Refuse other databases, private tables and functions that stall the server or touch files
-                $sql_text = $schedule->subtitle.' '.$schedule->description;
-                if (custom_sql_uses_other_database($sql_text)
-                        || preg_match('/\b(mythweb_\w+|users|user_permissions|user_sessions|settings)\b/i', $sql_text)
-                        || preg_match('/\b(mysql|information_schema|performance_schema|sys)\b[`"\s]*\./i', $sql_text)
-                        || preg_match('/\b(sleep|benchmark|get_lock|load_file)\s*\(|\binto\s+(outfile|dumpfile)\b/i', $sql_text)) {
-                    add_error('Your custom SQL query uses a table or function that is not allowed.');
+                $schedule->description = $custom_where;
+                $schedule->subtitle    = $custom_tables;
+                $keep_joins            = !empty($_POST['keep_joins']);
+                if ($custom_problem) {
+                    add_error($custom_problem);
                 }
-            // Run a test query
+            // Validate the query without running it
                 else {
                     $db->disable_fatal_errors();
-                    $sh = $db->query('SELECT NULL FROM program, channel'.str_replace('?', '\\?', $schedule->subtitle)
-                                    .' WHERE '.str_replace('?', '\\?', $schedule->description));
+                    $db->query('START TRANSACTION READ ONLY');
+                    $db->query('EXPLAIN SELECT NULL FROM program, channel'.str_replace('?', '\\?', $schedule->subtitle)
+                              .' WHERE ('.str_replace('?', '\\?', $schedule->description).')');
+                    $db->query('COMMIT');
                     $db->enable_fatal_errors();
                     if ($db->error) {
-                        add_error("There is an error in your custom SQL query:\n\n"
-                                  .preg_replace('/^.+?SQL\s+syntax;\s*/', '', $db->error)
-                                 );
+                        add_error(t('There is an error in your query:')."\n\n".$db->err);
                     }
                 }
             }

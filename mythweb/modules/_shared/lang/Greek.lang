@@ -2,6 +2,8 @@
 "#"
 "# Tracks"
     # Τραγούδια
+"$1 - usually linked with $2"
+    $1 - συνήθως συνδέεται με $2
 "$1 B"
     $1 B
 "$1 day"
@@ -68,6 +70,7 @@
     1 - Χαμηλότερο
 "4 - Highest"
     4 - Υψηλότερο
+"A subquery after FROM needs a name, such as (SELECT ...) AS x"
 "Aborted"
     Εγκαταλήφθηκε
 "Aborting"
@@ -89,10 +92,6 @@
 "Add this Playlist as a Subplaylist"
     Ενσωμάτωση αυτής της λίστας σε άλλη
 "Add to Queue"
-"Additional Tables"
-    Επιπρόσθετοι Πίνακες
-"Additional tables:"
-    Επιπρόσθετοι πίνακες:
 "Admin Key"
     Κλειδί διαχειριστή
 "Advanced"
@@ -138,6 +137,12 @@
     Όλα τα Τραγούδια
 "All songs"
 "ALLOCINETYPE"
+"Allowed"
+    Επιτρέπεται
+"Allowed Functions"
+    Επιτρεπόμενες συναρτήσεις
+"Allowed Tables"
+    Επιτρεπόμενοι πίνακες
 "Allows you to match any string of any length (including zero length)"
     Σας επιτρέπει να ταιριάξετε οποιοδήποτε κείμενο οποιουδήποτε μήκους (ακόμα και μηδενικού)
 "Allows you to match on a single character"
@@ -195,8 +200,6 @@
     Αυτόματη επανακωδικοποίηση
 "AVC/H.264"
     AVC/H.264
-"Avoid poor signal quality"
-    Αποφυγή χαμηλής ποιότητας σήματος
 "Back"
     Πίσω
 "Back Tab"
@@ -211,8 +214,10 @@
     Αρχεία Καταγραφής του Backend
 "Backend Status"
     Κατάσταση Διακομιστή
+"Backslashes, semicolons and line breaks are not allowed inside quotes."
 "Backspace"
     Διαγραφή Πίσω
+"Backticks are not allowed. Write the name without them."
 "Begin a New Search"
     Δημιουργία Νέας Αναζήτησης
 "brightness"
@@ -306,16 +311,21 @@
     Κρυφοί Υπότιτλοι
 "color"
     χρώμα
+"Columns"
+    Στήλες
 "Commands"
     Εντολές
 "Commands:"
     Εντολές:
+"Comments are not allowed in a query."
 "Commercial free"
     Άνευ διαφημίσεων
 "Commercials Flagged"
     Οι Διαφημίσεις Σημειώθηκαν
 "commfree"
     χωρίς διαφημίσεις
+"Comparisons"
+    Συγκρίσεις
 "Conflict"
     Σύγκρουση
 "Conflicts"
@@ -358,6 +368,7 @@
     Προσαρμοσμένη Αναζήτηση
 "Customize Screens"
     Προσαρμογή Οθονών
+"Damaged"
 "Data"
     Δεδομένα
 "Database"
@@ -366,8 +377,12 @@
     Υγεία Βάσης Δεδομένων
 "Date"
     Ημερομηνία
+"Date and time"
+    Ημερομηνία και ώρα
 "Date Formats"
     Μορφές Ημερομηνίας
+"Dates"
+    Ημερομηνίες
 "Deactivated"
     Απενεργοποιημένων
 "Deaf Signed"
@@ -464,6 +479,8 @@
     Εισαγωγή
 "Enter a new name for your playlist"
     Δώστε νέο όνομα για τη λίστα σας
+"Enter a search phrase to test."
+    Εισάγετε μια φράση αναζήτησης για δοκιμή.
 "Enter your search terms"
     Δώστε τους όρους αναζήτησης
 "enter your search terms"
@@ -490,6 +507,8 @@
     Εκτελ. Παραγωγός
 "Extended Check"
     Διευρυμένος Έλεγχος
+"Extra tables used:"
+    Πρόσθετοι πίνακες που χρησιμοποιήθηκαν:
 "Fast forward"
 "ffmpeg with MP3 support not detected"
     δε βρέθηκε έκδοση του ffmpeg με υποστήριξη MP3
@@ -580,6 +599,8 @@
     Ύψος
 "Hide"
     Απόκρυψη
+"Hide list"
+    Απόκρυψη λίστας
 "High definition"
     Υψηλής ευκρίνειας
 "Home"
@@ -618,6 +639,7 @@
 "Insert"
 "Internet Reference #"
     Αναγνωριστικό Internet #
+"Its table is added for you, but the search phrase has to link it to the program."
 "Jump"
 "Jump back"
 "Jump forward"
@@ -626,6 +648,7 @@
 "Jump To"
     Πήγαινε στις
 "JumpPoints Editor"
+"Keep the existing joins of this schedule:"
 "Key Bindings"
     Αντιστοιχίσεις Πλήκτρων
 "Key bindings"
@@ -686,6 +709,8 @@
     Στατιστικά Τοπικού Διακομιστή
 "LOCKDOWN_NOTICE"
 "LOCKDOWN_NOTICE_2"
+"Logic"
+    Λογική
 "Logs"
     Καταγραφές
 "Look up Metadata"
@@ -713,14 +738,8 @@
     Χωρίς Εξώφυλλο
 "Modify priority by star rating (0.0 to 1.0 for movies only)"
     Αλλαγή προτεραιότητας ανά αριθμό αστεριών (0.0 ως 1.0 μόνο για ταινίες)
-"Modify priority for a station on an input"
-    Αλλαγή προτεραιότητας για σταθμό σε είσοδο σήματος
 "Modify priority for all inputs on a card"
     Αλλαγή προτεραιότητας για όλες τις εισόδους μιας κάρτας
-"Modify priority for an input (Input priority)"
-    Αλλαγή προτεραιότητας για μια είσοδο (Προτεραιότητα εισόδου)
-"Modify priority for every card on a host"
-    Αλλαγή προτεραιότητας για κάθε κάρτα σε έναν Η/Υ
 "Modify unidentified episodes"
     Αλλαγή άγνωστων επεισοδίων
 "Monday"
@@ -808,6 +827,8 @@
 "No alternative screenings."
     Δεν υπάρχουν άλλες προβολές.
 "NO DATA"
+"No episodes"
+    Χωρίς επεισόδια
 "No Frontends allow remote control."
     Κανένας Η/Υ δεν επιτρέπει απομακρυσμένο έλεγχο.
 "No frontends were listed by the backend API at $1."
@@ -851,6 +872,8 @@
 "Number of songs"
 "Number of timeslots"
     Αριθμός προβολών
+"Numbers"
+    Αριθμοί
 "Off"
     Όχι
 "Offline"
@@ -863,6 +886,8 @@
     Μόνο κανάλια που έχουν συγκεκριμένο σταθμό
 "Only display favorite channels"
     Εμφάνιση μόνο των αγαπημένων καναλιών
+"only inside a subquery"
+    μόνο μέσα σε υποερώτημα
 "Only match commercial-free channels"
     Μόνο εμφάνισε κανάλια ελεύθερα από διαφημίσεις
 "Only match HD programs"
@@ -981,10 +1006,6 @@
     Δυναμική Αναζήτηση
 "Power Search:"
     Δυναμική Αναζήτηση:
-"Prefer a host for a storage group"
-    Προτίμηση ενός Η/Υ για μια ομάδα αποθήκευσης
-"Prefer a host for live sports with overtime"
-    Προτίμηση ενός Η/Υ για ζωντανούς αγώνες με παράταση
 "Prefer Channum"
     Προτίμηση Channum
 "Prefer movies when shown at night"
@@ -1002,14 +1023,14 @@
     Προηγούμενες εγγραφές
 "Prime time"
     Ώρα υψηλής τηλεθέασης
+"Priority channel"
+    Κανάλι προτεραιότητας
 "Priority for a category"
     Προτεραιότητα για μια κατηγορία
 "Priority for a category type"
     Προτεραιότητα για τύπο κατηγορίας
 "Priority for all matching titles"
     Προτεραιότητα για όλους τους τίτλους που ταιριάζουν
-"Priority for any show with End Late time"
-    Προτεραιότητα για κάθε εκπομπή με παράταση χρόνου τερματισμού
 "Priority for HD shows under two hours"
     Προτεραιότητα για εκπομπές HD κάτω των 2 ωρών
 "Priority for movies by the year of release"
@@ -1033,6 +1054,8 @@
     Τύπος Προγράμματος
 "Protocol"
     Πρωτόκολλο
+"Put text in single quotes."
+    Βάλτε το κείμενο σε μονά εισαγωγικά.
 "Queue a job"
 "Queued"
 "Queued jobs"
@@ -1048,6 +1071,7 @@
 "Recently Added Albums"
 "Recently completed jobs"
 "Recently Played"
+"Recently Played Albums"
 "Recently Played Songs"
 "recgroup"
 "Recommend Videos"
@@ -1163,6 +1187,8 @@
     Αριθμός Στηλών προς εμφάνιση μεταξύ πληροφοριών χρόνου
 "Running"
     Εκτελείται
+"Running query..."
+    Εκτέλεση ερωτήματος...
 "Saturday"
     Σάββατο
 "Save"
@@ -1260,6 +1286,8 @@
     Εμφάνιση
 "Show group"
     Εμφάνιση ομάδας
+"Show list"
+    Εμφάνιση λίστας
 "Show pixmaps"
     Εμφάνιση εικόνων
 "Show recordings"
@@ -1274,6 +1302,8 @@
     Εμφάνιση όλων των εκπομπών από την ομάδα $1
 "Showing all programs."
     Εμφάνιση όλων των εκπομπών.
+"Showing the first $1 upcoming matches; there are more."
+    Εμφανίζονται τα πρώτα $1 επερχόμενα αποτελέσματα. Υπάρχουν περισσότερα.
 "Showings between"
     Προβολές μεταξύ
 "Shows"
@@ -1350,28 +1380,50 @@
 "Surround Sound"
 "Tab"
     Καρτέλα
+"Table"
+    Πίνακας
 "Television"
     Τηλεόραση
+"Test Query"
+    Δοκιμή ερωτήματος
+"Text"
+    Κείμενο
 "The play queue is empty"
+"The query took longer than $1 seconds. Check that every table is linked to the program in your search phrase."
 "The requested recording schedule has been deleted."
     Το ζητούμενο πρόγραμμα εγγραφής έχει διαγραφεί.
+"The test could not be run:"
+    Δεν ήταν δυνατή η εκτέλεση της δοκιμής:
 "themoviedb"
 "There are no items in this Playlist!"
     Δεν υπάρχουν καταχωρήσεις στη Λίστα!
+"There is an error in your query:"
+    Υπάρχει σφάλμα στο ερώτημά σας:
 "There was a problem saving your playlist"
     Υπήρξε πρόβλημα κατά την αποθήκευση της λίστας σας
 "TheTVDB"
 "This channel"
     Σε αυτό το κανάλι
+"This column does not exist: $1"
+"This command is not allowed: $1"
 "This day and time"
     Αυτή τη μέρα και ώρα
 "This episode"
     Αυτό το επεισόδιο
+"This function is not allowed: $1"
+    Αυτή η συνάρτηση δεν επιτρέπεται: $1
+"This is not an allowed command or column: $1"
 "This playlist is already loaded!"
     Η συγκεκριμένη λίστα είναι ήδη φορτωμένη!
 "This playlist is empty"
 "This series"
     Αυτή τη σειρά
+"This short name is not allowed: $1"
+"This symbol is not allowed: $1"
+"This table can only be used inside a subquery: $1"
+"This table is not allowed: $1"
+    Αυτός ο πίνακας δεν επιτρέπεται: $1
+"This table name is used twice: $1"
 "This time"
     Αυτή την ώρα
 "This will overwrite your current, unsaved playlist. Are you sure you want to continue?"
@@ -1405,6 +1457,8 @@
     Υπερβολικά Πολλά
 "Top $1"
     $1 Πρώτα
+"Top Played Albums"
+"Top Played Artist"
 "Top Played Songs"
     Πιο συχνά παιζόμενα Τραγούδια
 "Top Rated Songs"
@@ -1419,8 +1473,11 @@
     Συνολική Ώρα
 "Total Time:  %s"
     Συνολικός Χρόνος:  %1
+"Totals"
+    Σύνολα
 "Track #%s from the album '%s'"
     Το τραγούδι #%s από το δίσκο '%s'
+"Trakt.tv Home Page"
 "Transcode"
     Επανακωδικοποίηση
 "Transcoded"
@@ -1442,6 +1499,8 @@
     τύπος
 "Type"
     Τύπος
+"Types"
+    Τύποι
 "Uncategorized"
     Χωρίς κατηγορία
 "Undelete"
@@ -1460,16 +1519,21 @@
     Άγνωστο Πρόγραμμα.
 "Unknown Recording Schedule."
     Άγνωστος Προγραμματισμός Εγγραφής.
+"Unknown search type specified."
 "Up"
     Πάνω
+"Upcoming matches: $1"
+    Επερχόμενα αποτελέσματα: $1
 "Upcoming Recordings"
     Προσεχείς Εγγραφές
 "Update"
     Ενημέρωση
 "Update Recording Settings"
     Ενημέρωση Ρυθμίσεων Εγγραφών
+"Use a column as $1 in the search phrase, such as $2."
 "Use callsign"
     Χρήση ονόματος
+"Use single quotes around text, not double quotes."
 "useonairguide"
     χρήση EIT
 "User Rating"
@@ -1581,3 +1645,13 @@
     Σας λείπει μια επέκταση της php που χρειάζεται για αλληλεπίδραση με την mysql. Παρακαλώ εγκαταστήστε το php-mysqli ή κάτι παρόμοιο
 "You must be running at least php 5.3 to use this program."
     Πρέπει να τρέχετε τουλάχιστον την έκδοση 5.3 για να χρησιμοποιήσετε αυτό το πρόγραμμα.
+"Your query can not be understood at: $1"
+"Your query contains text that is not valid UTF-8."
+"Your query could not be checked."
+"Your query has a quote that is never closed."
+"Your query has too many brackets inside each other."
+"Your query is empty."
+"Your query is not finished."
+"Your query is too long."
+"Your query uses * without a table."
+"Your query uses too many tables."

@@ -1,6 +1,8 @@
 ""
 "#"
 "# Tracks"
+"$1 - usually linked with $2"
+    $1 - 通常的連結方式: $2
 "$1 B"
 "$1 day"
     $1 日
@@ -62,6 +64,7 @@
     1 - 最低
 "4 - Highest"
     4 - 最高
+"A subquery after FROM needs a name, such as (SELECT ...) AS x"
 "Aborted"
     中止
 "Aborting"
@@ -82,10 +85,6 @@
 "Add this Playlist as a Subplaylist"
     將此播放清單添加為子播放清單
 "Add to Queue"
-"Additional Tables"
-    額外表格
-"Additional tables:"
-    額外表格：
 "Admin Key"
     管理按鍵
 "Advanced"
@@ -131,6 +130,12 @@
 "All songs"
 "ALLOCINETYPE"
     Allo Cin&eacute;
+"Allowed"
+    允許
+"Allowed Functions"
+    允許的函數
+"Allowed Tables"
+    允許的資料表
 "Allows you to match any string of any length (including zero length)"
 "Allows you to match on a single character"
 "Allows you to search through other database tables when using a power search"
@@ -182,8 +187,6 @@
 "Auto-transcode"
     自動轉碼
 "AVC/H.264"
-"Avoid poor signal quality"
-    避免差的訊號質素
 "Back"
     返回
 "Back Tab"
@@ -196,7 +199,9 @@
 "Backend Logs"
 "Backend Status"
     後端狀況
+"Backslashes, semicolons and line breaks are not allowed inside quotes."
 "Backspace"
+"Backticks are not allowed. Write the name without them."
 "Begin a New Search"
     開始新搜尋
 "brightness"
@@ -292,16 +297,21 @@
     隱藏式字幕
 "color"
     色彩
+"Columns"
+    欄位
 "Commands"
     指令
 "Commands:"
     指令：
+"Comments are not allowed in a query."
 "Commercial free"
     無廣告
 "Commercials Flagged"
     已標記廣告
 "commfree"
     無廣告
+"Comparisons"
+    比較
 "Conflict"
 "Conflicts"
 "Context"
@@ -340,6 +350,7 @@
     自訂搜尋
 "Customize Screens"
     自訂化畫面
+"Damaged"
 "Data"
     資料
 "Database"
@@ -348,8 +359,12 @@
     資料庫健康狀況
 "Date"
     日期
+"Date and time"
+    日期和時間
 "Date Formats"
     日期格式
+"Dates"
+    日期
 "Deactivated"
     停用
 "Deaf Signed"
@@ -446,6 +461,8 @@
 "Enter"
 "Enter a new name for your playlist"
     為閣下的新播放清單輸入名稱
+"Enter a search phrase to test."
+    請輸入要測試的搜尋字句。
 "Enter your search terms"
     輸入搜尋項目
 "enter your search terms"
@@ -472,6 +489,8 @@
     執行監製
 "Extended Check"
     額外檢查
+"Extra tables used:"
+    使用的額外資料表:
 "Fast forward"
 "ffmpeg with MP3 support not detected"
     偵測不到支援 MP3 的 ffmpeg
@@ -564,6 +583,8 @@
     高度
 "Hide"
     隱藏
+"Hide list"
+    隱藏清單
 "High definition"
     高清
 "Home"
@@ -624,6 +645,7 @@
     Ins
 "Internet Reference #"
     互聯網參考 #
+"Its table is added for you, but the search phrase has to link it to the program."
 "Jump"
     跳
 "Jump back"
@@ -635,6 +657,7 @@
     跳至
 "JumpPoints Editor"
     編輯 JumpPoint
+"Keep the existing joins of this schedule:"
 "Key Bindings"
     按鍵聯繫
 "Key bindings"
@@ -699,6 +722,8 @@
     MythWeb has detected a bot accessing your installation. We have locked down the service to prevent bots from deleting all your recordings or allowing other people to access MythWeb without your permission. Please secure your server (read the INSTALL and README files) and remove
 "LOCKDOWN_NOTICE_2"
     to unlock this install. To disable this feature, review the README file.
+"Logic"
+    邏輯
 "Logs"
     日誌
 "Look up Metadata"
@@ -721,10 +746,7 @@
 "Missing Cover"
     缺少封面
 "Modify priority by star rating (0.0 to 1.0 for movies only)"
-"Modify priority for a station on an input"
 "Modify priority for all inputs on a card"
-"Modify priority for an input (Input priority)"
-"Modify priority for every card on a host"
 "Modify unidentified episodes"
 "Monday"
     星期一
@@ -811,6 +833,8 @@
     沒有其他播放時段。
 "NO DATA"
     無資料
+"No episodes"
+    沒有劇集
 "No Frontends allow remote control."
     無前端程式容許遙控。
 "No frontends were listed by the backend API at $1."
@@ -860,6 +884,8 @@
 "Number of songs"
 "Number of timeslots"
     時段數
+"Numbers"
+    數字
 "Off"
     關
 "Offline"
@@ -873,6 +899,8 @@
     只要某個台的頻道
 "Only display favorite channels"
     只顯示最愛頻道
+"only inside a subquery"
+    只限在子查詢內
 "Only match commercial-free channels"
     只要無廣告頻道
 "Only match HD programs"
@@ -989,10 +1017,6 @@
 "Power"
 "Power Search"
 "Power Search:"
-"Prefer a host for a storage group"
-    儲存羣組優先使用某部主機
-"Prefer a host for live sports with overtime"
-    加時的直播體育節目優先使用某部主機
 "Prefer Channum"
     優先使用頻道編號
 "Prefer movies when shown at night"
@@ -1009,14 +1033,14 @@
     上次錄影
 "Prime time"
     黃金時間
+"Priority channel"
+    優先頻道
 "Priority for a category"
     分類優先級
 "Priority for a category type"
     分類類型優先級
 "Priority for all matching titles"
     所有符合節目的優先級
-"Priority for any show with End Late time"
-    任何逾時節目的優先級
 "Priority for HD shows under two hours"
     兩小時以下高清節目的優先級
 "Priority for movies by the year of release"
@@ -1041,6 +1065,8 @@
     節目類型
 "Protocol"
     協定
+"Put text in single quotes."
+    請用單引號括住文字。
 "Queue a job"
     查詢工作
 "Queued"
@@ -1064,6 +1090,7 @@
 "Recently completed jobs"
     最近完成工作
 "Recently Played"
+"Recently Played Albums"
 "Recently Played Songs"
     最近播放歌曲
 "recgroup"
@@ -1207,6 +1234,8 @@
 "Rows to show between timeslot info"
 "Running"
     正在執行
+"Running query..."
+    正在執行查詢...
 "Saturday"
     星期六
 "Save"
@@ -1305,6 +1334,8 @@
     顯示
 "Show group"
     顯示羣組
+"Show list"
+    顯示清單
 "Show pixmaps"
     顯示 pixmap
 "Show recordings"
@@ -1319,6 +1350,8 @@
     顯示 $1 羣組的所有節目。
 "Showing all programs."
     顯示所有節目。
+"Showing the first $1 upcoming matches; there are more."
+    顯示首 $1 個即將播出的結果,還有更多。
 "Showings between"
 "Shows"
 "Shuffle"
@@ -1388,26 +1421,48 @@
 "Surround Sound"
     環迴立體聲
 "Tab"
+"Table"
+    資料表
 "Television"
     電視
+"Test Query"
+    測試查詢
+"Text"
+    文字
 "The play queue is empty"
+"The query took longer than $1 seconds. Check that every table is linked to the program in your search phrase."
 "The requested recording schedule has been deleted."
     要求的預錄已刪除。
+"The test could not be run:"
+    無法執行測試:
 "themoviedb"
 "There are no items in this Playlist!"
     播放清單中無項目！
+"There is an error in your query:"
+    你的查詢有錯誤:
 "There was a problem saving your playlist"
     儲存播放清單時發生問題
 "TheTVDB"
 "This channel"
+"This column does not exist: $1"
+"This command is not allowed: $1"
 "This day and time"
 "This episode"
     此集
+"This function is not allowed: $1"
+    不允許使用這個函數: $1
+"This is not an allowed command or column: $1"
 "This playlist is already loaded!"
     已載入此播放清單！
 "This playlist is empty"
 "This series"
     此劇
+"This short name is not allowed: $1"
+"This symbol is not allowed: $1"
+"This table can only be used inside a subquery: $1"
+"This table is not allowed: $1"
+    不允許使用這個資料表: $1
+"This table name is used twice: $1"
 "This time"
 "This will overwrite your current, unsaved playlist. Are you sure you want to continue?"
     此舉會覆寫閣下當前的未儲存播放清單。是否確定繼續？
@@ -1438,6 +1493,8 @@
     太多
 "Top $1"
     最高 $1
+"Top Played Albums"
+"Top Played Artist"
 "Top Played Songs"
     播放最多的歌曲
 "Top Rated Songs"
@@ -1452,8 +1509,11 @@
     總時間
 "Total Time:  %s"
     總時間：%s
+"Totals"
+    總計
 "Track #%s from the album '%s'"
     第 %s 首歌 (「%s」專輯)
+"Trakt.tv Home Page"
 "Transcode"
     轉碼
 "Transcoded"
@@ -1474,6 +1534,8 @@
     類型
 "Type"
     類型
+"Types"
+    類型
 "Uncategorized"
     未分類
 "Undelete"
@@ -1492,16 +1554,21 @@
     不詳程式。
 "Unknown Recording Schedule."
     不詳預錄。
+"Unknown search type specified."
 "Up"
     上
+"Upcoming matches: $1"
+    即將播出的結果: $1
 "Upcoming Recordings"
     未來錄影
 "Update"
     更新
 "Update Recording Settings"
     更新錄影設定
+"Use a column as $1 in the search phrase, such as $2."
 "Use callsign"
     使用稱呼
+"Use single quotes around text, not double quotes."
 "useonairguide"
 "User Rating"
     用戶評級
@@ -1612,3 +1679,13 @@
     缺少與 mysql 進行互動的 php 擴充套件。請安裝 php-mysqli 或類似軟件。
 "You must be running at least php 5.3 to use this program."
     要執行此程式，須有 php 5.3 或以上版本。
+"Your query can not be understood at: $1"
+"Your query contains text that is not valid UTF-8."
+"Your query could not be checked."
+"Your query has a quote that is never closed."
+"Your query has too many brackets inside each other."
+"Your query is empty."
+"Your query is not finished."
+"Your query is too long."
+"Your query uses * without a table."
+"Your query uses too many tables."

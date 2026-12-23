@@ -2,6 +2,8 @@
 "#"
 "# Tracks"
     n° Pistes
+"$1 - usually linked with $2"
+    $1 - généralement liée avec $2
 "$1 B"
     $1 o
 "$1 day"
@@ -72,6 +74,7 @@
     4 - Sévère
 "720"
     720
+"A subquery after FROM needs a name, such as (SELECT ...) AS x"
 "Aborted"
     Interrompu
 "Aborting"
@@ -95,10 +98,6 @@
 "Add this Playlist as a Subplaylist"
     Ajouter cette liste de lecture comme sous-liste
 "Add to Queue"
-"Additional Tables"
-    Tables supplémentaires
-"Additional tables:"
-    Tables supplémentaires :
 "Admin Key"
     Code contrôle parental
 "Advanced"
@@ -145,6 +144,12 @@
 "All songs"
 "ALLOCINETYPE"
     AlloCiné
+"Allowed"
+    Autorisé
+"Allowed Functions"
+    Fonctions autorisées
+"Allowed Tables"
+    Tables autorisées
 "Allows you to match any string of any length (including zero length)"
     Vous permet de rechercher des expressions de toute longueur (y compris de longueur nulle)
 "Allows you to match on a single character"
@@ -202,8 +207,6 @@
     Transcodage automatique
 "AVC/H.264"
     AVC/H.264
-"Avoid poor signal quality"
-    Évitez les signaux de faible qualité
 "Back"
     Retour
 "Back Tab"
@@ -218,8 +221,10 @@
     Journaux du backend
 "Backend Status"
     État du backend
+"Backslashes, semicolons and line breaks are not allowed inside quotes."
 "Backspace"
     <- Effac. Arr.
+"Backticks are not allowed. Write the name without them."
 "Begin a New Search"
     Débuter une nouvelle recherche
 "brightness"
@@ -314,16 +319,21 @@
     Sous-titrage codé
 "color"
     couleur
+"Columns"
+    Colonnes
 "Commands"
     Commandes
 "Commands:"
     Commandes :
+"Comments are not allowed in a query."
 "Commercial free"
     Sans publicité
 "Commercials Flagged"
     Publicités balisées
 "commfree"
     sans publicité
+"Comparisons"
+    Comparaisons
 "Conflict"
     Conflit
 "Conflicts"
@@ -376,8 +386,11 @@
     Santé de la base de données
 "Date"
     Date
+"Date and time"
+    Date et heure
 "Date Formats"
     Formats de date
+"Dates"
 "Deactivated"
     Désactivés
 "Deaf Signed"
@@ -479,6 +492,8 @@
     <-+ Entrée
 "Enter a new name for your playlist"
     Saisissez un nouveau nom pour votre liste de lecture
+"Enter a search phrase to test."
+    Saisissez un texte de recherche à tester.
 "Enter your search terms"
     Saisissez vos termes de recherche
 "enter your search terms"
@@ -505,6 +520,8 @@
     Producteur exécutif
 "Extended Check"
     Contrôle étendu
+"Extra tables used:"
+    Tables supplémentaires utilisées :
 "Fast forward"
 "ffmpeg with MP3 support not detected"
     ffmpeg avec support MP3 non détecté
@@ -605,6 +622,8 @@
     Hauteur
 "Hide"
     Cacher
+"Hide list"
+    Masquer la liste
 "High definition"
     Haute Définition
 "Home"
@@ -672,6 +691,7 @@
     Inser
 "Internet Reference #"
     N° référence Internet
+"Its table is added for you, but the search phrase has to link it to the program."
 "Jump"
     Aller
 "Jump back"
@@ -684,6 +704,7 @@
     Aller à
 "JumpPoints Editor"
     Éditeur de raccourcis menu
+"Keep the existing joins of this schedule:"
 "Key Bindings"
     Assignation des touches
 "Key bindings"
@@ -750,6 +771,8 @@
     MythWeb a détecté qu'un robot accède à cette installation. Nous avons désactivé cette installation pour empêcher que des robots effacent tous vos enregistrements ou permettent à d'autres personnes d'accéder à votre installation de mythweb sans votre permission. Veuillez sécurisez votre installation
 "LOCKDOWN_NOTICE_2"
     (lire les fichiers INSTALL et README) et supprimer pour activer cette installation. Pour désactiver cette fonctionnalité, lisez le fichier README.
+"Logic"
+    Logique
 "Logs"
     Journaux
 "Look up Metadata"
@@ -778,12 +801,6 @@
     Affiche manquante
 "Modify priority by star rating (0.0 to 1.0 for movies only)"
     Modifier la priorité par nombre d'étoiles (0.0 à 1.0 pour les films seulement)
-"Modify priority for a station on an input"
-    Modifier la priorité pour une station sur une entrée
-"Modify priority for an input (Input priority)"
-    Modifier la priorité pour une entrée (priorité d'entrée)
-"Modify priority for every card on a host"
-    Modifier la priorité pour toutes les cartes de cet ordinateur
 "Modify unidentified episodes"
     Modifier les épisodes non identifiés
 "Monday"
@@ -927,6 +944,8 @@
 "Number of songs"
 "Number of timeslots"
     Nombre de tranches horaires
+"Numbers"
+    Nombres
 "Off"
     Désactivé
 "Offline"
@@ -940,6 +959,8 @@
     Seulement les chaînes d'une station spécifique
 "Only display favorite channels"
     Seulement les chaînes favorites
+"only inside a subquery"
+    uniquement dans une sous-requête
 "Only match commercial-free channels"
     Seulement les chaînes sans publicité
 "Only match HD programs"
@@ -1063,10 +1084,6 @@
     Recherche avancée
 "Power Search:"
     Recherche avancée :
-"Prefer a host for a storage group"
-    Préférer un ordinateur pour un groupe de stockage
-"Prefer a host for live sports with overtime"
-    Préférer un ordinateur pour les émissions sportives en direct avec prolongations
 "Prefer Channum"
     Préférer le numéro de chaîne
 "Prefer movies when shown at night"
@@ -1084,14 +1101,14 @@
     Enregistrements précédents
 "Prime time"
     Heure de grande écoute
+"Priority channel"
+    Chaîne prioritaire
 "Priority for a category"
     Priorité d'une catégorie
 "Priority for a category type"
     Priorité d'un type de catégorie
 "Priority for all matching titles"
     Priorité de tous les titres correspondants
-"Priority for any show with End Late time"
-    Priorité de toute émission avec une heure de fin tardive
 "Priority for HD shows under two hours"
     Priorité pour les émissions HD de moins de deux heures
 "Priority for movies by the year of release"
@@ -1116,6 +1133,8 @@
     Type de programme
 "Protocol"
     Protocole
+"Put text in single quotes."
+    Mettez le texte entre guillemets simples.
 "Queue a job"
     Placer une tâche en file d'attente
 "Queued"
@@ -1290,6 +1309,8 @@
     Lignes entre les infos de tranche horaire
 "Running"
     En cours d'exécution
+"Running query..."
+    Requête en cours...
 "Saturday"
     Samedi
 "Save"
@@ -1394,6 +1415,8 @@
     Afficher
 "Show group"
     Afficher le groupe
+"Show list"
+    Afficher la liste
 "Show pixmaps"
     Afficher les images
 "Show recordings"
@@ -1408,6 +1431,8 @@
     Afficher tous les programmes du groupe $1.
 "Showing all programs."
     Afficher tous les programmes.
+"Showing the first $1 upcoming matches; there are more."
+    Voici les $1 premiers résultats à venir ; il y en a d'autres.
 "Showings between"
     Diffusions entre
 "Shows"
@@ -1487,30 +1512,51 @@
     Son Surround
 "Tab"
     Tab
+"Table"
 "Television"
     Télévision
+"Test Query"
+    Tester la requête
+"Text"
+    Texte
 "The play queue is empty"
+"The query took longer than $1 seconds. Check that every table is linked to the program in your search phrase."
 "The requested recording schedule has been deleted."
     La programmation d'enregistrement demandée a été supprimée.
+"The test could not be run:"
+    Le test n'a pas pu être exécuté :
 "themoviedb"
     La base de données themoviedb
 "There are no items in this Playlist!"
     Il n'y a aucun élément dans cette liste de lecture !
+"There is an error in your query:"
+    Votre requête contient une erreur :
 "There was a problem saving your playlist"
     Il y a eu un problème lors de la sauvegarde de votre liste de lecture
 "TheTVDB"
     La base de données TVDB
 "This channel"
     Cette chaine
+"This column does not exist: $1"
+"This command is not allowed: $1"
 "This day and time"
     Ce jour et cette heure
 "This episode"
     Cet épisode
+"This function is not allowed: $1"
+    Cette fonction n'est pas autorisée : $1
+"This is not an allowed command or column: $1"
 "This playlist is already loaded!"
     Cette liste de lecture est déjà chargée !
 "This playlist is empty"
 "This series"
     Cette série
+"This short name is not allowed: $1"
+"This symbol is not allowed: $1"
+"This table can only be used inside a subquery: $1"
+"This table is not allowed: $1"
+    Cette table n'est pas autorisée : $1
+"This table name is used twice: $1"
 "This time"
     cette heure
 "This will overwrite your current, unsaved playlist. Are you sure you want to continue?"
@@ -1563,6 +1609,8 @@
     Temps total
 "Total Time:  %s"
     Temps total :  %s
+"Totals"
+    Totaux
 "Track #%s from the album '%s'"
     Piste n°%s de l'album '%s'
 "Trakt.tv Home Page"
@@ -1589,6 +1637,7 @@
     Type
 "type"
     type
+"Types"
 "Uncategorized"
     Sans catégorie
 "Undelete"
@@ -1607,16 +1656,21 @@
     Programme inconnu.
 "Unknown Recording Schedule."
     Programmation d'enregistrement inconnue.
+"Unknown search type specified."
 "Up"
     Haut
+"Upcoming matches: $1"
+    Prochains résultats : $1
 "Upcoming Recordings"
     Prochains enregistrements
 "Update"
     Rafraîchir
 "Update Recording Settings"
     Actualiser les paramètres d'enregistrement
+"Use a column as $1 in the search phrase, such as $2."
 "Use callsign"
     Utiliser l'indicatif
+"Use single quotes around text, not double quotes."
 "useonairguide"
     utiliser le guide des programmes électronique
 "User Rating"
@@ -1748,3 +1802,13 @@
     Il vous manque une extension PHP pour utiliser mysql. Veuillez installer php-mysqli ou un module similaire.
 "You must be running at least php 5.3 to use this program."
     Vous devez utiliser au minimum la version 5.3 de PHP pour utiliser de programme.
+"Your query can not be understood at: $1"
+"Your query contains text that is not valid UTF-8."
+"Your query could not be checked."
+"Your query has a quote that is never closed."
+"Your query has too many brackets inside each other."
+"Your query is empty."
+"Your query is not finished."
+"Your query is too long."
+"Your query uses * without a table."
+"Your query uses too many tables."

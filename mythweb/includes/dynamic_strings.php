@@ -13,4 +13,14 @@
     t('You are missing a php extension for mysql interaction. Please install php-mysqli or similar');
     t('generic_date');
     t('generic_time');
+// Headings in modules/tv/includes/custom_sql.php
+    t('Text');
+    t('Date and time');
+    t('Numbers');
+    t('Logic');
+    t('Totals');
+    t('Commands');
+    t('Comparisons');
+    t('Dates');
+    t('Types');
     

@@ -59,7 +59,7 @@ EOF;
         $TitleSearch = t('Searches will be performed against the title of all TV shows');
         $SearchPhraseTitle = t('Search Phrase:');
         $SearchPhrase = t('Depending on the Search type this is where you enter actual main search commands');
-        $AdditionalTablesTitle = t('Additional tables:');
+        $AdditionalTablesTitle = t('Allowed Tables').':';
         $AdditionalTables = t('Allows you to search through other database tables when using a power search');
         $CommandsTitle = t('Commands:');
         $Commands1 = t('Allows you to match any string of any length (including zero length)');
@@ -120,6 +120,44 @@ EOF;
             label.innerHTML = '<?php echo str_replace("'", "\\'", t('$1 Search', t('People'))) ?>';
         else if (power)
             label.innerHTML = '<?php echo str_replace("'", "\\'", t('$1 Search', t('Power'))) ?>';
+        if (!power)
+            show_options('test_results', false);
+    }
+
+// Shows or hides a reference list
+    function toggle_list(id, link) {
+        var list = document.getElementById(id);
+        var show = list.style.display === 'none';
+        list.style.display = show ? '' : 'none';
+        link.textContent   = show ? <?php echo json_encode(t('Hide list'), JSON_HEX_TAG) ?> : <?php echo json_encode(t('Show list'), JSON_HEX_TAG) ?>;
+        link.setAttribute('aria-expanded', show);
+    }
+
+// Runs the power search without saving it
+    function run_test_query() {
+        var form    = document.forms.custom_schedule;
+        var button  = document.getElementById('test_query');
+        var results = document.getElementById('test_results');
+        var data    = new FormData(form);
+        data.append('test_query', '1');
+        button.disabled     = true;
+        results.textContent = <?php echo json_encode(t('Running query...'), JSON_HEX_TAG) ?>;
+        show_options('test_results', true);
+        fetch(form.getAttribute('action'), { method: 'POST', body: data, credentials: 'same-origin' })
+            .then(function (response) {
+                return response.text().then(function (text) {
+                    if (!response.ok)
+                        throw new Error(response.status === 403 ? text : 'HTTP ' + response.status);
+                    results.innerHTML = text;
+                });
+            })
+            .catch(function (error) {
+                results.textContent = <?php echo json_encode(t('The test could not be run:'), JSON_HEX_TAG) ?> + ' ' + error.message;
+            })
+            .then(function () {
+                button.disabled = false;
+                results.scrollIntoView({ block: 'nearest' });
+            });
     }
 // -->
 </script>
@@ -188,23 +226,52 @@ EOF;
                 <dd><input type="text" name="search_phrase" value="<?php echo html_entities($schedule->description) ?>" size="30"></dd>
             </dl>
             <dl id="power_options" class="x-long" <?php if ($schedule->search != searchtype_power) echo ' style="display: none;"'; ?>>
-                <dt><?php echo t('Additional Tables') ?>:&nbsp;</dt>
-                <dd><input type="text" name="additional_tables" value="<?php echo html_entities($schedule->subtitle) ?>" size="30"></dd>
+                <dt><?php echo t('Allowed Tables') ?>:&nbsp;</dt>
+                <dd>
+                    <a href="#" id="tables_toggle" style="text-decoration: underline;" aria-expanded="false" onclick="toggle_list('tables_list', this); return false;"><?php echo t('Show list') ?></a>
+<?php               if ($custom_joins) { ?>
+                    <br><label><input type="checkbox" class="radio" style="width: auto;" name="keep_joins" value="1"<?php if ($keep_joins) echo ' CHECKED' ?>>
+                        <?php echo t('Keep the existing joins of this schedule:') ?> <code><?php echo html_entities(ltrim($custom_joins, ', ')) ?></code></label>
+<?php               } ?>
+                </dd>
 
+                <dd id="tables_list" style="display: none; clear: both; margin-left: 0;">
+                    <div style="max-width: 70em; max-height: 28em; overflow: auto;">
+                    <p><?php
+                        echo t('Use a column as $1 in the search phrase, such as $2.', '<b>table.column</b>', "<code>people.name = 'Tom Hanks'</code>"), ' ',
+                             t('Its table is added for you, but the search phrase has to link it to the program.'), ' ',
+                             t('Put text in single quotes.') ?></p>
+                    <table class="list small" width="100%" border="0" cellpadding="4" cellspacing="2">
+                    <tr class="menu"><th align="left"><?php echo t('Table') ?></th><th align="left"><?php echo t('Columns') ?></th></tr>
+<?php               custom_sql_print_tables() ?>
+                    </table>
+                    </div>
+                </dd>
+
+                <dt><?php echo t('Allowed Functions') ?>:&nbsp;</dt>
+                <dd>
+                    <a href="#" id="functions_toggle" style="text-decoration: underline;" aria-expanded="false" onclick="toggle_list('functions_list', this); return false;"><?php echo t('Show list') ?></a>
+                </dd>
+
+                <dd id="functions_list" style="display: none; clear: both; margin-left: 0;">
+                    <div style="max-width: 70em;">
+                    <table class="list small" width="100%" border="0" cellpadding="4" cellspacing="2">
+                    <tr class="menu"><th align="left"><?php echo t('Type') ?></th><th align="left"><?php echo t('Allowed') ?></th></tr>
+<?php               custom_sql_print_functions() ?>
+                    </table>
+                    </div>
+                </dd>
 
                 <dt><?php echo t('Search Phrase') ?>:&nbsp;</dt>
                 <dd><textarea name="search_sql" rows="10" cols="48"><?php echo html_entities($schedule->description) ?></textarea></dd>
 
                 <dd>
                 <SELECT style="width: 335px;"name="sqlcommands">
-                    <OPTION value="capturecard.cardid = 1"><?php echo t('Modify priority for an input (Input priority)') ?>
-                    <OPTION value="capturecard.hostname = 'mythbox'"><?php echo t('Modify priority for every card on a host') ?>
                     <OPTION value="channel.chanid = '1003'"><?php echo t('Only one specific channel ID (Channel priority)') ?>
                     <OPTION value="channel.channum = '3'"><?php echo t('Only a certain channel number') ?>
                     <OPTION value="channel.callsign = 'ESPN'"><?php echo t('Only channels that carry a specific station') ?>
                     <OPTION value="channel.callsign LIKE 'HBO%'"><?php echo t('Match related callsigns') ?>
-                    <OPTION value="channel.commmethod = %1"><?php echo t('Only channels marked as commercial free') ?>
-                    <OPTION value="channel.callsign = 'ESPN' AND capturecard.cardid = 2"><?php echo t('Modify priority for a station on an input') ?>
+                    <OPTION value="channel.commmethod = -2"><?php echo t('Only channels marked as commercial free') ?>
                     <OPTION value="program.title LIKE 'CSI: %'"><?php echo t('Priority for all matching titles') ?>
                     <OPTION SELECTED value="program.hdtv > 0"><?php echo t('Only shows marked as HDTV') ?>
                     <OPTION value="program.closecaptioned > 0"><?php echo t('Close Captioned priority') ?>
@@ -212,17 +279,13 @@ EOF;
                     <OPTION value="program.generic = 0"><?php echo t('Modify unidentified episodes') ?>
                     <OPTION value="program.first > 0"><?php echo t('First showing of each episode') ?>
                     <OPTION value="program.last > 0"><?php echo t('Last showing of each episode') ?>
-                    <OPTION value="RECTABLE.endoffset > 0"><?php echo t('Priority for any show with End Late time') ?>
                     <OPTION value="program.category = 'Reality'"><?php echo t('Priority for a category') ?>
                     <OPTION value="program.category_type = 'sports'"><?php echo t('Priority for a category type') ?>
                     <OPTION value="program.stars >= 0.75"><?php echo t('Modify priority by star rating (0.0 to 1.0 for movies only)') ?>
                     <OPTION value="program.first > 0 AND program.last > 0"><?php echo t('Priority when shown once') ?>
-                    <OPTION value="RECTABLE.storagegroup = 'Archive' AND capturecard.hostname = 'mythbox'"><?php echo t('Prefer a host for a storage group') ?>
                     <OPTION value="program.hdtv > 0 AND program.starttime > DATE_SUB(program.endtime, INTERVAL 2 HOUR)"><?php echo t('Priority for HD shows under two hours') ?>
                     <OPTION value="program.category_type = 'movie' AND program.airdate >= 2006"><?php echo t('Priority for movies by the year of release') ?>
                     <OPTION value="program.category_type = 'movie' AND HOUR(program.starttime) < 6"><?php echo t('Prefer movies when shown at night') ?>
-                    <OPTION value="RECTABLE.endoffset > 0 AND program.category = 'Sports event' AND capturecard.hostname = 'mythbox'"><?php echo t('Prefer a host for live sports with overtime') ?>
-                    <OPTION value="capturecard.cardid = 1 AND channel.channum IN (3, 5, 39, 66)"><?php echo t('Avoid poor signal quality') ?>
                 </SELECT>
 
                 <script language="Javascript">
@@ -243,6 +306,7 @@ EOF;
                 </script>
                 <input type="button" style="width: 50px;"size="5" value="<?php echo t('Add') ?>" OnClick="checkName(search_sql);">
                 </dd>
+                <dd><input type="button" id="test_query" style="width: auto;" value="<?php echo t('Test Query') ?>" onclick="run_test_query()"></dd>
             </dl>
 
         </div>
@@ -268,6 +332,8 @@ EOF;
         </form>
 
     </div>
+
+    <div id="test_results" style="display: none; clear: both; margin: 10px; overflow-x: auto;"></div>
 
 <?php
 

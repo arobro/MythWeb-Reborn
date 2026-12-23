@@ -1,6 +1,8 @@
 ""
 "#"
 "# Tracks"
+"$1 - usually linked with $2"
+    $1 - zwykle łączona przez $2
 "$1 B"
 "$1 day"
     $1 dzień
@@ -46,6 +48,7 @@
 "(height is calculated automatically from the recording aspect ratio)"
 "1 - Lowest"
 "4 - Highest"
+"A subquery after FROM needs a name, such as (SELECT ...) AS x"
 "Aborted"
 "Aborting"
 "Action"
@@ -59,8 +62,6 @@
 "add string"
 "Add this Playlist as a Subplaylist"
 "Add to Queue"
-"Additional Tables"
-"Additional tables:"
 "Admin Key"
 "Advanced"
     Zaawansowany
@@ -91,6 +92,12 @@
 "All Songs"
 "All songs"
 "ALLOCINETYPE"
+"Allowed"
+    Dozwolone
+"Allowed Functions"
+    Dozwolone funkcje
+"Allowed Tables"
+    Dozwolone tabele
 "Allows you to match any string of any length (including zero length)"
 "Allows you to match on a single character"
 "Allows you to search through other database tables when using a power search"
@@ -128,7 +135,6 @@
 "Auto-transcode"
     Przekodowywanie
 "AVC/H.264"
-"Avoid poor signal quality"
 "Back"
 "Back Tab"
 "Back to the program listing"
@@ -140,7 +146,9 @@
     Logi serwera
 "Backend Status"
     Status serwera
+"Backslashes, semicolons and line breaks are not allowed inside quotes."
 "Backspace"
+"Backticks are not allowed. Write the name without them."
 "Begin a New Search"
 "brightness"
     jasność
@@ -205,13 +213,18 @@
 "Close Captioned priority"
 "Closed Captioning"
 "color"
+"Columns"
+    Kolumny
 "Commands"
     Komendy
 "Commands:"
+"Comments are not allowed in a query."
 "Commercial free"
 "Commercials Flagged"
 "commfree"
     bez reklam
+"Comparisons"
+    Porównania
 "Conflict"
 "Conflicts"
     konflikty
@@ -242,14 +255,19 @@
 "Custom Schedule"
 "Custom Search"
 "Customize Screens"
+"Damaged"
 "Data"
     Dane
 "Database"
 "Database Health"
 "Date"
     Data
+"Date and time"
+    Data i czas
 "Date Formats"
     Format Daty
+"Dates"
+    Daty
 "Deactivated"
     Zdezaktywowany
 "Deaf Signed"
@@ -316,6 +334,8 @@
     Zakończ później
 "Enter"
 "Enter a new name for your playlist"
+"Enter a search phrase to test."
+    Wpisz frazę wyszukiwania do przetestowania.
 "Enter your search terms"
 "enter your search terms"
 "Episode"
@@ -329,6 +349,8 @@
 "Everything"
 "Exec. Producer"
 "Extended Check"
+"Extra tables used:"
+    Użyte dodatkowe tabele:
 "Fast forward"
 "ffmpeg with MP3 support not detected"
 "File Size"
@@ -392,6 +414,8 @@
 "HDTV"
 "Height"
 "Hide"
+"Hide list"
+    Ukryj listę
 "High definition"
 "Home"
 "Hosted by"
@@ -422,6 +446,7 @@
 "Input Name"
 "Insert"
 "Internet Reference #"
+"Its table is added for you, but the search phrase has to link it to the program."
 "Jump"
     Skocz
 "Jump back"
@@ -432,6 +457,7 @@
 "Jump To"
     Skocz Do
 "JumpPoints Editor"
+"Keep the existing joins of this schedule:"
 "Key Bindings"
 "Key bindings"
 "Keybindings Editor"
@@ -473,6 +499,8 @@
 "Local Server Statistics"
 "LOCKDOWN_NOTICE"
 "LOCKDOWN_NOTICE_2"
+"Logic"
+    Logika
 "Logs"
     Logi
 "Look up Metadata"
@@ -491,10 +519,7 @@
     minut
 "Missing Cover"
 "Modify priority by star rating (0.0 to 1.0 for movies only)"
-"Modify priority for a station on an input"
 "Modify priority for all inputs on a card"
-"Modify priority for an input (Input priority)"
-"Modify priority for every card on a host"
 "Modify unidentified episodes"
 "Monday"
     Poniedziałek
@@ -557,6 +582,8 @@
 "No alternative screenings."
     Brak innych emisji.
 "NO DATA"
+"No episodes"
+    Brak odcinków
 "No Frontends allow remote control."
 "No frontends were listed by the backend API at $1."
 "No Genre"
@@ -582,6 +609,8 @@
 "Number of Songs"
 "Number of songs"
 "Number of timeslots"
+"Numbers"
+    Liczby
 "Off"
 "Offline"
 "OK"
@@ -589,6 +618,8 @@
 "Only channels marked as commercial free"
 "Only channels that carry a specific station"
 "Only display favorite channels"
+"only inside a subquery"
+    tylko w podzapytaniu
 "Only match commercial-free channels"
 "Only match HD programs"
 "Only match non-recorded shows"
@@ -654,8 +685,6 @@
 "Power"
 "Power Search"
 "Power Search:"
-"Prefer a host for a storage group"
-"Prefer a host for live sports with overtime"
 "Prefer Channum"
 "Prefer movies when shown at night"
 "prefer_channum"
@@ -666,10 +695,11 @@
 "Previous recordings"
     Poprzednie nagrania
 "Prime time"
+"Priority channel"
+    Kanał priorytetowy
 "Priority for a category"
 "Priority for a category type"
 "Priority for all matching titles"
-"Priority for any show with End Late time"
 "Priority for HD shows under two hours"
 "Priority for movies by the year of release"
 "Priority when shown once"
@@ -685,6 +715,8 @@
 "Program Listing"
 "Program Type"
 "Protocol"
+"Put text in single quotes."
+    Umieść tekst w pojedynczych cudzysłowach.
 "Queue a job"
 "Queued"
 "Queued jobs"
@@ -698,6 +730,7 @@
 "Recently Added Albums"
 "Recently completed jobs"
 "Recently Played"
+"Recently Played Albums"
 "Recently Played Songs"
 "recgroup"
 "Recommend Videos"
@@ -824,6 +857,8 @@
 "Root Directory"
 "Rows to show between timeslot info"
 "Running"
+"Running query..."
+    Wykonywanie zapytania...
 "Saturday"
     Sobota
 "Save"
@@ -890,6 +925,8 @@
     Pokaż
 "Show group"
     Pokaż grupę
+"Show list"
+    Pokaż listę
 "Show pixmaps"
 "Show recordings"
     Pokaż nagrania
@@ -899,6 +936,8 @@
     Pokazuj okładki filmów
 "Showing all programs from the $1 group."
 "Showing all programs."
+"Showing the first $1 upcoming matches; there are more."
+    Pokazano pierwsze nadchodzące wyniki ($1); jest ich więcej.
 "Showings between"
 "Shows"
 "Shuffle"
@@ -945,19 +984,41 @@
     Niedziela
 "Surround Sound"
 "Tab"
+"Table"
+    Tabela
 "Television"
+"Test Query"
+    Testuj zapytanie
+"Text"
+    Tekst
 "The play queue is empty"
+"The query took longer than $1 seconds. Check that every table is linked to the program in your search phrase."
 "The requested recording schedule has been deleted."
+"The test could not be run:"
+    Nie można wykonać testu:
 "themoviedb"
 "There are no items in this Playlist!"
+"There is an error in your query:"
+    W zapytaniu jest błąd:
 "There was a problem saving your playlist"
 "TheTVDB"
 "This channel"
+"This column does not exist: $1"
+"This command is not allowed: $1"
 "This day and time"
 "This episode"
+"This function is not allowed: $1"
+    Ta funkcja jest niedozwolona: $1
+"This is not an allowed command or column: $1"
 "This playlist is already loaded!"
 "This playlist is empty"
 "This series"
+"This short name is not allowed: $1"
+"This symbol is not allowed: $1"
+"This table can only be used inside a subquery: $1"
+"This table is not allowed: $1"
+    Ta tabela jest niedozwolona: $1
+"This table name is used twice: $1"
 "This time"
 "This will overwrite your current, unsaved playlist. Are you sure you want to continue?"
 "Thursday"
@@ -981,6 +1042,8 @@
 "Too Many"
 "Top $1"
     Szczyt $1
+"Top Played Albums"
+"Top Played Artist"
 "Top Played Songs"
 "Top Rated Songs"
 "Total Length"
@@ -989,7 +1052,10 @@
 "Total Time"
     Całkowity Czas
 "Total Time:  %s"
+"Totals"
+    Sumy
 "Track #%s from the album '%s'"
+"Trakt.tv Home Page"
 "Transcode"
 "Transcoded"
 "transcoder"
@@ -1004,6 +1070,8 @@
     typ
 "Type"
     Typ
+"Types"
+    Typy
 "Uncategorized"
 "Undelete"
 "Undelete: $1"
@@ -1017,15 +1085,20 @@
     Nieznany Program.
 "Unknown Recording Schedule."
     Nieznane Zadanie Nagrania.
+"Unknown search type specified."
 "Up"
+"Upcoming matches: $1"
+    Nadchodzące wyniki: $1
 "Upcoming Recordings"
     Zaplanowane Nagrania
 "Update"
     Uaktualnij
 "Update Recording Settings"
     Uaktualnij Ustawienia Nagrywania
+"Use a column as $1 in the search phrase, such as $2."
 "Use callsign"
     Użyj CALLSIGN?
+"Use single quotes around text, not double quotes."
 "useonairguide"
 "User Rating"
 "Value"
@@ -1108,3 +1181,13 @@
     Wczoraj
 "You are missing a php extension for mysql interaction. Please install php-mysqli or similar"
 "You must be running at least php 5.3 to use this program."
+"Your query can not be understood at: $1"
+"Your query contains text that is not valid UTF-8."
+"Your query could not be checked."
+"Your query has a quote that is never closed."
+"Your query has too many brackets inside each other."
+"Your query is empty."
+"Your query is not finished."
+"Your query is too long."
+"Your query uses * without a table."
+"Your query uses too many tables."

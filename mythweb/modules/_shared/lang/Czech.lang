@@ -2,6 +2,8 @@
 "#"
 "# Tracks"
     # Stopy
+"$1 - usually linked with $2"
+    $1 - obvykle propojeno pomocí $2
 "$1 B"
     $1 B
 "$1 day"
@@ -66,6 +68,7 @@
     1 - nejnižší
 "4 - Highest"
     4 - nejvyšší
+"A subquery after FROM needs a name, such as (SELECT ...) AS x"
 "Aborted"
     Zrušeno
 "Aborting"
@@ -87,10 +90,6 @@
 "Add this Playlist as a Subplaylist"
     Přidat playlist jako subplaylist
 "Add to Queue"
-"Additional Tables"
-    Další tabulky
-"Additional tables:"
-    Další tabulky:
 "Admin Key"
     Administrátorský klíč
 "Advanced"
@@ -136,6 +135,12 @@
     Všechny skladby
 "All songs"
 "ALLOCINETYPE"
+"Allowed"
+    Povoleno
+"Allowed Functions"
+    Povolené funkce
+"Allowed Tables"
+    Povolené tabulky
 "Allows you to match any string of any length (including zero length)"
     Povolí vyhledávání řetězců libovolné délky (včetně nulové délky)
 "Allows you to match on a single character"
@@ -190,8 +195,6 @@
     Automaticky překódovávat
 "AVC/H.264"
     AVC/H.264
-"Avoid poor signal quality"
-    Vyhnout se špatné kvalitě signálu
 "Back"
     Zpět
 "Back Tab"
@@ -205,8 +208,10 @@
     Logy backendu
 "Backend Status"
     Stav backendu
+"Backslashes, semicolons and line breaks are not allowed inside quotes."
 "Backspace"
     Krok zpět
+"Backticks are not allowed. Write the name without them."
 "Begin a New Search"
     Začít nové hledání
 "brightness"
@@ -296,16 +301,21 @@
 "Closed Captioning"
 "color"
     barvy
+"Columns"
+    Sloupce
 "Commands"
     Příkazy
 "Commands:"
     Příkazy:
+"Comments are not allowed in a query."
 "Commercial free"
     Bez reklam
 "Commercials Flagged"
     Reklamy označeny
 "commfree"
     bez reklam
+"Comparisons"
+    Porovnání
 "Conflict"
     Konflikt
 "Conflicts"
@@ -348,6 +358,7 @@
     Vlastní vyhledávání
 "Customize Screens"
     Vlastní obrazovky
+"Damaged"
 "Data"
     Data
 "Database"
@@ -356,8 +367,12 @@
     Stav databáze
 "Date"
     Datum
+"Date and time"
+    Datum a čas
 "Date Formats"
     Formáty data
+"Dates"
+    Data
 "Deactivated"
     Deaktivováno
 "Deaf Signed"
@@ -453,6 +468,8 @@
     Zadat
 "Enter a new name for your playlist"
     Zadat nový název pro playlist
+"Enter a search phrase to test."
+    Zadejte hledaný výraz k otestování.
 "Enter your search terms"
     Zadat podmínky vyhledávání
 "enter your search terms"
@@ -478,6 +495,8 @@
     Výkonný producent
 "Extended Check"
     Rozšířená kontrola
+"Extra tables used:"
+    Použité další tabulky:
 "Fast forward"
 "ffmpeg with MP3 support not detected"
     ffmpeg s podporou MP3 nenalezen
@@ -570,6 +589,8 @@
     Výška
 "Hide"
     Skrýt
+"Hide list"
+    Skrýt seznam
 "High definition"
     HD
 "Home"
@@ -619,6 +640,7 @@
 "Insert"
     Vložit
 "Internet Reference #"
+"Its table is added for you, but the search phrase has to link it to the program."
 "Jump"
     Skočit
 "Jump back"
@@ -629,6 +651,7 @@
 "Jump To"
     Skočit na
 "JumpPoints Editor"
+"Keep the existing joins of this schedule:"
 "Key Bindings"
 "Key bindings"
 "Keybindings Editor"
@@ -684,6 +707,8 @@
     Statistiky lokálního serveru
 "LOCKDOWN_NOTICE"
 "LOCKDOWN_NOTICE_2"
+"Logic"
+    Logika
 "Logs"
     Logy
 "Look up Metadata"
@@ -705,11 +730,8 @@
 "Missing Cover"
     Chybějící obal
 "Modify priority by star rating (0.0 to 1.0 for movies only)"
-"Modify priority for a station on an input"
 "Modify priority for all inputs on a card"
     Změnit priority pro všechny vstupy na kartě
-"Modify priority for an input (Input priority)"
-"Modify priority for every card on a host"
 "Modify unidentified episodes"
     Změnit neidentifikované epizody
 "Monday"
@@ -793,6 +815,8 @@
     Žádná další vysílání.
 "NO DATA"
     ŽÁDNÁ DATA
+"No episodes"
+    Žádné epizody
 "No Frontends allow remote control."
     Žádné frontendy nepovolují dálkové ovládaní
 "No frontends were listed by the backend API at $1."
@@ -830,6 +854,8 @@
     Počet písniček
 "Number of songs"
 "Number of timeslots"
+"Numbers"
+    Čísla
 "Off"
 "Offline"
 "OK"
@@ -839,6 +865,8 @@
 "Only channels that carry a specific station"
 "Only display favorite channels"
     Zobrazit jenom favoritní stanice
+"only inside a subquery"
+    pouze v poddotazu
 "Only match commercial-free channels"
     Jen shodné stanice bez reklam
 "Only match HD programs"
@@ -952,8 +980,6 @@
     Pokročilé vyhledávání
 "Power Search:"
     Pokročilé vyhledávání:
-"Prefer a host for a storage group"
-"Prefer a host for live sports with overtime"
 "Prefer Channum"
 "Prefer movies when shown at night"
 "prefer_channum"
@@ -966,13 +992,14 @@
 "Previous recordings"
     Předchozí nahrávky
 "Prime time"
+"Priority channel"
+    Prioritní kanál
 "Priority for a category"
     Priorita pro kategorii
 "Priority for a category type"
     Priorita pro typ kategorie
 "Priority for all matching titles"
     Priorita pro všechny shodné názvy
-"Priority for any show with End Late time"
 "Priority for HD shows under two hours"
     Priorita pro HD pořady pod dvě hodiny
 "Priority for movies by the year of release"
@@ -996,6 +1023,8 @@
     Typ programu
 "Protocol"
     Protokol
+"Put text in single quotes."
+    Text pište v jednoduchých uvozovkách.
 "Queue a job"
     Přidat úlohu
 "Queued"
@@ -1019,6 +1048,7 @@
 "Recently completed jobs"
     Nedávno dokončené úlohy
 "Recently Played"
+"Recently Played Albums"
 "Recently Played Songs"
     Nedávno přehrávané písničky
 "recgroup"
@@ -1153,6 +1183,8 @@
 "Root Directory"
 "Rows to show between timeslot info"
 "Running"
+"Running query..."
+    Dotaz se provádí...
 "Saturday"
     Sobota
 "Save"
@@ -1242,6 +1274,8 @@
     Zobrazit
 "Show group"
     Zobrazit skupinu
+"Show list"
+    Zobrazit seznam
 "Show pixmaps"
 "Show recordings"
     Zobrazit nahrávky
@@ -1252,6 +1286,8 @@
     Zobrazuje všechny programy ze skupiny $1.
 "Showing all programs."
     Zobrazuje všechny programy.
+"Showing the first $1 upcoming matches; there are more."
+    Zobrazeny první nadcházející výsledky ($1); existují další.
 "Showings between"
     Vysílání mezi
 "Shows"
@@ -1322,24 +1358,45 @@
 "Surround Sound"
     Prostorový zvuk
 "Tab"
+"Table"
+    Tabulka
 "Television"
     Televize
+"Test Query"
+    Otestovat dotaz
+"Text"
 "The play queue is empty"
+"The query took longer than $1 seconds. Check that every table is linked to the program in your search phrase."
 "The requested recording schedule has been deleted."
     Požadovaný rozvrh nahrávání byl vymazán
+"The test could not be run:"
+    Test nelze spustit:
 "themoviedb"
 "There are no items in this Playlist!"
     V playlistu nejsou žádné položky!
+"There is an error in your query:"
+    V dotazu je chyba:
 "There was a problem saving your playlist"
     Vyskytl se problém s ukládáním playlistu
 "TheTVDB"
 "This channel"
+"This column does not exist: $1"
+"This command is not allowed: $1"
 "This day and time"
 "This episode"
+"This function is not allowed: $1"
+    Tato funkce není povolena: $1
+"This is not an allowed command or column: $1"
 "This playlist is already loaded!"
     Tento playlist je právě načten
 "This playlist is empty"
 "This series"
+"This short name is not allowed: $1"
+"This symbol is not allowed: $1"
+"This table can only be used inside a subquery: $1"
+"This table is not allowed: $1"
+    Tato tabulka není povolena: $1
+"This table name is used twice: $1"
 "This time"
 "This will overwrite your current, unsaved playlist. Are you sure you want to continue?"
     Tohle přepíše váš aktuální, neuložený playlist. Opravdu chcete pokračovat?
@@ -1370,6 +1427,8 @@
 "Too Many"
     Příliš mnoho
 "Top $1"
+"Top Played Albums"
+"Top Played Artist"
 "Top Played Songs"
     Nejhranější skladby
 "Top Rated Songs"
@@ -1384,8 +1443,11 @@
     Celkový čas
 "Total Time:  %s"
     Celkový čas: %s
+"Totals"
+    Součty
 "Track #%s from the album '%s'"
     Skladba #%s z albumu '%s'
+"Trakt.tv Home Page"
 "Transcode"
 "Transcoded"
 "transcoder"
@@ -1402,6 +1464,8 @@
     typ
 "Type"
     Typ
+"Types"
+    Typy
 "Uncategorized"
     Nezařazené
 "Undelete"
@@ -1420,14 +1484,19 @@
     Neznámý program.
 "Unknown Recording Schedule."
     Neznámý rozvrh nahrávání.
+"Unknown search type specified."
 "Up"
     Nahoru
+"Upcoming matches: $1"
+    Nadcházející výsledky: $1
 "Upcoming Recordings"
     Nadcházející nahrávky
 "Update"
 "Update Recording Settings"
     Obnovit nastavení nahrávání
+"Use a column as $1 in the search phrase, such as $2."
 "Use callsign"
+"Use single quotes around text, not double quotes."
 "useonairguide"
 "User Rating"
     Hodnocení uživatele
@@ -1526,3 +1595,13 @@
     Chybí vám php přípona pro mysql interakci. Prosím nainstalujte php-mysqli.
 "You must be running at least php 5.3 to use this program."
     Musíte používat php 5.3 nebo vyšší, aby ste mohli použít tenhle pořad.
+"Your query can not be understood at: $1"
+"Your query contains text that is not valid UTF-8."
+"Your query could not be checked."
+"Your query has a quote that is never closed."
+"Your query has too many brackets inside each other."
+"Your query is empty."
+"Your query is not finished."
+"Your query is too long."
+"Your query uses * without a table."
+"Your query uses too many tables."

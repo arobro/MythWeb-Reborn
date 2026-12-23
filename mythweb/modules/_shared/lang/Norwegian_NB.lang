@@ -2,6 +2,8 @@
 "#"
 "# Tracks"
     # Lydspor
+"$1 - usually linked with $2"
+    $1 - kobles vanligvis med $2
 "$1 B"
     $1 B
 "$1 day"
@@ -66,6 +68,7 @@
     1 - Lavest
 "4 - Highest"
     4 - Høyest
+"A subquery after FROM needs a name, such as (SELECT ...) AS x"
 "Aborted"
     Avbrutt
 "Aborting"
@@ -87,10 +90,6 @@
 "Add this Playlist as a Subplaylist"
     Legg til denne spillelisten som en underspilleliste
 "Add to Queue"
-"Additional Tables"
-    Ekstra tabeller
-"Additional tables:"
-    Ekstra tabeller:
 "Admin Key"
     Administratorkode
 "Advanced"
@@ -136,6 +135,12 @@
     Alle sanger
 "All songs"
 "ALLOCINETYPE"
+"Allowed"
+    Tillatt
+"Allowed Functions"
+    Tillatte funksjoner
+"Allowed Tables"
+    Tillatte tabeller
 "Allows you to match any string of any length (including zero length)"
     Gir deg mulighet til å matche enhver streng med enhver lengde (inkludert null-lengde)
 "Allows you to match on a single character"
@@ -191,8 +196,6 @@
     Auto-Transkoding
 "AVC/H.264"
     AVC/H.264
-"Avoid poor signal quality"
-    Unngå dårlig signalkvalitet
 "Back"
     Tilbake
 "Back Tab"
@@ -207,8 +210,10 @@
     Backend-logger
 "Backend Status"
     Systemstatus
+"Backslashes, semicolons and line breaks are not allowed inside quotes."
 "Backspace"
     Backspace
+"Backticks are not allowed. Write the name without them."
 "Begin a New Search"
     Start et nytt søk
 "brightness"
@@ -302,16 +307,21 @@
     Undertekster
 "color"
     farge
+"Columns"
+    Kolonner
 "Commands"
     Kommandoer
 "Commands:"
     Kommandoer:
+"Comments are not allowed in a query."
 "Commercial free"
     Reklamefri
 "Commercials Flagged"
     Reklamer er markert
 "commfree"
     Reklamefri
+"Comparisons"
+    Sammenligninger
 "Conflict"
     Konflikt
 "Conflicts"
@@ -354,6 +364,7 @@
     Tilpasset søk
 "Customize Screens"
     Tilpass sidevisningen
+"Damaged"
 "Data"
     Data
 "Database"
@@ -362,8 +373,12 @@
     Databasetilstand
 "Date"
     Dato
+"Date and time"
+    Dato og tid
 "Date Formats"
     Datoformater
+"Dates"
+    Datoer
 "Deactivated"
     Deaktivert
 "Deaf Signed"
@@ -464,6 +479,8 @@
     Enter
 "Enter a new name for your playlist"
     Gi et nytt navn til din spilleliste
+"Enter a search phrase to test."
+    Skriv inn en søketekst som skal testes.
 "Enter your search terms"
     Skriv inn søkevilkår
 "enter your search terms"
@@ -490,6 +507,8 @@
     Produsent
 "Extended Check"
     Utvidet kontroll
+"Extra tables used:"
+    Ekstra tabeller i bruk:
 "Fast forward"
 "ffmpeg with MP3 support not detected"
     ffmpeg med MP3 støtte ikke funnet
@@ -590,6 +609,8 @@
     Høyde
 "Hide"
     Skjul
+"Hide list"
+    Skjul liste
 "High definition"
     High definition
 "Home"
@@ -649,6 +670,7 @@
     Legg til
 "Internet Reference #"
     Internett referansenummer
+"Its table is added for you, but the search phrase has to link it to the program."
 "Jump"
     Gå
 "Jump back"
@@ -661,6 +683,7 @@
     Gå til
 "JumpPoints Editor"
     Menysnarveier
+"Keep the existing joins of this schedule:"
 "Key Bindings"
     Tastatursnarveier
 "Key bindings"
@@ -724,6 +747,8 @@
     Statistikk for lokal tjener
 "LOCKDOWN_NOTICE"
 "LOCKDOWN_NOTICE_2"
+"Logic"
+    Logikk
 "Logs"
     Logger
 "Look up Metadata"
@@ -752,14 +777,8 @@
     Mangler cover
 "Modify priority by star rating (0.0 to 1.0 for movies only)"
     Endre prioriteten etter stjernevurderingen (0,0 til 1,0 kun for film)
-"Modify priority for a station on an input"
-    Endre prioriteten for en stasjon på en inngang
 "Modify priority for all inputs on a card"
     Endre prioritet for alle innganger på et kort
-"Modify priority for an input (Input priority)"
-    Endre prioritet for en inngang (inngangsprioritet)
-"Modify priority for every card on a host"
-    Endre prioritet for alle kort på en vert
 "Modify unidentified episodes"
     Modifiser uidentifiserte episoder
 "Monday"
@@ -853,6 +872,8 @@
     Ingen andre visninger.
 "NO DATA"
     INGEN DATA
+"No episodes"
+    Ingen episoder
 "No Frontends allow remote control."
     Ingen Frontender tillater fjernbetjening.
 "No frontends were listed by the backend API at $1."
@@ -894,6 +915,8 @@
 "Number of songs"
 "Number of timeslots"
     Antall tidsluker
+"Numbers"
+    Tall
 "Off"
     Av
 "Offline"
@@ -907,6 +930,8 @@
     Kun kanaler som har en spesiell stasjon
 "Only display favorite channels"
     Bare vis favorittkanaler
+"only inside a subquery"
+    bare i en underspørring
 "Only match commercial-free channels"
     Finn kun reklamefrie kanaler
 "Only match HD programs"
@@ -1027,10 +1052,6 @@
     Kraftig søk
 "Power Search:"
     Kraftig søk:
-"Prefer a host for a storage group"
-    Foretrekk en vert for en opptaksgruppe
-"Prefer a host for live sports with overtime"
-    Foretrekk en vert for direkte sport med overtid
 "Prefer Channum"
     Foretrekk kanalnummer
 "Prefer movies when shown at night"
@@ -1048,14 +1069,14 @@
     Tidligere opptak
 "Prime time"
     Beste sendetid
+"Priority channel"
+    Prioritert kanal
 "Priority for a category"
     Prioritet for en kategori
 "Priority for a category type"
     Prioritet for en kategori type
 "Priority for all matching titles"
     Prioritet for alle matchende titler
-"Priority for any show with End Late time"
-    Prioritet for alle sendinger med sent avslutningstidspunkt
 "Priority for HD shows under two hours"
     Prioritet for HD sendinger på under to timer
 "Priority for movies by the year of release"
@@ -1080,6 +1101,8 @@
     Programtype
 "Protocol"
     Protokoll
+"Put text in single quotes."
+    Sett tekst i enkle anførselstegn.
 "Queue a job"
     Sett jobb i kø
 "Queued"
@@ -1104,6 +1127,7 @@
 "Recently completed jobs"
     Siste ferdigstilte jobber
 "Recently Played"
+"Recently Played Albums"
 "Recently Played Songs"
     Siste sanger som er spilt
 "recgroup"
@@ -1249,6 +1273,8 @@
     Rader som brukes til å vise tidsinformasjon
 "Running"
     Kjører
+"Running query..."
+    Kjører spørring...
 "Saturday"
     Lørdag
 "Save"
@@ -1350,6 +1376,8 @@
     Sending
 "Show group"
     Vis gruppe
+"Show list"
+    Vis liste
 "Show pixmaps"
     Vis bilder
 "Show recordings"
@@ -1364,6 +1392,8 @@
     Viser alle programmer fra gruppen $1.
 "Showing all programs."
     Viser alle programmer.
+"Showing the first $1 upcoming matches; there are more."
+    Viser de første $1 kommende treffene; det finnes flere.
 "Showings between"
     Visninger mellom
 "Shows"
@@ -1442,28 +1472,50 @@
     Kringlyd
 "Tab"
     Tab
+"Table"
+    Tabell
 "Television"
     Fjernsyn
+"Test Query"
+    Test spørring
+"Text"
+    Tekst
 "The play queue is empty"
+"The query took longer than $1 seconds. Check that every table is linked to the program in your search phrase."
 "The requested recording schedule has been deleted."
     Det planlagte opptaket er slettet.
+"The test could not be run:"
+    Testen kunne ikke kjøres:
 "themoviedb"
     themoviedb
 "There are no items in this Playlist!"
     Det er ingen elementer i denne spillelisten!
+"There is an error in your query:"
+    Det er en feil i spørringen:
 "There was a problem saving your playlist"
     Det oppstod et problem under lagring av spillelisten din
 "TheTVDB"
     TheTVDB
 "This channel"
+"This column does not exist: $1"
+"This command is not allowed: $1"
 "This day and time"
 "This episode"
     Denne episoden
+"This function is not allowed: $1"
+    Denne funksjonen er ikke tillatt: $1
+"This is not an allowed command or column: $1"
 "This playlist is already loaded!"
     Denne spillelisten er allerede åpnet!
 "This playlist is empty"
 "This series"
     Denne serien
+"This short name is not allowed: $1"
+"This symbol is not allowed: $1"
+"This table can only be used inside a subquery: $1"
+"This table is not allowed: $1"
+    Denne tabellen er ikke tillatt: $1
+"This table name is used twice: $1"
 "This time"
 "This will overwrite your current, unsaved playlist. Are you sure you want to continue?"
     Dette vil overskrive din gjeldende spilleliste. Er du sikker på du vil fortsette?
@@ -1497,6 +1549,8 @@
     For mange
 "Top $1"
     Topp $1
+"Top Played Albums"
+"Top Played Artist"
 "Top Played Songs"
     Mest spilte sanger
 "Top Rated Songs"
@@ -1511,8 +1565,11 @@
     Total tid
 "Total Time:  %s"
     Total tid: %s
+"Totals"
+    Summer
 "Track #%s from the album '%s'"
     Lydspor #%s fra albumet '%s'
+"Trakt.tv Home Page"
 "Transcode"
     Transkod
 "Transcoded"
@@ -1534,6 +1591,8 @@
     type
 "Type"
     Type
+"Types"
+    Typer
 "Uncategorized"
     Ikke kategorisert
 "Undelete"
@@ -1552,16 +1611,21 @@
     Ukjent program
 "Unknown Recording Schedule."
     Ukjent opptaksplan
+"Unknown search type specified."
 "Up"
     Opp
+"Upcoming matches: $1"
+    Kommende treff: $1
 "Upcoming Recordings"
     Fremtidige opptak
 "Update"
     Oppdater
 "Update Recording Settings"
     Oppdater opptaksinnstillinger
+"Use a column as $1 in the search phrase, such as $2."
 "Use callsign"
     Bruk kallenavn
+"Use single quotes around text, not double quotes."
 "useonairguide"
     bruk onairguide
 "User Rating"
@@ -1678,3 +1742,13 @@
     Du mangler en PHP-utvidelse for MySQL. Vennligst installer php-mysqli eller lignende
 "You must be running at least php 5.3 to use this program."
     Du må bruke minst PHP 5.3 for å benytte dette programmet.
+"Your query can not be understood at: $1"
+"Your query contains text that is not valid UTF-8."
+"Your query could not be checked."
+"Your query has a quote that is never closed."
+"Your query has too many brackets inside each other."
+"Your query is empty."
+"Your query is not finished."
+"Your query is too long."
+"Your query uses * without a table."
+"Your query uses too many tables."
