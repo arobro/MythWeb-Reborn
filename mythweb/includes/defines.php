@@ -145,21 +145,4 @@
 
     unset($root_auth_url, $root_url);
 
-    $stream_url = 'http';
-    if (@$_SERVER['HTTPS'] == 'on' && !@$_SESSION['stream']['force_http'])
-        $stream_url .='s';
-    $stream_url .= '://';
-    if (@$_SESSION['stream']['include_user_and_password'] && isset($_SERVER['PHP_AUTH_USER']) && isset($_SERVER['PHP_AUTH_PW']))
-        $stream_url .= $_SERVER['PHP_AUTH_USER'].':'.$_SERVER['PHP_AUTH_PW'].'@';
-    elseif (@$_SESSION['stream']['include_user_and_password'] && isset($_SERVER['PHP_AUTH_USER']))
-        $stream_url .= $_SERVER['PHP_AUTH_USER'].'@';
-    $stream_url .= $_SERVER['HTTP_HOST'];
-    if (@$_SESSION['stream']['force_http'] && @$_SESSION['stream']['force_http_port'] > 0)
-        $stream_url .= ":{$_SESSION['stream']['force_http_port']}";
-    elseif ($_SERVER['HTTP_PORT'] > 0)
-        $stream_url .= ":{$_SERVER['HTTP_PORT']}";
-    $stream_url .= '/'.root;
-
-    define('stream_url', $stream_url);
-
     $_SERVER['REQUEST_URI'] = substr($_SERVER['REQUEST_URI'], strlen(root)-1);

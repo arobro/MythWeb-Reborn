@@ -19,7 +19,7 @@
 <table border="0" cellspacing="0" cellpadding="0">
 <tr class="x-sep">
     <th><label for="force_http"><?php echo t('Force HTTP for streams') ?>:</label></th>
-    <td><input type="checkbox" id="force_http" name="force_http" value="1"<?php if (!empty($_SESSION['stream']['force_http'])) echo ' CHECKED' ?>></td>
+    <td><input type="checkbox" id="force_http" name="force_http" value="1"<?php if (setting('WebStreamHttp')) echo ' CHECKED' ?>></td>
 </tr><tr class="x-sep">
     <td align="center"><input type="reset" class="submit" value="<?php echo t('Reset') ?>"></td>
     <td align="center"><input type="submit" class="submit" name="save" value="<?php echo t('Save') ?>"></td>
