@@ -1,0 +1,54 @@
+/*
+ * TV mode - easier to read from the sofa
+*/
+
+/* Menu bar */
+#command_choices {
+    padding:        8px 6px;
+    font-size:      14px;
+    font-weight:    bold;
+}
+
+/* Program guide */
+.programme-card .prog-title,
+.programme-card .prog-subtitle,
+.programme-card.no-data-card .title-text {
+    font-size:      15px;
+    font-weight:    bold;
+}
+
+/* Not on narrow screens, where the channel column is too narrow */
+@media screen and (min-width: 901px) {
+    .x-channel,
+    .x-channel .chan-num {
+        font-size:      14px;
+        font-weight:    bold;
+    }
+
+    .mythweb-timeline-row .time-cell {
+        font-size:      15px;
+        font-weight:    bold;
+    }
+}
+
+/* Pop-up details */
+#light_tooltip {
+    width:              640px;
+    max-width:          calc(100vw - 20px);
+}
+
+#light_tooltip dl.details_list {
+    min-width:          0;
+    max-width:          none;
+    padding:            10px;
+    font-size:          16px;
+    line-height:        1.35;
+}
+
+#light_tooltip dl.details_list dt {
+    width:              140px;
+}
+
+#light_tooltip dl.details_list dd {
+    margin-left:        152px;
+}

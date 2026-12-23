@@ -16,8 +16,10 @@
             $_SESSION['tmpl'] = $_POST['tmpl'];
 
     // Save the skin
-        if (isset($_POST['skin']))
-            $_SESSION['skin'] = $_POST['skin'];
+        if (isset($_POST['skin'])) {
+            $_SESSION['skin']    = $_POST['skin'];
+            $_SESSION['tv_mode'] = !empty($_POST['tv_mode']);
+        }
 
     // Change language?  Make sure we load the new translation file, too.
         if (!empty($_POST['language']) && $_POST['language'] != ($_SESSION['language'] ?? null)){
@@ -71,6 +73,8 @@
                 continue;
         // Print the option
             echo '<option value="'.html_entities($skin).'"';
+            if (is_file("skins/$skin/tv_mode.css"))
+                echo ' data-tv-mode';
             if ($selected == $skin)
                 echo ' SELECTED';
             echo '>'.html_entities(str_replace('_', ' ', $skin)).'</option>';

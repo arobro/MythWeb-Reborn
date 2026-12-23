@@ -74,6 +74,9 @@ EOF;
         foreach ($headers as $header)
             if (strpos($header, 'text/css') !== false)
                 echo $header."\n";
+// Not on phones, held either way up
+    if (!empty($_SESSION['tv_mode']) && is_file('skins/'.skin.'/tv_mode.css'))
+        echo '    <link rel="stylesheet" type="text/css" media="(min-width: 601px) and (min-height: 481px)" href="'.skin_url.'tv_mode.css">'."\n";
 ?>
 
     <script type="text/javascript" src="js/utils.js"></script>

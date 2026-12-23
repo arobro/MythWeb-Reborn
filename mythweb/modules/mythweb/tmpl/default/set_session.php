@@ -15,6 +15,10 @@
             <th scope="row"><?= htmlspecialchars(t('MythWeb Skin'), ENT_QUOTES, 'UTF-8') ?>:</th>
             <td><?php skin_select('skin', skin); ?></td>
         </tr>
+        <tr class="x-sep" id="tv_mode_row"<?= is_file('skins/'.skin.'/tv_mode.css') ? '' : ' hidden' ?>>
+            <th scope="row"><label for="tv_mode"><?= htmlspecialchars(t('TV Mode'), ENT_QUOTES, 'UTF-8') ?>:</label></th>
+            <td><input type="checkbox" class="radio" id="tv_mode" name="tv_mode" value="1"<?= empty($_SESSION['tv_mode']) ? '' : ' CHECKED' ?>></td>
+        </tr>
         <tr class="x-sep">
             <th scope="row"><?= htmlspecialchars(t('Language'), ENT_QUOTES, 'UTF-8') ?>:</th>
             <td><?php language_select(); ?></td>
@@ -49,6 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             currentSkin = newSkin;
+            document.getElementById('tv_mode_row').hidden = !('tvMode' in skinSelect.selectedOptions[0].dataset);
         });
     }
 });
