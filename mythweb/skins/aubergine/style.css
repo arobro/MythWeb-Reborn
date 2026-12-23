@@ -1,0 +1,344 @@
+/*
+ * Global page handlers.
+/*/
+
+    html,body {
+        border:           0;
+        margin:           0;
+        padding:          0;
+        font-size:        9pt;
+        font-family:      var(--font);
+        background-color: var(--bg-color);
+        color:            var(--text-primary);
+    }
+
+    /* For some reason, settings for the main body element doesn't always work for
+     * text inside of tables
+    /*/
+    .body {
+        font-size: 12px;
+        font-family: var(--font);
+    }
+
+/*
+ * We should try to keep links and labels looking consistent across the app.
+/*/
+
+    a, a:link, .link { color: var(--link-color); text-decoration: none; cursor: pointer;}
+    a:active  { color: var(--main-hover); text-decoration: none; }
+    a:visited { color: var(--link-color); text-decoration: none; }
+    a:hover   { color: var(--link-hover); text-decoration: underline; }
+
+    label       { color: var(--link-color); text-decoration: none; }
+    label:hover { color: var(--link-hover); text-decoration: underline; }
+
+/* a class for the menu across the top of the page as well as menu headers throughout the page */
+    .menu {          background-color: var(--menu-bg) }
+    .menu_border_t { border-top:    2px solid var(--menu-border) }
+    .menu_border_b { border-bottom: 2px solid var(--menu-border) }
+    .menu_border_l { border-left:   2px solid var(--menu-border) }
+    .menu_border_r { border-right:  2px solid var(--menu-border) }
+
+/* a class for commands and other user input boxes */
+
+/* @deprecated old classes */
+.command { background-color: var(--menu-bg) }
+.command_border_t { border-top:    2px solid var(--menu-border) }
+.command_border_b { border-bottom: 2px solid var(--menu-border) }
+.command_border_l { border-left:   2px solid var(--menu-border) }
+.command_border_r { border-right:  2px solid var(--menu-border) }
+.activecommand    { background-color: var(--button-hover) }
+
+/* New command classes */
+
+    /* Box to hold commands */
+    .commandbox {
+        background-color:   var(--surface-color);
+        color:              var(--link-color);
+        border:             1px solid var(--menu-border);
+    }
+
+    /* Commands themselves */
+
+    .commands { /* Placeholder for handling sub-elements */ }
+
+    .commands input.x-submit {
+        border:             2px outset var(--button-border);
+        padding:            0 .5em;
+        height:             2em;
+        background-color:   var(--button-bg);
+        color:              var(--link-color);
+    }
+    .commands input.x-submit:hover {
+        border:             1px outset var(--highlight-color);
+        background-color:   var(--button-hover);
+        color:              var(--link-hover);
+        text-decoration:    underline;
+    }
+
+    .commands a {
+        font-weight:        bold;
+        border:             1px solid var(--button-border);
+        padding:            .15em .5em;
+        background-color:   var(--button-bg);
+    }
+    .commands a:hover {
+        border:             1px solid var(--highlight-color);
+        background-color:   var(--button-hover);
+    }
+
+/*
+ * The following styles refer to forms and form elements throughout MythWeb
+/*/
+
+    /* Avoid those nasty extra linefeeds in IE </form> tags */
+    form { display: inline; }
+
+    /* A special class for submit buttons */
+    .submit {
+        border:             2px outset var(--button-border);
+        padding:            0 .5em;
+        background-color:   var(--button-bg);
+        color:              var(--link-color);
+        font-weight:        bold;
+        height:             2em;
+    }
+    .submit:hover {
+        border:             2px outset var(--highlight-color);
+        background-color:   var(--button-hover);
+        color:              var(--link-hover);
+        text-decoration:    underline;
+    }
+
+    /* A special class for radio buttons and check boxes because some browsers render them weirdly */
+    .radio {
+        height:             14px !important;
+        width:              14px !important;
+        color:              var(--field-text);
+        background-color:   var(--field-bg);
+    }
+
+    /* Default styles for form fields */
+    select {
+        font-family:        var(--font);
+        color:              var(--field-text);
+        background-color:   var(--field-bg);
+        font-size:          9pt;
+    }
+
+    input {
+        padding-left:       .25em;
+        font-family:        var(--font);
+        color:              var(--field-text);
+        background-color:   var(--field-bg);
+        font-size:          9pt;
+    }
+
+    textarea {
+        font-family:        ui-monospace, Consolas, monospace;
+        color:              var(--field-text);
+        background-color:   var(--field-bg);
+        font-size:          9pt;
+    }
+
+    /* Quantity-sized elements look better with the text centered */
+    input.quantity {
+        width:              2em !important;
+        text-align:         center;
+    }
+
+/*
+ * A special class for error stuff, so all page errors look the same.
+/*/
+
+    #error, .error {
+        color:              var(--alert);
+        background-color:   var(--alert-bg);
+        border-color:       var(--alert);
+        border:             thin groove var(--alert);
+        padding:            8px;
+    }
+
+/*
+ * The following represent some global classes to accommodate minor but
+ * oft-used manipulations like font sizes.0
+/*/
+
+    /* font size classes */
+    .tiny   { font-size: 9px; }
+    .small  { font-size: 9pt; }
+    .normal { font-size: 10pt; }
+    .large  { font-size: 12pt; }
+    .huge   { font-size: 24px; }
+
+    /* fony style classes */
+    .bold, .bold a, .bold a:link, .bold a:visited, .bold a:active, .bold a:hover {
+        font-weight: bold !important;
+    }
+    .italic, .italic a, .italic a:link, .italic a:visited, .italic a:active, .italic a:hover {
+        font-style: italic !important;
+    }
+
+    /* Handy for, well, hiding things..  Also for mouseover popup menus */
+    .hidden {
+        visibility: hidden;
+        display:    none;
+    }
+
+/*
+ * clearfix -- see http://positioniseverything.net/easyclearing.html for details on how/why this works
+/*/
+
+    .clearfix:after {
+        content:    ".";
+        display:    block;
+        height:     0;
+        clear:      both;
+        visibility: hidden;
+    }
+    .clearfix {display: inline-block;}
+    /* Hides from IE-mac \*/
+    * html .clearfix {height: 1%;}
+    .clearfix {display: block;}
+    /* End hide from IE-mac */
+
+    /* Ajax little popup request thing style */
+    #ajax_working {
+        position:           fixed;
+        background-color:   green;
+        bottom:             0px;
+        left:               1em;
+        padding:            1em;
+        width:              10em;
+        text-align:         center;
+    }
+
+    .link {
+        cursor:             pointer;
+    }
+
+/* I don't think we have a single image with a border in the default template, so disable it */
+    a img {
+        border:             0px;
+    }
+
+    .nowrap {
+        white-space:        nowrap;
+    }
+
+#feed_buttons {
+    padding-top:        1em;
+    padding-bottom:     1em;
+    padding-left:       1.35em;
+}
+
+#feed_buttons a {
+    padding-right:      1em;
+}
+
+/*
+ * Aubergine
+*/
+
+    html, body, .body, select, input, button {
+        font-size:          13px;
+        line-height:        1.4;
+    }
+
+    a:active { color: var(--main-hover); }
+
+    a:focus-visible, button:focus-visible, input:focus-visible,
+    select:focus-visible, textarea:focus-visible {
+        outline:            2px solid var(--highlight-color);
+        outline-offset:     1px;
+    }
+
+    select, input, textarea {
+        border:             1px solid var(--menu-border);
+        border-radius:      4px;
+    }
+    select {
+        padding:            2px 4px;
+    }
+    input::placeholder {
+        color:              var(--text-secondary);
+    }
+    .radio {
+        background-color:   transparent;
+        color:              inherit;
+    }
+
+    /* Plain buttons */
+    .commands a, .commands a:visited, .commands input.x-submit, .submit[type="reset"],
+    #x-status td a, #x-downloads div.x-jobs a, #x-downloads div.x-frontends ul li a,
+    #display_options td.x-check label {
+        color:              var(--link-color);
+        background-color:   var(--button-bg);
+        border:             1px solid var(--button-border);
+        border-radius:      4px;
+        text-decoration:    none;
+    }
+    .commands a:hover, .commands input.x-submit:hover, .submit[type="reset"]:hover,
+    #x-status td a:hover, #x-downloads div.x-jobs a:hover, #x-downloads div.x-frontends ul li a:hover,
+    #display_options td.x-check label:hover {
+        color:              var(--link-color);
+        background-color:   var(--button-hover);
+        border-color:       var(--highlight-color);
+        text-decoration:    none;
+    }
+
+    /* The main button on a page */
+    .submit, .commands input.submit {
+        padding:            0 .9em;
+        color:              var(--main-text);
+        background-color:   var(--main-bg);
+        border:             1px solid var(--main-bg);
+        border-radius:      4px;
+        cursor:             pointer;
+    }
+    .submit:hover, .commands input.submit:hover {
+        color:              var(--main-text);
+        background-color:   var(--main-hover);
+        border:             1px solid var(--main-hover);
+        text-decoration:    none;
+    }
+
+    .commandbox {
+        background-color:   var(--surface-color);
+        border:             none;
+        border-radius:      4px;
+    }
+
+    .menu_border_t { border-top:    1px solid var(--border-dark) }
+    .menu_border_b { border-bottom: 1px solid var(--border-dark) }
+
+    #error, .error {
+        color:              var(--alert-text);
+        border:             none;
+        border-left:        4px solid var(--alert);
+    }
+
+    #ajax_working {
+        color:              var(--main-text);
+        background-color:   var(--main-bg);
+        border-radius:      4px 4px 0 0;
+    }
+
+    /* Welcome page */
+    .module_icon {
+        width:              56px;
+        height:             56px;
+        margin:             .5em auto;
+    }
+    #module_info li {
+        margin-bottom:      .25em;
+    }
+
+    @media screen and (max-width: 600px) {
+        html, body, .body, select, button, input:not(#search_text) {
+            font-size:      12px;
+        }
+        #command_choices {
+            font-size:      14px;
+        }
+    }

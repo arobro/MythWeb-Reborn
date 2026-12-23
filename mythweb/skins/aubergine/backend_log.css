@@ -1,0 +1,33 @@
+#backend_logs {
+    margin:             10px auto;
+    border:             1px solid var(--menu-border);
+    border-right:       2px solid var(--menu-border);
+    border-collapse:    collapse;
+    color:              var(--text-primary);
+    width:              99%;
+}
+
+#backend_logs td {
+    padding:        2px;
+    border:         1px solid var(--menu-border);
+    border-right:   1px solid var(--border-dark);
+}
+#backend_logs th {
+    padding:        2px 5px;
+    border:         1px solid var(--menu-border);
+    border-right:   1px solid var(--border-dark);
+    text-align:     left;
+}
+
+#backend_logs tr.header {
+    background-color:   var(--menu-bg);
+    color:              var(--highlight-color);
+}
+
+#backend_logs tr.odd {
+    background-color:   var(--surface-color);
+}
+
+#backend_logs tr.even {
+    background-color:   var(--channel-bg);
+}

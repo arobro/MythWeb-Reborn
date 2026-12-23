@@ -1,0 +1,404 @@
+/*
+ * Table around all program info (left column)
+/*/
+
+#x-info {
+    float:              left;
+    padding:            0px;
+    width:              45em;
+    margin:             10px 0px 10px 10px;
+    background-color:   var(--surface-color);
+    color:              var(--link-color);
+    border:             1px solid var(--menu-border);
+}
+
+/*
+ * This div contains the program overview:
+ * channel/title/subtitle/time/description
+/*/
+
+.x-channel {
+    width:              8em;
+    padding:            0 !important;
+    vertical-align:     middle;
+    background-color:   var(--channel-bg);
+    white-space:        nowrap;
+    border-right:       1px solid var(--menu-border);
+    border-bottom:      1px solid var(--menu-border);
+}
+.x-channel img {
+    position:           relative;
+    top:                -4px;
+    vertical-align:     middle;
+    max-width:          90px;
+    max-height:         50px;
+}
+.x-channel a {
+    display:            block;
+    text-align:         center;
+    padding:            5px;
+}
+.x-channel .x-preferred {
+    margin-left:        5px;
+    font-size:          200%;
+}
+
+#x-title {
+    padding:            .2em .5em;
+    border-bottom:      1px solid var(--menu-border);
+}
+#x-title a {
+    font-size:      175% !important;
+    font-weight:    bold;
+}
+
+#x-time {
+    margin-top:     .2em;
+    color:          var(--link-color);
+    white-space:    nowrap;
+}
+#x-description {
+    padding:        .5em;
+    border-bottom:  1px solid var(--menu-border);
+}
+#x-progflags td {
+    padding:        .5em;
+    border-bottom:  1px solid var(--menu-border);
+}
+#x-progflags img {
+    margin-right:   .3em;
+}
+#x-progflags a img {
+    border:         1px solid transparent;
+}
+#x-progflags a:hover img {
+    border:         1px solid var(--link-hover);
+}
+
+#x-status {
+    background-color:   var(--surface-color);
+}
+
+
+#x-status th {
+    vertical-align:     top;
+    font-weight:        normal;
+    text-align:         right;
+    padding:            .25em;
+    white-space:        nowrap;
+    border-top:         1px solid var(--menu-border);
+}
+#x-status td {
+    padding:            .25em;
+    border-top:         1px solid var(--menu-border);
+}
+#x-status td a {
+    float:              left;
+    margin-right:       .5em;
+    font-weight:        bold;
+    border:             1px solid var(--button-border);
+    padding:            .15em .5em;
+    background-color:   var(--button-bg);
+}
+#x-status td a:hover {
+    border:             1px solid var(--highlight-color);
+    background-color:   var(--button-hover);
+}
+
+#x-info .x-extras {
+}
+#x-info .x-extras th {
+    vertical-align: top;
+    font-weight:    normal;
+    text-align:     right;
+    padding:        .25em;
+    white-space:    nowrap;
+    border-top:      1px solid var(--border-dark);
+}
+#x-info .x-extras td {
+    padding:        .25em;
+    border-top:      1px solid var(--border-dark);
+}
+
+#x-conflicts th {
+    vertical-align:     top;
+    font-weight:        normal;
+    text-align:         right;
+    white-space:        nowrap;
+    padding:            .5em .25em;
+    border-top:         1px solid var(--menu-border);
+}
+#x-conflicts td {
+    padding:            .25em;
+    padding-bottom:     0;
+    border-top:         1px solid var(--menu-border);
+}
+#x-conflicts td a {
+    display:            block;
+    padding:            .15em .25em;
+    margin-bottom:      .25em;
+}
+#x-conflicts {
+}
+
+#x-info .x-links th {
+    vertical-align:     top;
+    font-weight:        normal;
+    text-align:         right;
+    white-space:        nowrap;
+    padding:            .4em .25em;
+    border-top:         1px solid var(--menu-border);
+}
+#x-info .x-links td {
+    padding:            .25em;
+    padding-bottom:     0;
+    border-top:         1px solid var(--menu-border);
+}
+#x-info .x-links td a {
+    display:            block;
+    padding:            .15em .25em;
+    margin-bottom:      .25em;
+}
+
+#x-downloads {
+    float:              left;
+    padding:            0px;
+    min-width:          350px;
+    max-width:          500px;
+    margin:             10px 0px 10px 10px;
+    background-color:   var(--surface-color);
+    color:              var(--link-color);
+    border:             1px solid var(--menu-border);
+}
+#x-downloads img {
+    margin-right:       .3em;
+}
+#x-downloads a img {
+    border:             1px solid transparent;
+}
+#x-downloads a {
+    border:             1px solid transparent;
+}
+#x-downloads a:hover img {
+    border:             1px solid var(--link-hover);
+}
+#x-downloads div.x-pixmap {
+    padding:            1em 1em 0em 1em;
+    background-color:   var(--picture-bg);
+    text-align:         center;
+}
+#x-downloads div.x-pixmap a.x-pixmap {
+    margin:             .25em auto;
+}
+
+#x-downloads div.x-links {
+    padding:            .5em;
+    background-color:   var(--picture-bg);
+    text-align:         center;
+}
+
+#x-downloads div.x-links a {
+    position:           relative;
+    top:                -10px;
+    margin:             0px 1.5em;
+    padding:            .75em;
+}
+#x-downloads div.x-links a img {
+    position:           relative;
+    top:                10px;
+}
+#x-downloads div.x-links a:hover img {
+    border:             1px solid transparent;
+}
+#x-downloads div.x-links a:hover {
+    background-color:   var(--nav-hover);
+    border:             1px solid var(--link-hover);
+    text-decoration:    none;
+}
+#x-downloads div.x-jobs {
+    border-top:         1px solid var(--menu-border);
+    padding:            .5em;
+}
+
+#x-downloads div.x-jobs a {
+    margin-right:       .5em;
+    font-weight:        bold;
+    border:             1px solid var(--button-border);
+    padding:            .15em .5em;
+    background-color:   var(--button-bg);
+}
+#x-downloads div.x-jobs a:hover {
+    border:             1px solid var(--highlight-color);
+    background-color:   var(--button-hover);
+}
+
+#x-downloads div.x-jobs ul {
+    padding:            0px 0px 0px 1.5em;
+}
+#x-downloads div.x-jobs li {
+    padding-bottom:     .25em;
+}
+
+#x-downloads div.x-jobs ul.x-queue li {
+    padding-bottom:     .75em;
+}
+
+#x-downloads div.x-frontends {
+    padding:            0.5em;
+}
+
+#x-downloads div.x-frontends ul {
+    padding:            0px 0px 0px 1.5em;
+}
+#x-downloads div.x-frontends li {
+    padding-bottom:     .25em;
+}
+
+#x-downloads div.x-frontends ul li {
+    padding-bottom:     .75em;
+}
+
+#x-downloads div.x-frontends ul li a {
+    background-color:   var(--button-bg);
+    border:             1px solid var(--button-border);
+    font-weight:        bold;
+    margin-right:       0.5em;
+    padding:            0.15em 0.5em;
+}
+
+#x-downloads div.x-frontends ul li a:hover {
+    color:              var(--link-hover);
+    text-decoration:    underline;
+}
+
+#metadata-home-page {
+    margin-left:        20px;
+}
+
+#feelings div {
+    float: right;
+    height: 24px;
+    width: 24px;
+    margin-right: 1em;
+}
+
+#feelings .like {
+    background-image: url('img/feelings/like-inactive.png');
+}
+
+#feelings .like.active, #feelings .like:hover {
+    background-image: url('img/feelings/like-active.png');
+}
+
+#feelings .meh {
+    background-image: url('img/feelings/meh-inactive.png');
+}
+
+#feelings .meh.active, #feelings .meh:hover {
+    background-image: url('img/feelings/meh-active.png');
+}
+
+#feelings .dislike {
+    background-image: url('img/feelings/dislike-inactive.png');
+}
+
+#feelings .dislike.active, #feelings .dislike:hover {
+    background-image: url('img/feelings/dislike-active.png');
+}
+
+.clickable-row {
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+}
+.clickable-row:hover {
+    background-color: var(--nav-hover) !important;
+}
+.clickable-row:hover td,
+.clickable-row:hover td a {
+    color: var(--highlight-color);
+                    }
+tr.new-date-group td {
+    border-top: 2px solid var(--highlight-color) !important;
+}
+
+
+@media screen and (max-width: 600px) {
+    #x-info,
+    #x-downloads {
+        float: none !important;
+        width: calc(100% - 20px) !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        margin: 10px auto !important;
+        box-sizing: border-box;
+        overflow-x: auto;
+    }
+
+    #x-info table {
+        width: 100% !important;
+        margin: 5px 0 !important;
+        border-collapse: collapse;
+    }
+
+    #x-title {
+        padding: 0.5em !important;
+    }
+
+    #x-title a {
+        font-size: 130% !important;
+        word-break: break-word;
+    }
+
+    #x-status th, #x-status td,
+    .x-extras th, .x-extras td,
+    #x-conflicts th, #x-conflicts td,
+    .x-links th, .x-links td,
+    #x-progflags td {
+        padding: 0.5em 0.6em !important;
+        white-space: normal !important;
+        word-break: break-word;
+    }
+
+    #x-status th, .x-extras th, #x-conflicts th, .x-links th {
+        text-align: left !important;
+    }
+
+    .x-channel {
+        width: 5em !important;
+        padding: 0.4em !important;
+    }
+
+    .x-channel img {
+        max-width: 100% !important;
+        height: auto;
+    }
+
+    #x-status td a,
+    #x-downloads div.x-jobs a {
+        float: none !important;
+        display: inline-block;
+        margin: 3px 3px 3px 0 !important;
+        padding: 6px 10px !important;
+        font-size: 0.9em;
+    }
+
+    #x-downloads div.x-links a {
+        position: static !important;
+        display: inline-block;
+        margin: 5px !important;
+        padding: 0.5em !important;
+    }
+
+    #x-downloads div.x-links a img {
+        position: static !important;
+    }
+
+    #metadata-home-page {
+        margin-left: 0 !important;
+    }
+
+    #feelings div {
+        float: left !important;
+        margin-right: 0.5em;
+    }
+}

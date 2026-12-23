@@ -1,0 +1,209 @@
+/*
+ *
+ * The following subclasses are used for list displays that deal with tv
+ * programming.
+ *
+/*/
+
+/* some classes for various list displays */
+    .list {    background-color: var(--bg-color) }
+    .list_separator {
+        background-color: var(--separator-bg);
+        border-top:       4px;
+    }
+
+/* The category legend, and its associated popup */
+    #command_choices a {
+        white-space: nowrap;
+    }
+
+    #category_legend_popup {
+        position:         absolute;
+        visibility:       hidden;
+        top:              0px;
+        left:             0px;
+        padding:          2px;
+        white-space:      nowrap;
+    }
+    #category_legend_popup table {
+        font-size:        9pt;
+    }
+
+/* A class for the left-cleared <dl> lists used for program details popups */
+    dl.details_list {
+        font-size:  9pt;
+        margin:     .125em;
+        max-width:  41em;
+    }
+    dl.details_list dt {
+        clear:       left;
+        float:       left;
+        width:       9em;
+        padding-top: 3px;
+        text-align:  right;
+        color:       var(--text-secondary);
+        white-space: nowrap;
+    }
+    dl.details_list dd {
+        padding-top: 3px;
+        margin-left: 9.5em;
+    }
+
+/* Control the look of the text-based HDTV stamp throughout MythWeb */
+    .hdtv_icon {
+        font-size:   9pt;
+        float:       right;
+        color:       var(--highlight-color);
+        display:     inline;
+        font-weight: bold;
+    }
+
+/*
+ * Aubergine
+ *
+ * A category is a bright stripe on the left with a faint tint of the same colour behind the text
+*/
+
+.type_movie         { --cat: #f7ba45; }
+.cat_Action           { --cat: #f59569; }
+.cat_Adult            { --cat: #f78c9e; }
+.cat_Animals          { --cat: #8cc36d; }
+.cat_Art_Music        { --cat: #e490d2; }
+.cat_Business         { --cat: #e5a14b; }
+.cat_Children         { --cat: #c4b345; }
+.cat_Comedy           { --cat: #d7aa42; }
+.cat_Crime_Mystery    { --cat: #88afff; }
+.cat_Crime_True       { --cat: #a1a7ff; }
+.cat_Documentary      { --cat: #00c9d1; }
+.cat_Drama            { --cat: #be9df7; }
+.cat_Educational      { --cat: #2bc4ea; }
+.cat_Food             { --cat: #f0995b; }
+.cat_Game             { --cat: #ee8dbd; }
+.cat_Health_Medical   { --cat: #f98e8f; }
+.cat_History          { --cat: #e1a447; }
+.cat_HowTo            { --cat: #afbb52; }
+.cat_Horror           { --cat: #b0a2fe; }
+.cat_Misc             { --cat: #8d7b92; }
+.cat_News             { --cat: #59bbfb; }
+.cat_Reality          { --cat: #f8907f; }
+.cat_Romance          { --cat: #f48cae; }
+.cat_Science_Nature   { --cat: #2bccb4; }
+.cat_SciFi_Fantasy    { --cat: #76b4ff; }
+.cat_Shopping         { --cat: #5aca94; }
+.cat_Soaps            { --cat: #db93de; }
+.cat_Spiritual        { --cat: #ca99ef; }
+.cat_Sports           { --cat: #79c77c; }
+.cat_Talk             { --cat: #0ec7de; }
+.cat_Travel           { --cat: #0dcbc3; }
+.cat_War              { --cat: #f89177; }
+.cat_Western          { --cat: #ed9c55; }
+.cat_Unknown          { --cat: #8d7b92; }
+
+[class*="cat_"], .type_movie {
+    background-color:   color-mix(in srgb, var(--cat) 20%, var(--surface-color));
+    box-shadow:         inset 4px 0 0 var(--cat);
+}
+.epg-grid-body .programme-card {
+    padding-left:       11px;
+}
+.programme-card .prog-title {
+    font-weight:        bold;
+    color:              var(--link-color);
+}
+.programme-card .prog-subtitle {
+    color:              var(--text-secondary);
+}
+.epg-grid-body .programme-card .prog-title:hover,
+.epg-grid-body .programme-card .prog-subtitle:hover,
+.epg-grid-body .programme-card .prog-title-wrapper:hover,
+.epg-grid-body .programme-card:has(.prog-title:hover) .prog-subtitle,
+.epg-grid-body .programme-card:has(.prog-subtitle:hover) .prog-title {
+    color:              var(--highlight-color);
+}
+
+/* A red light marks what will be recorded */
+.programme-card.will_record .prog-title::before,
+.programme-card.record_override_record .prog-title::before {
+    content:            "";
+    display:            inline-block;
+    width:              9px;
+    height:             9px;
+    margin-right:       6px;
+    border-radius:      50%;
+    background-color:   var(--recording);
+}
+.will_record, .record_weekly, .record_timeslot,
+.record_once, .record_always { border: 1px solid  var(--recording) !important; }
+.record_override_record   { border: 2px solid  var(--recording) !important; }
+.record_conflicting       { border: 2px dashed var(--conflict) !important; }
+.record_duplicate         { border: 2px dashed var(--menu-border) !important; }
+.record_old_duplicate     { border: 1px dashed var(--menu-border) !important; }
+.record_suppressed        { border: 2px dotted var(--menu-border) !important; }
+.record_override_suppress { border: 2px dotted var(--text-secondary) !important; }
+
+.rec_class {
+    background:         transparent;
+    text-align:         center;
+}
+.rec_class.WillRecord, .rec_class.Recording         { font-weight: bold; }
+.Recording, .WillRecord, .rec_class.WillRecord      { color: var(--recording); }
+.Conflicting, .Conflict, .Overlap                   { color: var(--conflict); }
+.PreviousRecording, .CurrentRecording, .Repeat,
+.EarlierShowing, .LaterShowing, .TooManyRecordings,
+.Cancelled, .LowDiskSpace, .TunerBusy,
+.ManualOverride                                     { color: var(--text-secondary); }
+
+/* Rows in the recording lists */
+.scheduled   { background-color: var(--surface-color); }
+.conflict    { background-color: #46291f; }
+.duplicate   { background-color: #281d2d; color: var(--text-secondary); }
+.deactivated { background-color: #281d2d; color: var(--text-secondary); }
+
+.list_separator {
+    font-weight:        bold;
+    color:              var(--highlight-color);
+}
+.list_separator td {
+    padding-top:        .9em !important;
+}
+
+/* Pop-up windows and details */
+dialog {
+    color:              var(--text-primary);
+    background-color:   var(--surface-color);
+    border:             1px solid var(--menu-border);
+}
+dialog::backdrop {
+    background-color:   var(--picture-bg);
+}
+dialog .dialog-header, dialog .commands {
+    color:              var(--text-primary);
+    background-color:   var(--menu-bg);
+    border-color:       var(--border-dark);
+}
+dialog #metadata-message, dialog .multiple-metadata {
+    color:              var(--text-primary);
+    background-color:   var(--surface-color);
+}
+dialog .commands button {
+    color:              var(--link-color);
+    background-color:   var(--button-bg);
+    border-color:       var(--button-border);
+}
+dialog .commands button:hover {
+    background-color:   var(--button-hover);
+}
+#light_tooltip dl.details_list {
+    border:             1px solid var(--tooltip-border);
+    border-radius:      4px;
+}
+
+/* Keep text clear of the stripe */
+table td[class*="cat_"], table tr[class*="cat_"] > td:first-child,
+#x-conflicts td a[class*="cat_"] {
+    padding-left:       11px !important;
+}
+#category_legend_popup table {
+    background-color:   var(--surface-color) !important;
+    border-color:       var(--menu-border);
+}

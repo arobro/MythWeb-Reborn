@@ -1,0 +1,263 @@
+#page_header {
+    margin: 5px;
+}
+
+#mythtv_logo {
+    margin:     0px 5px;
+    padding:    5px;
+    height:     48px;
+    width:      180px;
+    float:      left;
+    text-align: center;
+}
+
+#sections {
+    white-space: nowrap;
+}
+#sections a {
+    float:              left;
+    margin:             0px 5px;
+    padding:            5px;
+    border-radius:      8px;
+    text-align:         center;
+    height:             48px;
+    width:              48px;
+}
+#sections a img {
+    border:  none;
+    display: inline !important;
+}
+
+
+
+#extra_header {
+    margin-left: 550px;
+    padding:     0px 5px;
+    height:      58px;
+}
+
+/*
+ * true-height is supposed to be height+padding+margin+border, but IE
+ * doesn't add in padding, so we have to create a wrapper container and use
+ * margin instead of padding to make the "padding" that we need.
+ */
+#help_wrapper {
+    height:             21px;
+    margin-bottom:      3px;
+    border-radius:      6px;
+    min-width:          225px;
+}
+#help_box {
+    margin:             4px 5px 2px 5px;
+    height:             15px;
+    overflow:           hidden;
+    white-space:        nowrap;
+}
+#search {
+    margin-top:         2px;
+    padding:            3px 5px;
+    height:             26px;
+    border-radius:      8px;
+    min-width:          225px;
+    white-space:        nowrap;
+}
+#simple_search {
+    padding-top: 1px;
+}
+
+
+#search_text {
+    position:     relative;
+    top:          -1px;
+    width:        150px;
+    margin-right: 3px;
+    padding:      0px 3px;
+    font-size:    9pt;
+}
+#search_submit {
+    position:      relative;
+    top:           1px;
+    padding-left:  .5em;
+    padding-right: .5em;
+    font-size:     9pt;
+}
+
+#command_choices_container {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#command_choices {
+    padding: 3px;
+    font-size: 12px;
+}
+
+
+@media screen and (max-width: 600px) {
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    #page_header {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+        margin: 0;
+        padding: 10px 5px;
+        width: 100%;
+        gap: 8px;
+    }
+
+    #mythtv_logo {
+        display: block;
+        margin-right: auto;
+        max-width: 100%;
+        flex-shrink: 1;
+        min-width: 60px;
+        height: auto;
+    }
+
+    #sections {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 8px;
+        white-space: normal;
+        margin-bottom: 0;
+        width: auto;
+        flex: 0 1 auto;
+    }
+
+    #sections a {
+        float: none;
+        margin: 0;
+        width: 44px;
+        height: 44px;
+        flex-shrink: 1;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #extra_header {
+        margin-left: 0;
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+    }
+
+    #help_wrapper {
+        min-width: 0;
+        width: 100%;
+        height: auto;
+    }
+
+    #help_box {
+        height: auto;
+        white-space: normal;
+    }
+
+    #search {
+        min-width: 0;
+        width: 100%;
+        height: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 8px;
+        white-space: normal;
+    }
+
+    #simple_search {
+        padding-top: 0;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        gap: 6px;
+    }
+
+    #search_text {
+        position: static;
+        flex: 1;
+        min-width: 0;
+        margin-right: 0;
+        height: 28px;
+        font-size: 14pt;
+    }
+
+    #search_submit {
+        position: static;
+        flex-shrink: 0;
+        height: 28px;
+        padding: 0 10px;
+        font-size: 10pt;
+    }
+
+    #command_choices {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 8px;
+        padding: 8px 10px;
+    }
+
+    #command_choices .sep {
+        display: none;
+    }
+
+    #command_choices a {
+        display: inline-block;
+        padding: 4px 6px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    #command_choices .sub-links {
+        display: inline-flex;
+        gap: 4px;
+        font-size: 13px;
+    }
+}
+
+/*
+ * Aubergine
+*/
+
+#sections a, #sections a.current_section {
+    background-color:   transparent;
+    border:             none;
+    border-bottom:      3px solid transparent;
+    border-radius:      0;
+    opacity:            .7;
+}
+#sections a:hover, #sections a:focus-visible {
+    background-color:   transparent;
+    opacity:            1;
+}
+#sections a.current_section, #sections a.current_section:hover {
+    background-color:   transparent;
+    border-bottom-color: var(--highlight-color);
+    opacity:            1;
+}
+#sections a img {
+    width:              40px;
+    height:             40px;
+    padding:            4px;
+    box-sizing:         content-box;
+}
+
+#help_wrapper, #search {
+    background-color:   transparent;
+    border:             none;
+}
+#help_wrapper {
+    color:              var(--text-secondary);
+}
+
+#command_choices {
+    padding:            6px 5px;
+    font-size:          13px;
+}

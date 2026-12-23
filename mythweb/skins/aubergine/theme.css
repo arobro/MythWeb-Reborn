@@ -1,0 +1,62 @@
+/*
+ * Aubergine - a warm dark skin for evening viewing
+*/
+
+:root {
+    --bg-color: #211726;
+    --surface-color: #2b1f31;
+    --menu-bg: #3a2942;
+    --menu-border: #5f4869;
+    --border-dark: #46344e;
+    --channel-bg: #32243a;
+    --separator-bg: #211726;
+    --nav-hover: #4b3655;
+    --picture-bg: #17101b;
+    --accent-box: #2b1f31;
+    --tooltip-border: #5f4869;
+    --shadow-color: rgba(12, 6, 15, 0.55);
+
+    --text-primary: #eadfe8;
+    --text-secondary: #bba8bd;
+    --link-color: #f6ead4;
+    --link-hover: #f7ba45;
+    --highlight-color: #f7ba45;
+
+    /* Buttons: plain ones are plum, the main one on a page is marigold */
+    --accent-green: #4b3655;
+    --accent-green-hover: #644a70;
+    --button-bg: #4b3655;
+    --button-hover: #644a70;
+    --button-border: #755982;
+    --main-bg: #f7ba45;
+    --main-hover: #ffd07a;
+    --main-text: #2a1a10;
+
+    --field-bg: #17101b;
+    --field-text: #f6ead4;
+
+    /* Red is only for recording and for problems */
+    --recording: #ff6b6b;
+    --conflict: #ff9f43;
+    --alert: #ff6b6b;
+    --alert-bg: #43202c;
+    --alert-text: #ffd9d6;
+
+    --font: Seravek, "Gill Sans Nova", Ubuntu, "Segoe UI", Calibri, "DejaVu Sans", sans-serif;
+
+    /* Welcome page */
+    --welcome-selected-bg: #f7ba45;
+    --welcome-selected-border: #f7ba45;
+    --welcome-selected-border-right: #f7ba45;
+    --welcome-selected-text: #2a1a10;
+    --welcome-tab-bg: transparent;
+    --welcome-tab-shadow: none;
+    --welcome-info-bg: #2b1f31;
+    --welcome-info-border: #2b1f31;
+    --welcome-info-shadow: none;
+    --welcome-info-align: left;
+    --welcome-radius: 4px;
+
+    color-scheme: dark;
+    accent-color: #f7ba45;
+}
