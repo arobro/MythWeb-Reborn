@@ -433,3 +433,24 @@ tr.new-date-group td {
         grid-area: 1 / 2 / span 2;
     }
 }
+
+/* Room for a third column: alternative screenings on the far right */
+@media screen and (min-width: 1840px) {
+    #contentBlock:has(#x-alternatives) {
+        grid-template-columns: auto auto minmax(0, 1fr);
+    }
+
+    #x-alternatives {
+        grid-area: 1 / 3 / span 2;
+    }
+
+    #x-alternatives #x-info {
+        width: calc(100% - 10px);
+        max-width: 45em;
+        margin-left: 0;
+    }
+
+    #x-right #schedule {
+        min-width: 32em;
+    }
+}
