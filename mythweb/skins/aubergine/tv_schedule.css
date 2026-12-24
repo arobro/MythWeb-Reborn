@@ -160,3 +160,79 @@
     background-color:   var(--nav-hover);
     border-color:       var(--highlight-color);
 }
+
+/* Don't shrink to the text, but never get wider than the page */
+
+#schedule {
+    box-sizing:         border-box;
+    min-width:          min(32em, calc(100% - 20px));
+}
+
+/* Match the boxes above and below when they are stacked */
+@media screen and (max-width: 1049px) {
+    #schedule {
+        min-width:      min(45em, calc(100% - 20px));
+    }
+}
+
+/* Wide screens: two columns while the advanced options are showing, filters and post processing on the right */
+
+@media screen and (min-width: 1270px) {
+    #schedule form:has(#schedule_advanced:not([style*="none"])) {
+        display:                grid;
+        grid-template-columns:  auto auto;
+        grid-template-rows:     repeat(18, auto) 1fr auto;
+        column-gap:             2em;
+    }
+
+    /* Let the parts of the advanced options take their own places in the form */
+    #schedule form:has(#schedule_advanced:not([style*="none"])) .x-options:has(.x-advanced),
+    #schedule_advanced:not([style*="none"]),
+    .x-advanced {
+        display:                contents !important;
+    }
+
+    #schedule form > .x-options,
+    .x-advanced-title,
+    .x-advanced > div {
+        grid-column:            1;
+    }
+
+    #schedule form:has(#schedule_advanced:not([style*="none"])) .x-advanced-title {
+        padding:                .5em 1em;
+    }
+
+    .x-advanced > div {
+        padding-left:           1em;
+    }
+
+    .x-advanced > .x-advanced-right {
+        grid-area:              1 / 2 / span 19;
+        padding:                .5em 1em .5em 0;
+    }
+
+    /* As wide as the longest label, in any language */
+    .x-advanced-right fieldset {
+        display:                grid;
+        grid-template-columns:  1fr auto;
+        column-gap:             .5em;
+    }
+
+    #schedule .x-options .x-advanced-right dt {
+        width:                  auto;
+        white-space:            normal;
+    }
+
+    #schedule .x-options .x-advanced-right dd {
+        margin-left:            0;
+    }
+
+    #x-schedule_submit {
+        grid-area:              20 / 1;
+        margin-top:             .5em;
+    }
+
+    #schedule form:has(#schedule_advanced:not([style*="none"])) #x-schedule_submit {
+        padding:                .5em 0 1em 1em;
+    }
+}

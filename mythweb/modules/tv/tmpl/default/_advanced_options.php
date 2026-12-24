@@ -244,6 +244,7 @@
 
 // -->
 </script>
+            <div class="x-advanced-title">
             <h3><?php echo t('Advanced Options') ?>:</h3>
             (<?php
                 echo '<a onclick="toggle_advanced(false); return false;" id="hide_advanced"';
@@ -255,6 +256,7 @@
                     echo ' style="display: none"';
                 echo '>', t('Display'), '</a>';
             ?>)
+            </div>
 
             <div id="schedule_advanced_off"<?php
                 if ($_SESSION['tv']['show_advanced_schedule']) echo ' style="display: none"'
@@ -265,6 +267,8 @@
             <dl class="clearfix" id="schedule_advanced"<?php
                 if (!$_SESSION['tv']['show_advanced_schedule']) echo ' style="display: none"'
                 ?>>
+                <div class="x-advanced">
+                <div>
                 <dt><?php echo t('Recording Profile') ?>:</dt>
                 <dd><?php profile_select($schedule->profile) ?></dd>
                 <dt><?php echo t('Transcoder') ?>:</dt>
@@ -332,6 +336,8 @@
                 <dd><input type="text" id="season" class="quantity" name="season" value="<?php echo html_entities($schedule->season) ?>"></dd>
                 <dt><?php echo t('Episode') ?>:</dt>
                 <dd><input type="text" id="episode" class="quantity" name="episode" value="<?php echo html_entities($schedule->episode) ?>"></dd>
+                </div>
+                <div class="x-advanced-right">
                 <fieldset>
                 <legend><?php echo t('Filters') ?></legend>
                 <?php
@@ -358,6 +364,8 @@
                 <dt><label for="autouserjob4"><?php echo setting('UserJobDesc4') ?>:</label></dt>
                 <dd><input type="checkbox" class="radio" id="autouserjob4" name="autouserjob4"<?php if ($schedule->autouserjob4) echo ' CHECKED' ?> value="1"></dd>
                 </fieldset>
+                </div>
+                <div>
                 <fieldset>
                 <legend><?php echo t('Schedule Options') ?></legend>
                 <dt><label for="inactive"><?php echo t('Inactive') ?>:</label></dt>
@@ -375,6 +383,8 @@
                 <dd><input type="text" class="quantity" name="endoffset" value="<?php echo html_entities($schedule->endoffset) ?>">
                     <?php echo t('minutes') ?></dd>
                 </fieldset>
+                </div>
+                </div>
             </dl>
 
 <dialog id="message-dialog">

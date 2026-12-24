@@ -349,6 +349,10 @@ tr.new-date-group td {
         word-break: break-word;
     }
 
+    #x-time {
+        white-space: normal;
+    }
+
     #x-status th, #x-status td,
     .x-extras th, .x-extras td,
     #x-conflicts th, #x-conflicts td,
@@ -361,6 +365,9 @@ tr.new-date-group td {
 
     #x-status th, .x-extras th, #x-conflicts th, .x-links th {
         text-align: left !important;
+    /* Keep labels whole, the right column shrinks first */
+        white-space: nowrap !important;
+        word-break: normal;
     }
 
     .x-channel {
@@ -400,5 +407,29 @@ tr.new-date-group td {
     #feelings div {
         float: left !important;
         margin-right: 0.5em;
+    }
+}
+
+/*
+ * Wide screens: details with the alternative screenings under them, scheduling on the right
+/*/
+
+@media screen and (min-width: 1080px) {
+    #contentBlock {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+    }
+
+    #div-x-info {
+        grid-area: 1 / 1;
+    }
+
+    #x-alternatives {
+        grid-area: 2 / 1;
+    }
+
+    #x-right {
+        grid-area: 1 / 2 / span 2;
     }
 }

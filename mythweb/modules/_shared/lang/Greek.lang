@@ -581,7 +581,9 @@
 "From genres"
 "Frontends"
 "generic_date"
+    %a %e %b %Y
 "generic_time"
+    %H:%M
 "Genre"
     Κατηγορία
 "genre_colors"

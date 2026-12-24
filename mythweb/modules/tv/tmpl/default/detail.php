@@ -545,6 +545,7 @@
         </table>
     </div>
 
+    <div id="x-right">
 <?php if (!$program || !$program->filename || ($program->filename && $program->recendts > time())) { ?>
     <div id="schedule">
         <form name="program_detail" method="post" action="<?php echo root_url ?>tv/detail<?php
@@ -558,7 +559,7 @@
         <div class="x-options">
             <h3><?php echo t('Schedule Options') ?>:</h3>
 <?php
-            if ($program && $schedule) {
+            if ($program && $schedule && $schedule->recordid) {
                 echo '(<a href="'.root_url.'tv/';
             // Link to different places for different kinds of schedules
                 if ($schedule->search) {
@@ -907,9 +908,8 @@
     }
 ?>
     </div>
-    </div>
 <?php if ($program->recstatus != 'Recorded' and $program->recstatus != 'Recording') { ?>
-<div id="content">
+<div id="x-alternatives">
 	<table id="x-info" width="100%" border="0" cellspacing="0" cellpadding="0">
 		<tr>
 			<td><h3 style="padding-left: 10px;"><?php echo t('Alternative Screenings:') ?></h3></td>
@@ -962,6 +962,9 @@
 </div>
 	<?php
 }
-
+?>
+    </div>
+    </div>
+<?php
 // Print the page footer
     require 'modules/_shared/tmpl/'.tmpl.'/footer.php';
